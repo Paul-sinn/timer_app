@@ -31,6 +31,7 @@ ios/Eggtimer/
 ├── Stats/         # StatsEngine (통계 순수 로직)
 └── Mock/          # CollectionStore · FocusHistoryStore (SwiftData 래퍼)
 images/            # 원본 아트(앱 번들 아님). 런타임 에셋은 Assets.xcassets에 파생본으로 넣는다.
+audio/             # 소리 원본(앱 번들 아님). 파생본은 Resources/Sounds/ (scripts/make_sounds.py)
 ```
 
 ## 아키텍처 규칙
@@ -47,6 +48,14 @@ images/            # 원본 아트(앱 번들 아님). 런타임 에셋은 Asset
 - 화면은 에셋명을 직접 쓰지 말고 **`CreatureArt`(해석) + `AnimatedCreatureView`(렌더)** 를 거친다.
 - 애니메이션 세트가 없는 종(`Chicken1`·슬라임 등)은 `CreatureArt.animatedAssetName`이 nil을 주고 기존 단일 이미지로 폴백한다.
 - 픽셀아트는 `.interpolation(.none)`, 프레임 교체엔 `.transaction { $0.animation = nil }`로 크로스페이드를 차단한다.
+
+## 소리 파이프라인
+- 원본: `audio/source/*.mp3`(Higgsfield 생성, 앱 번들 아님, 출처·프롬프트는 `audio/README.md`). **원본은 손대지 않는다.**
+- 파생본: `scripts/make_sounds.py`가 잘라 다듬어 `ios/Eggtimer/Resources/Sounds/`에 쓴다. 효과음 = 무압축 CAF(지연 없음), 음악 = AAC m4a.
+- 재생: 효과음 `SoundPlayer`(+ 규칙 `SoundEffect`), 집중 음악 `FocusMusic`(AVAudioEngine 버퍼 루프 = 이음매 끊김 없음).
+- CRITICAL: 오디오 세션을 iOS 기본값(`.soloAmbient`)으로 두지 말 것 — 유저가 듣던 음악이 끊긴다. 효과음은 `.ambient`, 집중 음악은 `.playback + .mixWithOthers`(`AppAudioSession`).
+- 설정 키: `AppSettings.soundEffectsKey`(기본 켬) · `focusMusicKey`(기본 끔). 새 소리는 반드시 이 스위치를 따른다.
+- `HomeView.body` 사슬에 `.onChange`를 더하지 말 것(타입체커 한계). 음악은 헤더에 붙인 `FocusMusicDriver`가 켜고 끈다.
 
 ## 데이터 영속/마이그레이션 (CRITICAL — 유저 데이터 보호)
 영속 데이터: SwiftData `@Model` `HatchedCreatureRecord`(부화 이력) / `FocusSessionRecord`(집중 이력). 로그인 시 Supabase 미러(추가 백업·기기간 동기화). 비로그인은 로컬만(기기 백업엔 포함).

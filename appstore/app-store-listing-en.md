@@ -2,6 +2,15 @@
 
 > Copy-paste each block into App Store Connect. Character limits noted per field.
 
+> ### 1.1 교체안 — 이름 통일 (monster → friend)
+> 앱 안에서는 캐릭터를 "friends"라고 부른다(도감 "Friends you've found", 대사 "Your current friend").
+> 스토어만 "monster"라 첫인상이 어긋나서, 1.1 제출 때 아래로 바꾸는 걸 제안한다. 아래 본문(지금 1.0 심사에 쓴 문구)은 기록으로 남겨 둔다.
+> - Subtitle (29): `Focus more, hatch new friends`
+> - Promotional Text: `The more you focus, the more friends you hatch. Run a study or work timer, and every session you finish cracks an egg and a new friend pops out. Make focus feel rewarding today.`
+> - Description: `monster` → `friend`, `Monster Collection` → `Friend Collection`, 마지막 줄 `Hatch your first friend now!`
+> - Keywords: `monster`는 **남긴다**. 사람들이 검색하는 단어라서다(보이는 문구가 아니라 검색용).
+> - What's New (1.1): `Sound effects for cracking and hatching, an optional calm focus music loop, pixel-style titles, and a rarity-colored hatch flash. "MyPage" is now "Profile".`
+
 ---
 
 ## App Name (max 30 chars) — REGISTERED
