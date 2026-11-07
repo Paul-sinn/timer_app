@@ -26,6 +26,7 @@ struct EggtimerApp: App {
     @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.defaultTheme.rawValue
 
     init() {
+        AppFont.registerFonts()   // 첫 화면이 그려지기 전에 픽셀 글꼴을 등록한다
         // 영속 스토어 로드가 실패해도(향후 마이그레이션 실패·손상 등) 전 유저 런치 크래시를 막는다.
         // 실패 시 in-memory로 폴백 → 앱은 뜨고(이번 세션은 로컬 이력 비어 보임), **온디스크 파일은 건드리지 않아**
         // 데이터가 보존된다(다음 정상 버전에서 복구 / 로그인 유저는 Supabase 재동기화).

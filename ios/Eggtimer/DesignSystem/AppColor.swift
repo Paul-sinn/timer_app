@@ -38,4 +38,16 @@ enum AppColor {
     // 순백(0xFFFFFF)이 아니라 살짝 따뜻한 흰색이라 앰버와 이어질 때 경계가 안 진다.
     static let hatchFlashCore = Color(hex: 0xFFFBF0)
     static let hatchFlashEdge = Color(hex: 0xF2B44E)
+    /// 전설 등급 섬광. 앰버·골드와 섞이지 않게 보라 계열(검은고양이 오라·라벤더 테마와 같은 결).
+    static let hatchFlashLegendary = Color(hex: 0xC9A0FF)
+
+    /// 등급별 섬광 가장자리 색. 빛 색이 캐릭터보다 먼저 등급을 알려준다.
+    /// 흔함·보통은 기존 앰버 그대로(대부분의 부화는 예전과 같다). 흰 코어는 등급과 관계없이 같다.
+    static func hatchFlashEdge(for rarity: Rarity) -> Color {
+        switch rarity {
+        case .common, .uncommon: return hatchFlashEdge
+        case .rare:              return rare
+        case .legendary:         return hatchFlashLegendary
+        }
+    }
 }

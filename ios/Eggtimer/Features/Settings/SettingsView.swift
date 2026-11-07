@@ -15,6 +15,9 @@ struct SettingsView: View {
 
     @AppStorage(AppSettings.notificationsKey) private var notificationsOn = AppSettings.defaultOn
     @AppStorage(AppSettings.hapticsKey) private var hapticsOn = AppSettings.defaultOn
+    @AppStorage(AppSettings.soundEffectsKey) private var soundEffectsOn = AppSettings.soundEffectsDefault
+    /// 집중 중에만 도는 음악. 켜고 끄는 실제 동작은 홈의 FocusMusicDriver가 이 값을 보고 한다.
+    @AppStorage(AppSettings.focusMusicKey) private var focusMusicOn = AppSettings.focusMusicDefault
     /// 화면 꺼짐 방지(Feature 7). 세션 중 ScreenAwake가 참조.
     @AppStorage(ScreenAwake.settingKey) private var keepScreenAwake = true
 
@@ -34,6 +37,10 @@ struct SettingsView: View {
                     AppCard {
                         VStack(spacing: AppSpacing.element) {
                             SettingToggleRow(title: "Notifications", systemImage: "bell", isOn: $notificationsOn)
+                            SettingDivider()
+                            SettingToggleRow(title: "Sound effects", systemImage: "speaker.wave.2", isOn: $soundEffectsOn)
+                            SettingDivider()
+                            SettingToggleRow(title: "Focus music", systemImage: "music.note", isOn: $focusMusicOn)
                             SettingDivider()
                             SettingToggleRow(title: "Haptics", systemImage: "iphone.radiowaves.left.and.right", isOn: $hapticsOn)
                             SettingDivider()

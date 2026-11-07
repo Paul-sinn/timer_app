@@ -123,7 +123,7 @@ struct CollectionView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: AppSpacing.elementTight) {
             Text("Collection")
-                .font(.title.weight(.bold))
+                .font(AppFont.pageTitle)
                 .foregroundStyle(theme.onPagePrimary)
             HStack {
                 Text("Friends discovered")

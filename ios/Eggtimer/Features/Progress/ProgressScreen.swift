@@ -114,7 +114,7 @@ struct ProgressScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: AppSpacing.section) {
                     Text("Progress")
-                        .font(.title.weight(.bold))
+                        .font(AppFont.pageTitle)
                         .foregroundStyle(theme.onPagePrimary)
 
                     if sideBySide {

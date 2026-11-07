@@ -25,6 +25,8 @@ enum AppSpacing {
     // 모서리 반경
     static let cardCornerRadius: CGFloat = 14
     static let buttonCornerRadius: CGFloat = 12
+    /// 버튼 계단 모서리 한 칸(pt). 2칸 계단이라 모서리가 6pt만큼 깎인다(PixelCornerShape).
+    static let pixelStep: CGFloat = 3
 
     // 보더 두께
     static let borderWidth: CGFloat = 1

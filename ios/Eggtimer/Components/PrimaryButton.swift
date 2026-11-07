@@ -2,7 +2,7 @@
 //  PrimaryButton.swift
 //  Eggtimer
 //
-//  주 액션 버튼. 채움 흰색 / 텍스트 검정 / 모서리 12.
+//  주 액션 버튼. 채움 흰색 / 텍스트 검정 / 계단 모서리(PixelCornerShape, 1.1부터).
 //  (UI_GUIDE.md 컴포넌트 > 버튼 > Primary, 예: 타이머 Start)
 //
 
@@ -25,10 +25,10 @@ struct PrimaryButton: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, AppSpacing.elementTight)
                 .background(AppColor.textPrimary)
-                .clipShape(RoundedRectangle(cornerRadius: AppSpacing.buttonCornerRadius))
+                .clipShape(PixelCornerShape())
                 // 밝은 파스텔 배경에서 크림 버튼 윤곽이 묻히지 않게(어두운 배경에선 거의 안 보임).
                 .overlay(
-                    RoundedRectangle(cornerRadius: AppSpacing.buttonCornerRadius)
+                    PixelCornerShape()
                         .stroke(AppColor.border, lineWidth: AppSpacing.borderWidth)
                 )
         }

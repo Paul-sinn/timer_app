@@ -22,6 +22,8 @@ struct HatchRevealOverlay: View {
     /// 빛이 터져나오는 지점(전역 좌표). 알이 있는 자리 — nil이면 화면 중앙.
     /// 알은 화면 정중앙이 아니라 위쪽에 있어서, 중앙에서 터뜨리면 빛과 알이 어긋난다.
     var origin: CGPoint?
+    /// 섬광 가장자리 색. 등급마다 다르다(AppColor.hatchFlashEdge(for:)). 흰 코어는 공통.
+    var edge: Color = AppColor.hatchFlashEdge
 
     /// "동작 줄이기"가 켜져 있으면 번쩍임을 은은한 발광으로 낮춘다(광과민성 배려).
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -84,10 +86,10 @@ struct HatchRevealOverlay: View {
                     stops: [
                         .init(color: AppColor.hatchFlashCore, location: 0),
                         .init(color: AppColor.hatchFlashCore.opacity(0.70), location: 0.10),
-                        .init(color: AppColor.hatchFlashEdge.opacity(0.55), location: 0.30),
-                        .init(color: AppColor.hatchFlashEdge.opacity(0.32), location: 0.60),
-                        .init(color: AppColor.hatchFlashEdge.opacity(0.14), location: 0.85),
-                        .init(color: AppColor.hatchFlashEdge.opacity(0), location: 1),
+                        .init(color: edge.opacity(0.55), location: 0.30),
+                        .init(color: edge.opacity(0.32), location: 0.60),
+                        .init(color: edge.opacity(0.14), location: 0.85),
+                        .init(color: edge.opacity(0), location: 1),
                     ],
                     center: .center,
                     startRadius: 0,

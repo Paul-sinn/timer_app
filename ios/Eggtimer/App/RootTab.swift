@@ -33,7 +33,7 @@ enum RootTab: CaseIterable, Identifiable {
         case .home:       return "Home"
         case .collection: return "Collection"
         case .progress:   return "Progress"
-        case .myPage:     return "MyPage"
+        case .myPage:     return "Profile"   // 1.1: "MyPage"는 한국식 표현이라 영어권에 맞게 바꿈
         }
     }
 
