@@ -45,8 +45,9 @@ CHARACTERS = {
 TOLERANCE = 40         # 배경으로 볼 색 거리
 MIN_SPECK = 24         # 이보다 작은 조각(px)은 노이즈로 버림
 # 고리(북극곰 3단계 아우라)처럼 테두리와 막힌 안쪽 배경: 배경색과 거의 같은(≤8) 덩어리가 이만큼 크면
-# 그 자리도 배경으로 보고 같은 방식으로 지운다. 흰 털은 배경과 거리 30+라 씨앗이 되지 않는다.
-ENCLOSED_TOL, ENCLOSED_MIN = 8, 200
+# 그 자리도 배경으로 보고 같은 방식으로 지운다. 그늘진 흰 털도 배경과 ≤8인 덩어리를 만든다(북극곰 2단계 action,
+# 눈올빼미 3단계 idle: 최대 441px). 진짜 막힌 배경은 1,204px 이상이라 1000으로 가른다.
+ENCLOSED_TOL, ENCLOSED_MIN = 8, 1000
 CANVAS_H = 660         # 기존 캐릭터 에셋 높이
 PAD_SIDE, PAD_TOP, PAD_BOTTOM = 24, 16, 14   # 기존 에셋 바닥 여백 14px
 
@@ -87,6 +88,7 @@ def remove_background(src: Image.Image) -> Image.Image:
     flood([(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)])
 
     # 막힌 안쪽 배경 찾기: 배경색과 거의 같은 픽셀 덩어리 중 큰 것만 씨앗으로.
+    cleared = im.getchannel("A").histogram()[0]
     tight2, mark = ENCLOSED_TOL * ENCLOSED_TOL, bytearray(w * h)
     for sy in range(h):
         for sx in range(w):
@@ -105,6 +107,9 @@ def remove_background(src: Image.Image) -> Image.Image:
                         q.append((nx, ny))
             if len(comp) >= ENCLOSED_MIN:
                 flood(comp)
+    enclosed = im.getchannel("A").histogram()[0] - cleared
+    if enclosed:   # 털을 배경으로 오인하면 여기 숫자가 튄다 → 빨강 배경 위에서 확인
+        print(f"  enclosed bg: {os.path.basename(getattr(src, 'filename', '?'))} -{enclosed}px")
 
     # 남은 조각: 테두리에 닿거나 아주 작으면 버린다.
     label = bytearray(w * h)
