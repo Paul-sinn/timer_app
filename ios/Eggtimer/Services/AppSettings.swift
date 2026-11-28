@@ -28,4 +28,18 @@ enum AppSettings {
     /// 집중 음악(집중 중에만 도는 잔잔한 루프) 사용 여부. 기본 끔 — 유저가 듣던 음악과 겹치므로 직접 켜게 한다.
     static let focusMusicKey = "focusMusicEnabled"
     static let focusMusicDefault = false
+
+    /// 월드마다 고른 집중 음악(파일 이름). 값이 없거나 모르는 곡이면 그 월드 첫 곡(World.focusMusicTrack(selected:)).
+    static func focusMusicTrackKey(for world: World) -> String { "focusMusicTrack.\(world.rawValue)" }
+
+    /// 집중 음악 빠르기(재생 속도 배율, 음높이는 그대로). 홈 음악 메뉴의 Speed.
+    static let focusMusicTempoKey = "focusMusicTempo"
+    static let focusMusicTempos: [Double] = [1.0, 0.9, 0.8]
+    static let focusMusicTempoDefault = 1.0
+
+    /// 저장값을 고를 수 있는 빠르기 중 가장 가까운 값으로 맞춘다(옛 값·손상 대비).
+    static func clampedFocusMusicTempo(_ raw: Double) -> Double {
+        guard raw.isFinite else { return focusMusicTempoDefault }
+        return focusMusicTempos.min { abs($0 - raw) < abs($1 - raw) } ?? focusMusicTempoDefault
+    }
 }

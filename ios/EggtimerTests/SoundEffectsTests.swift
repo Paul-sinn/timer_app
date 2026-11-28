@@ -65,27 +65,66 @@ struct SoundEffectsTests {
             #expect(Bundle.main.url(forResource: effect.fileName, withExtension: "caf") != nil,
                     "\(effect.fileName).caf 가 앱 번들에 없다")
         }
-        for world in World.allCases {
-            #expect(FocusMusic.fileURL(for: world) != nil, "\(world.rawValue) 집중 음악 파일이 앱 번들에 없다")
+        for track in World.allCases.flatMap(\.focusMusicTracks) {
+            #expect(FocusMusic.fileURL(for: track.file) != nil, "\(track.file).m4a 집중 음악이 앱 번들에 없다")
         }
     }
 
-    // MARK: - 월드별 집중 음악
+    // MARK: - 월드별 집중 음악 목록
 
-    @Test func focusMusicTrackPerWorld() {
-        // 기본 월드는 1.1 곡 그대로, 크리스마스는 오르골 곡. 월드마다 다른 파일이어야 바꾸면 곡이 바뀐다.
-        #expect(World.classic.focusMusicTrack == "music_focus_loop")
-        #expect(World.christmas.focusMusicTrack == "music_focus_loop_christmas")
-        #expect(Set(World.allCases.map(\.focusMusicTrack)).count == World.allCases.count)
+    @Test func focusMusicTracksPerWorld() {
+        // 첫 곡 = 예전부터 있던 곡(기본값이라 업데이트해도 듣던 곡이 그대로). 그 뒤로 PixelLab 곡 A/B.
+        #expect(World.classic.focusMusicTracks.map(\.file) == [
+            "music_focus_loop", "music_grass_wind_a", "music_grass_wind_b",
+            "music_ocean_waves_a", "music_ocean_waves_b", "music_rain_a", "music_rain_b"])
+        #expect(World.christmas.focusMusicTracks.map(\.file) == [
+            "music_focus_loop_christmas", "music_fireplace_a", "music_fireplace_b",
+            "music_snowy_wind_a", "music_snowy_wind_b", "music_sleigh_bells_a", "music_sleigh_bells_b"])
+        // 크리스마스 곡은 기본 월드에서 고를 수 없다.
+        let classic = Set(World.classic.focusMusicTracks.map(\.file))
+        #expect(classic.isDisjoint(with: World.christmas.focusMusicTracks.map(\.file)))
+        #expect(World.allCases.flatMap(\.focusMusicTracks).allSatisfy { !$0.title.isEmpty })
     }
 
     @Test func allMusicTracksShareOneFormat() throws {
         // FocusMusic은 플레이어 노드를 처음 곡의 형식으로 한 번만 잇는다 → 곡을 바꿔도 형식이 같아야 한다.
-        let formats = try World.allCases.map { world in
-            let url = try #require(FocusMusic.fileURL(for: world))
+        let formats = try World.allCases.flatMap(\.focusMusicTracks).map { track in
+            let url = try #require(FocusMusic.fileURL(for: track.file))
             let f = try AVAudioFile(forReading: url).processingFormat
             return "\(f.sampleRate)/\(f.channelCount)"
         }
         #expect(Set(formats).count == 1, "곡마다 형식이 다르다: \(formats)")
+    }
+
+    // MARK: - 고른 곡(월드마다 따로 저장)
+
+    @Test func selectedTrackFallsBackToTheWorldsFirstTrack() {
+        #expect(World.classic.focusMusicTrack(selected: nil).file == "music_focus_loop")
+        #expect(World.classic.focusMusicTrack(selected: "music_rain_b").file == "music_rain_b")
+        // 다른 월드 곡·없어진 곡·이상한 값 → 이 월드 첫 곡
+        #expect(World.classic.focusMusicTrack(selected: "music_fireplace_a").file == "music_focus_loop")
+        #expect(World.christmas.focusMusicTrack(selected: "music_rain_b").file == "music_focus_loop_christmas")
+        #expect(World.christmas.focusMusicTrack(selected: "nope").file == "music_focus_loop_christmas")
+    }
+
+    @Test func eachWorldRemembersItsOwnTrack() {
+        let keys = World.allCases.map(AppSettings.focusMusicTrackKey(for:))
+        #expect(Set(keys).count == World.allCases.count)
+        #expect(!keys.contains(AppSettings.focusMusicKey))   // 켜기/끄기 스위치와 다른 칸
+    }
+
+    // MARK: - 빠르기
+
+    @Test func tempoOptionsAndDefault() {
+        #expect(AppSettings.focusMusicTempos == [1.0, 0.9, 0.8])
+        #expect(AppSettings.focusMusicTempoDefault == 1.0)
+    }
+
+    @Test func storedTempoSnapsToAnAllowedOption() {
+        #expect(AppSettings.clampedFocusMusicTempo(0.9) == 0.9)
+        #expect(AppSettings.clampedFocusMusicTempo(0.86) == 0.9)
+        #expect(AppSettings.clampedFocusMusicTempo(0.5) == 0.8)
+        #expect(AppSettings.clampedFocusMusicTempo(1.3) == 1.0)
+        #expect(AppSettings.clampedFocusMusicTempo(.nan) == 1.0)
     }
 }

@@ -538,25 +538,31 @@ struct HomeView: View {
             if hasCompanion && companionStage >= Creature.maxEvolutionStage {
                 newEggButton
             }
-            // 배경은 설정까지 안 들어가고 그 자리에서 바꾼다(세션 중에도).
-            Button { showThemes = true } label: {
-                Image(systemName: "paintbrush.pointed")
-                    .font(.title3)
-                    .foregroundStyle(theme.onPageSecondary)
+            // 아이콘 3개는 한 묶음으로 조금 촘촘히(좁은 아이폰에서 헤더 폭 아끼기).
+            HStack(spacing: AppSpacing.elementTight) {
+                // 집중 음악: 끄기·곡 고르기·빠르기(설정 화면이 아니라 여기서 바로).
+                FocusMusicMenu(world: world)
+                    .id(world)
+                // 배경은 설정까지 안 들어가고 그 자리에서 바꾼다(세션 중에도).
+                Button { showThemes = true } label: {
+                    Image(systemName: "paintbrush.pointed")
+                        .font(.title3)
+                        .foregroundStyle(theme.onPageSecondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Theme"))
+                .popover(isPresented: $showThemes) { ThemeQuickPicker() }
+                Button { showSettings = true } label: {
+                    Image(systemName: "gearshape")
+                        .font(.title3)
+                        .foregroundStyle(theme.onPageSecondary)
+                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text("Theme"))
-            .popover(isPresented: $showThemes) { ThemeQuickPicker() }
-            Button { showSettings = true } label: {
-                Image(systemName: "gearshape")
-                    .font(.title3)
-                    .foregroundStyle(theme.onPageSecondary)
-            }
-            .buttonStyle(.plain)
         }
         .padding(.top, AppSpacing.elementTight)
         // 집중 음악 켜고 끄기. 헤더는 세로·가로 두 레이아웃에 모두 있어 여기 붙인다(body 사슬엔 안 붙임).
-        .background(FocusMusicDriver(isRunning: session.isRunning, world: world))
+        .background(FocusMusicDriver(isRunning: session.isRunning, world: world).id(world))
     }
 
     /// 우상단 소형 "Get new egg" 토글(최종 진화 시 노출).

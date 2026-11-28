@@ -53,7 +53,7 @@ audio/             # 소리 원본(앱 번들 아님). 파생본은 Resources/So
 ## 소리 파이프라인
 - 원본: `audio/source/`(Higgsfield 생성 mp3 + 크리스마스 합성 flac, 앱 번들 아님, 출처·프롬프트는 `audio/README.md`). **원본은 손대지 않는다.**
 - 파생본: `scripts/make_sounds.py`가 잘라 다듬어 `ios/Eggtimer/Resources/Sounds/`에 쓴다. 효과음 = 무압축 CAF(지연 없음), 음악 = AAC m4a.
-- 재생: 효과음 `SoundPlayer`(+ 규칙 `SoundEffect`), 집중 음악 `FocusMusic`(AVAudioEngine 버퍼 루프 = 이음매 끊김 없음). 곡은 월드마다 `World.focusMusicTrack`.
+- 재생: 효과음 `SoundPlayer`(+ 규칙 `SoundEffect`), 집중 음악 `FocusMusic`(AVAudioEngine 버퍼 루프 = 이음매 끊김 없음). 곡 목록은 월드마다 `World.focusMusicTracks`(고른 곡은 월드별 `AppSettings.focusMusicTrackKey`, 빠르기 `focusMusicTempoKey` → `AVAudioUnitTimePitch`). 켜기·곡·빠르기 메뉴는 홈 헤더 `FocusMusicMenu`(설정 화면엔 없음).
 - CRITICAL: 오디오 세션을 iOS 기본값(`.soloAmbient`)으로 두지 말 것 — 유저가 듣던 음악이 끊긴다. 효과음은 `.ambient`, 집중 음악은 `.playback + .mixWithOthers`(`AppAudioSession`).
 - 설정 키: `AppSettings.soundEffectsKey`(기본 켬) · `focusMusicKey`(기본 끔). 새 소리는 반드시 이 스위치를 따른다.
 - `HomeView.body` 사슬에 `.onChange`를 더하지 말 것(타입체커 한계). 음악은 헤더에 붙인 `FocusMusicDriver`가 켜고 끈다.

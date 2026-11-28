@@ -91,12 +91,36 @@ enum World: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// 집중 음악 파일 이름(Resources/Sounds/*.m4a, scripts/make_sounds.py가 만든다). 월드를 바꾸면 곡도 바뀐다.
-    var focusMusicTrack: String {
+    /// 이 월드에서 고를 수 있는 집중 음악(순서 = 메뉴 순서). 첫 곡이 기본값 — 예전부터 있던 곡이라
+    /// 업데이트해도 듣던 곡이 그대로다. 파일은 Resources/Sounds/*.m4a(scripts/make_sounds.py가 만든다).
+    var focusMusicTracks: [FocusMusicTrack] {
         switch self {
-        case .classic:   return "music_focus_loop"
-        case .christmas: return "music_focus_loop_christmas"
+        case .classic:
+            return [
+                .init(file: "music_focus_loop", title: String(localized: "Lo-fi Beat")),
+                .init(file: "music_grass_wind_a", title: String(localized: "Meadow Breeze 1")),
+                .init(file: "music_grass_wind_b", title: String(localized: "Meadow Breeze 2")),
+                .init(file: "music_ocean_waves_a", title: String(localized: "Ocean Waves 1")),
+                .init(file: "music_ocean_waves_b", title: String(localized: "Ocean Waves 2")),
+                .init(file: "music_rain_a", title: String(localized: "Rainy Day 1")),
+                .init(file: "music_rain_b", title: String(localized: "Rainy Day 2")),
+            ]
+        case .christmas:
+            return [
+                .init(file: "music_focus_loop_christmas", title: String(localized: "Music Box")),
+                .init(file: "music_fireplace_a", title: String(localized: "Fireplace 1")),
+                .init(file: "music_fireplace_b", title: String(localized: "Fireplace 2")),
+                .init(file: "music_snowy_wind_a", title: String(localized: "Snowy Woods 1")),
+                .init(file: "music_snowy_wind_b", title: String(localized: "Snowy Woods 2")),
+                .init(file: "music_sleigh_bells_a", title: String(localized: "Sleigh Bells 1")),
+                .init(file: "music_sleigh_bells_b", title: String(localized: "Sleigh Bells 2")),
+            ]
         }
+    }
+
+    /// 저장해 둔 선택(파일 이름)을 이 월드의 곡으로 푼다. 없거나·다른 월드 곡이거나·없어진 곡이면 첫 곡.
+    func focusMusicTrack(selected: String?) -> FocusMusicTrack {
+        focusMusicTracks.first { $0.file == selected } ?? focusMusicTracks[0]
     }
 
     /// 부화 그릇의 진행 6단계 이미지(EggState.visualStages). 기본 = 알 금 가기, 크리스마스 = 선물상자 뚜껑 열기.
@@ -155,4 +179,11 @@ enum World: String, CaseIterable, Identifiable, Sendable {
               all.contains(where: { counts[$0.imageName, default: 0] == 0 }) else { return all }
         return all.filter { counts[$0.imageName, default: 0] < cap }
     }
+}
+
+/// 집중 음악 한 곡: 파일 이름(Resources/Sounds/<file>.m4a) + 메뉴에 보이는 짧은 이름.
+struct FocusMusicTrack: Identifiable, Equatable, Sendable {
+    let file: String
+    let title: String
+    var id: String { file }
 }

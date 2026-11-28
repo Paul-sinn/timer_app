@@ -2,9 +2,10 @@
 //  FocusMusic.swift
 //  Eggtimer
 //
-//  집중 중에만 도는 잔잔한 lo-fi 루프(설정에서 켜야 재생, 기본 끔).
-//  곡은 월드마다 다르다(`World.focusMusicTrack`): 기본 = 75BPM lo-fi 2구절(25.6초),
-//  크리스마스 = 72BPM 오르골 24마디(80초). 둘 다 scripts/make_sounds.py가 만든다.
+//  집중 중에만 도는 잔잔한 루프(홈의 음악 메뉴에서 켜야 재생, 기본 끔).
+//  고를 수 있는 곡은 월드마다 다르다(`World.focusMusicTracks`, 월드마다 고른 곡을 따로 기억).
+//  빠르기 100/90/80%는 AVAudioUnitTimePitch가 음높이는 그대로 두고 속도만 바꾼다(곡을 다시 틀지 않음).
+//  파일은 전부 scripts/make_sounds.py가 만든 이음매 없는 루프다.
 //
 //  AVAudioPlayer 대신 AVAudioEngine을 쓰는 이유: 파일 전체를 메모리에 풀어 둔 버퍼를
 //  `.loops`로 돌리면 이음매에서 한 샘플도 비지 않는다. AAC 파일을 플레이어로 반복하면
@@ -17,13 +18,15 @@ import SwiftUI
 final class FocusMusic {
     static let shared = FocusMusic()
 
-    static func fileURL(for world: World) -> URL? {
-        Bundle.main.url(forResource: world.focusMusicTrack, withExtension: "m4a")
+    static func fileURL(for track: String) -> URL? {
+        Bundle.main.url(forResource: track, withExtension: "m4a")
     }
     /// 배경으로 깔리는 크기. 파일 자체도 -20 LUFS로 낮춰 두었다.
     static let volume: Float = 0.7
     private static let fadeIn: Double = 1.5
     private static let fadeOut: Double = 0.6
+    /// 곡을 바꿀 때 앞 곡을 줄이는 시간. 바로 끊으면 "뚝" 소리가 난다.
+    private static let switchFade: Double = 0.3
 
     /// 지금 음악을 틀어야 하는가(순수 규칙 — SoundEffectsTests).
     /// 일시정지·휴식·대기 중엔 `isRunning`이 false다(SessionManager).
@@ -33,11 +36,13 @@ final class FocusMusic {
 
     private let engine = AVAudioEngine()
     private let node = AVAudioPlayerNode()
+    /// 플레이어와 믹서 사이. 빠르기만 바꾸고 음높이는 그대로(pitch 0).
+    private let timePitch = AVAudioUnitTimePitch()
     private var buffer: AVAudioPCMBuffer?
-    /// `buffer`에 들어 있는 곡 이름. 월드가 바뀌어 다른 곡이 필요하면 다시 읽는다.
+    /// `buffer`에 들어 있는 곡(파일 이름). 다른 곡을 고르면 다시 읽는다.
     private var track: String?
-    /// 마지막으로 요청받은 월드(출력 장치가 바뀌어 다시 세울 때도 같은 곡).
-    private var world: World = .classic
+    /// 마지막으로 요청받은 곡(출력 장치가 바뀌어 다시 세울 때도 같은 곡).
+    private var wanted = World.classic.focusMusicTracks[0].file
     private var isScheduled = false
     private var fadeTask: Task<Void, Never>?
     /// 유저 입장에서 "음악이 나오는 중"인가. 효과음이 오디오 세션을 덮어쓰지 않게 참고한다.
@@ -51,23 +56,37 @@ final class FocusMusic {
             MainActor.assumeIsolated {
                 guard let self, self.isPlaying else { return }
                 self.isPlaying = false
-                self.setPlaying(true, world: self.world)
+                self.setPlaying(true, track: self.wanted)
             }
         }
     }
 
-    func setPlaying(_ playing: Bool, world: World) {
-        self.world = world
+    func setPlaying(_ playing: Bool, track: String) {
+        wanted = track
         playing ? start() : stop()
+    }
+
+    /// 빠르기(1.0·0.9·0.8). 도는 중에도 바로 적용된다 — 루프를 처음부터 다시 틀지 않는다.
+    func setTempo(_ tempo: Double) {
+        let rate = Float(AppSettings.clampedFocusMusicTempo(tempo))
+        timePitch.rate = rate
+        timePitch.bypass = rate == 1   // 100%는 시간 늘이기 처리 없이 원음 그대로
     }
 
     private func start() {
         // 시스템(전화·백그라운드)이 엔진을 멈췄으면 isPlaying만 믿지 않고 다시 세운다.
-        let wanted = world.focusMusicTrack
-        if isPlaying, engine.isRunning, node.isPlaying, track == wanted { return }
+        if isPlaying, engine.isRunning, node.isPlaying {
+            guard track != wanted else { return }
+            // 도는 중에 다른 곡을 골랐다: 짧게 줄인 뒤 새 곡을 처음부터 페이드인.
+            fade(to: 0, over: Self.switchFade) { [weak self] in
+                guard let self, self.isPlaying else { return }
+                self.isPlaying = false
+                self.start()
+            }
+            return
+        }
         if track != wanted, node.engine != nil {   // 처음(아직 안 이은 노드)엔 멈출 것이 없다
-            // 다른 월드의 곡: 예약해 둔 버퍼를 버리고 새 곡을 처음부터 페이드인한다.
-            // 틀던 곡은 바로 끊기지만, 집중 중 월드를 바꾸면 홈이 알을 리셋(세션 정지)하므로 실제론 거의 안 생긴다.
+            // 다른 곡: 예약해 둔 버퍼를 버리고 새 곡을 처음부터 건다.
             node.stop()
             isScheduled = false
         }
@@ -75,7 +94,9 @@ final class FocusMusic {
         AppAudioSession.useMusic()
         if node.engine == nil {
             engine.attach(node)
-            engine.connect(node, to: engine.mainMixerNode, format: buffer.format)
+            engine.attach(timePitch)
+            engine.connect(node, to: timePitch, format: buffer.format)
+            engine.connect(timePitch, to: engine.mainMixerNode, format: buffer.format)
         }
         if !engine.isRunning {
             // 전화·백그라운드 등으로 엔진이 멈췄다면 예약해 둔 버퍼도 사라졌다고 보고 다시 건다.
@@ -121,27 +142,39 @@ final class FocusMusic {
     }
 
     private func loadBuffer() -> AVAudioPCMBuffer? {
-        if let buffer, track == world.focusMusicTrack { return buffer }
+        if let buffer, track == wanted { return buffer }
         // 노드는 처음 곡의 형식으로 한 번만 잇는다 → 곡마다 형식이 같아야 한다(allMusicTracksShareOneFormat).
-        guard let url = Self.fileURL(for: world),
+        // 메모리: 곡 전체를 풀어 둔다(가장 긴 137초 ≈ 48MB). 이음매가 한 샘플도 비지 않는 대가.
+        guard let url = Self.fileURL(for: wanted),
               let file = try? AVAudioFile(forReading: url),
               let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat,
                                             frameCapacity: AVAudioFrameCount(file.length)),
               (try? file.read(into: buffer)) != nil else { return nil }
         self.buffer = buffer
-        track = world.focusMusicTrack
+        track = wanted
         return buffer
     }
 }
 
 /// 홈 화면에 붙여 두는 보이지 않는 뷰. 집중 상태·설정·앱 전환을 보고 음악을 켜고 끈다.
 /// HomeView.body의 수식어 사슬이 타입체커 한계라 거기에 .onChange를 더하지 않고 이 뷰로 분리했다.
+/// 월드가 바뀌면 고른 곡 키도 바뀌므로 부르는 쪽에서 `.id(world)`로 새로 만든다.
 struct FocusMusicDriver: View {
     let isRunning: Bool
-    /// 이 월드의 곡을 튼다(World.focusMusicTrack).
-    let world: World
+    private let world: World
     @AppStorage(AppSettings.focusMusicKey) private var enabled = AppSettings.focusMusicDefault
+    @AppStorage(AppSettings.focusMusicTempoKey) private var tempo = AppSettings.focusMusicTempoDefault
+    /// 이 월드에서 고른 곡(파일 이름). 빈 값·모르는 곡이면 첫 곡.
+    @AppStorage private var selected: String
     @Environment(\.scenePhase) private var scenePhase
+
+    init(isRunning: Bool, world: World) {
+        self.isRunning = isRunning
+        self.world = world
+        _selected = AppStorage(wrappedValue: "", AppSettings.focusMusicTrackKey(for: world))
+    }
+
+    private var track: String { world.focusMusicTrack(selected: selected).file }
 
     private var shouldPlay: Bool {
         FocusMusic.shouldPlay(enabled: enabled, isRunning: isRunning, isForeground: scenePhase == .active)
@@ -150,9 +183,13 @@ struct FocusMusicDriver: View {
     var body: some View {
         Color.clear
             .accessibilityHidden(true)
-            .onAppear { FocusMusic.shared.setPlaying(shouldPlay, world: world) }
-            .onChange(of: shouldPlay) { _, play in FocusMusic.shared.setPlaying(play, world: world) }
-            .onChange(of: world) { _, world in FocusMusic.shared.setPlaying(shouldPlay, world: world) }
+            .onAppear {
+                FocusMusic.shared.setTempo(tempo)
+                FocusMusic.shared.setPlaying(shouldPlay, track: track)
+            }
+            .onChange(of: shouldPlay) { _, play in FocusMusic.shared.setPlaying(play, track: track) }
+            .onChange(of: track) { _, track in FocusMusic.shared.setPlaying(shouldPlay, track: track) }
+            .onChange(of: tempo) { _, tempo in FocusMusic.shared.setTempo(tempo) }
         // onDisappear에서 끄지 않는다: 집중 중 도감 탭을 구경해도 음악은 이어져야 한다.
     }
 }
