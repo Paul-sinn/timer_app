@@ -26,7 +26,7 @@ Hatcho：番茄钟专注计时器
 专注一次，蛋就裂开一点。坚持到底，就能孵出随机的像素伙伴；继续一起专注，看它一步步进化到最终形态。毒舌的蛋和性格各异的伙伴，会一路陪你吐槽、为你打气。普通计时与番茄钟双模式，无广告。
 ```
 
-## Description — 729 characters
+## Description — 806 characters
 ```
 专注的时候，有一颗蛋在等你。
 
@@ -54,7 +54,10 @@ Hatcho 是一款像素风专注计时器。开始计时，放下手机，蛋会�
 • 专注时可保持屏幕常亮，可开关触感反馈
 • 多款背景主题，随心切换
 • 不登录也能完整使用，数据保存在本设备上
-• 使用 Apple 或 Google 登录后，专注记录和伙伴会备份到云端，并在多台设备间同步
+• 使用 Apple 登录后，专注记录和伙伴会备份到云端，并在多台设备间同步
+
+【圣诞世界（App 内购买）】
+从礼物盒里孵出10位冬日伙伴——从圣诞老人企鹅到传说级的北极熊。包含2款雪景背景、飘雪效果和7首温馨的专注音乐。购买前即可查看孵化概率。
 
 没有广告，只有你、计时器和一颗等着孵化的蛋。
 
@@ -70,10 +73,50 @@ Hatcho 是一款像素风专注计时器。开始计时，放下手机，蛋会�
 | hatch/evolve after each break | Pomodoro rules caption |
 | 4 rarities, longer focus = better odds | `Rarity`, "Focus longer, luckier hatches" card |
 | 3 evolution stages | `CREATURES.md` / `Creature.maxEvolutionStage` |
-| 12 collection slots | `CREATURES.md` §1 (7 species, 12 slots) |
+| 12 collection slots | `CREATURES.md` §1 (Classic world: 7 species, 12 slots) |
 | poke reactions | `.pestered` dialogue lines |
 | coffee / stretch / nap break scenes | `BreakScene` strings |
 | focus quality ≤100, deductions | "What's Focus quality?" string |
 | weekly / monthly charts | Progress tab Weekly/Monthly |
-| works without login; Apple/Google sign-in → cloud backup + sync | MyPage strings, CLAUDE.md |
+| works without login; Apple sign-in → cloud backup + sync | Profile tab strings. Google sign-in is still off (`GoogleAuth.isConfigured` = false) → not mentioned |
+| 圣诞世界: one non-consumable IAP — 10 creatures, 2 backgrounds, falling snow, 7 tracks, odds shown before purchase | `World`, `AppTheme.world`, `WorldPackSheet` (`com.paulsin.hatchly.world.christmas`) |
 | no ads | brief |
+
+---
+
+## 1.1 업데이트
+
+> 1.1 (크리스마스 업데이트) 제출 때 App Store Connect에 넣는 문구. 글자 수 = Python `len()`.
+
+### In-App Purchase — Display Name (4 / 30)
+```
+圣诞世界
+```
+
+### In-App Purchase — Description (22 / 55)
+```
+孵出10位冬日伙伴，礼物盒蛋、雪景和专注音乐
+```
+
+### Promotional Text — 시즌 동안 위 문구 대신 (46 / 170)
+```
+圣诞世界来啦！从礼物盒里孵出10位冬日伙伴，还有飘落的雪花、雪景背景和温馨的八音盒专注音乐。
+```
+
+### What's New in 1.1 (211 / 4000)
+```
+圣诞世界来啦！🎄
+• 全新“圣诞世界”扩展包：从礼物盒里孵出10位冬日伙伴，还有2款雪景背景、飘雪效果和7首温馨的专注音乐。
+• 首页新增音乐菜单：挑选专注音乐，还能放慢到90%或80%。
+• 新增6首免费 Lo-fi 音乐——草原微风、海浪和雨天。
+• 新增蛋裂开和孵化的音效（可在“设置”中关闭）。
+• Hatcho 现已支持韩语、日语和简体中文。
+• 全新像素字体、更精致的按钮、稀有度光效，以及全新的“我的”页面。
+```
+
+### 메모
+- Source: zh-Hans translator output, 2026-11-28. Names follow `i18n/zh-Hans.json`.
+- The 【圣诞世界（App 内购买）】 block in the Description above is the 1.1 insert (before the closing lines). This description uses 【…】 headings instead of ■.
+- 7 tracks = 壁炉 1·2, 八音盒, 雪中森林 1·2, 雪橇铃声 1·2. 2 backgrounds = 平安夜 · 雪夜.
+- "a new Profile tab" → 全新的“我的”页面: the zh-Hans tab was already called 我的.
+- 扩展包 (expansion pack) is used only in What's New. The in-app name is always 圣诞世界.

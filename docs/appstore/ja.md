@@ -24,7 +24,7 @@ Not repeated from name/subtitle: 集中・タイマー・たまご・育成・�
 集中するほど、たまごにヒビが入って…ふ化！ 生まれるのはニワトリ、スライム、黒ねこ、それとも伝説の白虎や不死鳥？ 勉強や作業の時間が、かわいい図鑑になっていきます。広告なし・日本語対応。
 ```
 
-## Description (1022 chars)
+## Description (1125 chars)
 ```
 集中すると、たまごが育つ。
 Hatcho（ハッチョ）は、ドット絵のいきものと一緒にがんばれる集中タイマーです。
@@ -58,12 +58,15 @@ Hatcho（ハッチョ）は、ドット絵のいきものと一緒にがんば�
 ■ 登場する仲間たち
 表情ちがいのニワトリ6きょうだい、スライム、ちびザウルス、黒ねこ、金のひよこ、そして伝説の白虎と不死鳥。全12の仲間が図鑑で待っています。
 
+■ クリスマスワールド（アプリ内課金）
+プレゼント箱から、冬の仲間10匹がふ化します。サンタペンギンから伝説のシロクマまで。雪景色の背景2種類、降る雪の演出、心あたたまる集中BGM 7曲つき。ふ化確率は購入前に確認できます。
+
 ■ 集中度スコアについて
 完了したセッションは1回につき最大100点。途中で終了したり、アプリから離れたり、長く中断したりすると減点されます。スマホに気を取られずに集中できたかが、ひと目でわかります。
 
 ■ データについて
 ログインしなくても使えます。データはこの端末に保存されます。
-Apple または Google でサインインすると、集中の記録と仲間をクラウドにバックアップでき、ほかのデバイスでも続きから使えます。
+Apple でサインインすると、集中の記録と仲間をクラウドにバックアップでき、ほかのデバイスでも続きから使えます。
 
 ■ 広告なし
 集中のじゃまになる広告は表示されません。
@@ -73,8 +76,47 @@ Apple または Google でサインインすると、集中の記録と仲間を
 
 ## Fact check (claims ↔ app)
 - 25/50/75 min options; Pomodoro 25 focus / 5 break / 15 long break every 4 blocks (`PomodoroConfig`, release values).
-- Egg cracks 6 stages; creature evolves 3 stages; collection 12 slots; 4 rarities; longer session = better odds (`About focus rewards` card).
+- Egg cracks 6 stages; creature evolves 3 stages; collection 12 slots (Classic world); 4 rarities; longer session = better odds (`About focus rewards` card).
 - Focus score max 100, deductions for ending early / leaving app / long distractions (string `Each finished session scores up to 100…`).
-- 6 themes (`AppTheme`: Nest, Midnight, Cocoa, Butter, Mint, Lavender — all free).
-- Works without login; Apple/Google sign-in for cloud backup + cross-device sync. No ads.
+- 6 themes (`AppTheme`: Nest, Midnight, Cocoa, Butter, Mint, Lavender — all free). The 2 Christmas themes come with Christmas World.
+- Works without login; Sign in with Apple for cloud backup + cross-device sync. Google sign-in is still off (`GoogleAuth.isConfigured` = false), so the description no longer mentions Google. No ads.
+- 1.1: the only paid item is Christmas World (non-consumable IAP `com.paulsin.hatchly.world.christmas`): 10 creatures, 2 backgrounds, falling snow, 7 focus tracks; odds are shown on the purchase sheet before buying (`WorldPackSheet`).
 - Button names quoted in 使い方 match the app UI: 「ふ化させる」(Reveal), 「集中を続ける」(Keep focusing).
+
+---
+
+## 1.1 업데이트
+
+> 1.1 (크리스마스 업데이트) 제출 때 App Store Connect에 넣는 문구. 글자 수 = Python `len()`.
+
+### In-App Purchase — Display Name (9 / 30)
+```
+クリスマスワールド
+```
+
+### In-App Purchase — Description (26 / 55)
+```
+冬の仲間10匹・プレゼント箱のたまご・雪景色とBGM
+```
+
+### Promotional Text — 시즌 동안 위 문구 대신 (77 / 170)
+```
+クリスマスワールドが登場！プレゼント箱から冬の仲間10匹がふ化。降る雪、雪景色の背景、オルゴールのやさしい集中BGMといっしょに、冬の集中時間を楽しもう。
+```
+
+### What's New in 1.1 (281 / 4000)
+```
+クリスマスワールドが登場！🎄
+• 新しい「クリスマスワールド」パック：プレゼント箱から冬の仲間10匹がふ化。雪景色の背景2種類、降る雪、心あたたまる集中BGM 7曲つき。
+• ホームに音楽メニューを追加：集中BGMを選んで、90%・80%のスロー再生もできます。
+• 無料のローファイ曲を6曲追加 — 草原のそよ風、波の音、雨の日。
+• ヒビが入るときとふ化するときの効果音を追加（「設定」でオフにできます）。
+• Hatchoが日本語・韓国語・簡体字中国語に対応しました。
+• 新しいドット絵フォント、ボタンの改良、レア度の光る演出、マイページのリニューアル。
+```
+
+### 메모
+- Source: ja translator output, 2026-11-28. Names match `i18n/ja.json`: クリスマスワールド・サンタペンギン・シロクマ; track names 草原のそよ風・波の音・雨の日.
+- The "■ クリスマスワールド" block in the Description above is the 1.1 insert (after ■ 登場する仲間たち).
+- "a new Profile tab": the Japanese tab name stays マイページ (same as 1.0), so What's New says マイページのリニューアル.
+- The language line lists 日本語 first for Japanese readers.

@@ -46,37 +46,246 @@
       }
     },
     "...Gently." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…やさしくな。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…살살."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……轻点。"
+          }
+        }
+      }
     },
     "...Good." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…よし。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…좋다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……好。"
+          }
+        }
+      }
     },
     "...Good. Keep going." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…いいぞ。続けろ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…잘했다. 계속."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……很好。继续。"
+          }
+        }
+      }
     },
     "...Here." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…ここにいる。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…여기."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……在。"
+          }
+        }
+      }
     },
     "...Hm." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…む。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…흠."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……唔。"
+          }
+        }
+      }
     },
     "...I'll come out when the poking stops." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…つんつんがやんだら、出ていくね。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…그만 찌르면 나올게."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……不戳了我再出来。"
+          }
+        }
+      }
     },
     "...I'll watch." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…見ている。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…지켜보마."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……我看着。"
+          }
+        }
+      }
     },
     "...I'm here." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…そばにいる。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…옆에 있다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……我在。"
+          }
+        }
+      }
     },
     "...I'm peeking. Just a little." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…のぞいてるよ。ちょっとだけ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…빼꼼. 아주 조금만."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……我在偷看。就一点点。"
+          }
+        }
+      }
     },
     "...No rush." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…急ぐな。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…천천히."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……不急。"
+          }
+        }
+      }
     },
     "...Oh. H-hi." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…あ。こ、こんにちは。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…아. 아, 안녕."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……啊。你、你好。"
+          }
+        }
+      }
     },
     "...Okay, one more. No. That's it." : {
       "localizations" : {
@@ -101,28 +310,180 @@
       }
     },
     "...Proud." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…誇らしい。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…장하다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……为你骄傲。"
+          }
+        }
+      }
     },
     "...Steady." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…その調子。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…꾸준히."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……稳。"
+          }
+        }
+      }
     },
     "...Still here. No need to poke." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…まだいる。つつかなくていい。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…여기 있다. 찌르지 않아도."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……一直在。不用戳。"
+          }
+        }
+      }
     },
     "...Thanks for staying with me today. (ducks back in)" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…今日もいっしょにいてくれて、ありがとう。（また引っこむ）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…오늘도 같이 있어 줘서 고마워. (다시 쏙)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……谢谢你今天陪着我。（又缩回去）"
+          }
+        }
+      }
     },
     "...That tickles." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…くすぐったい。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…간지럽다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……痒。"
+          }
+        }
+      }
     },
     "...The sleigh waits. Finish this." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…そりが待っている。これを終わらせろ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…썰매는 기다린다. 이것부터 끝내라."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……雪橇在等。做完这个。"
+          }
+        }
+      }
     },
     "...Warm enough?" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…寒くないか。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…춥지 않나?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "……暖和吗？"
+          }
+        }
+      }
     },
     "· %lld" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· %lld"
+          }
+        }
+      }
     },
     "“%@”" : {
       "localizations" : {
@@ -147,7 +508,26 @@
       }
     },
     "(%@ each)" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "（各%@）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(마리당 %@)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "（每只%@）"
+          }
+        }
+      }
     },
     "%@ %@" : {
       "localizations" : {
@@ -282,7 +662,26 @@
       }
     },
     "%@ World" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ワールド"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 월드"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@世界"
+          }
+        }
+      }
     },
     "%lld / 100" : {
       "comment" : "A description of the average focus score. The argument is the average focus score, rounded to the nearest whole number.",
@@ -375,10 +774,48 @@
       }
     },
     "%lld new friends · yours forever" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい仲間%lld匹 · 買い切り"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 친구 %lld마리 · 평생 소장"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld位新伙伴 · 永久拥有"
+          }
+        }
+      }
     },
     "%lld new friends to hatch" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい仲間%lld匹に出会える"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부화할 새 친구 %lld마리"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld位新伙伴等你孵化"
+          }
+        }
+      }
     },
     "%lld pts" : {
       "localizations" : {
@@ -447,7 +884,26 @@
       }
     },
     "%lld%%" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        }
+      }
     },
     "%lldh" : {
       "localizations" : {
@@ -516,7 +972,26 @@
       }
     },
     "•" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "•"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "•"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "•"
+          }
+        }
+      }
     },
     "+%lld%%" : {
       "localizations" : {
@@ -815,7 +1290,26 @@
       }
     },
     "A present for you: you're doing amazing!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キミにプレゼント：すっごくがんばってるよ！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선물이야: 너 진짜 잘하고 있어!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送你一份礼物：你超棒的！"
+          }
+        }
+      }
     },
     "A thousand rebirths, and still... poked." : {
       "localizations" : {
@@ -1042,7 +1536,26 @@
       }
     },
     "Another gift for the sack: you stayed. Nice!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "袋にまたプレゼント追加：キミが続けてくれた。やったね！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자루에 선물 하나 더: 자리를 지켰어. 좋아!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "又一份礼物装进袋子：你坚持住了。真棒！"
+          }
+        }
+      }
     },
     "Apple sign-in failed: %@" : {
       "localizations" : {
@@ -1067,7 +1580,26 @@
       }
     },
     "Arctic Fox" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホッキョクギツネ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "북극여우"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "北极狐"
+          }
+        }
+      }
     },
     "Are we studying or sightseeing?" : {
       "localizations" : {
@@ -1246,7 +1778,26 @@
       }
     },
     "Bonus compliment: you're steady as a sleigh!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おまけのほめ言葉：キミ、そりみたいに安定してる！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보너스 칭찬: 썰매처럼 든든해!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "附赠一句夸奖：你稳得像雪橇一样！"
+          }
+        }
+      }
     },
     "Bookworm Hen" : {
       "localizations" : {
@@ -1337,7 +1888,26 @@
       }
     },
     "Brr. Perfect. Let's begin." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ぶるる。ちょうどいい。はじめよっか。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부르르. 딱 좋아. 시작하자~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好冷～完美。开始吧。"
+          }
+        }
+      }
     },
     "Buff Hen" : {
       "localizations" : {
@@ -1472,10 +2042,48 @@
       }
     },
     "Careful, I'm crispy. So keep your focus crispy today." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "気をつけて、わたしサクサクなのです。だから今日は、あなたの集中もサクサクに。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조심해, 나 바삭해. 대신 오늘 너도 바삭하게 집중해."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小心，我很脆。所以今天你也要专注得干脆利落。"
+          }
+        }
+      }
     },
     "Careful, the hat's already crooked." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "気をつけて、帽子もうナナメなんだから。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조심해, 모자 벌써 삐뚤어졌어."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小心，帽子已经歪了。"
+          }
+        }
+      }
     },
     "Careful. I burn." : {
       "localizations" : {
@@ -1632,19 +2240,114 @@
       }
     },
     "Chief Bear barely talks and still gets it done. Like you!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クマ隊長はほとんどしゃべらないのに、ちゃんとやりとげるんだ。キミみたい！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "곰 대장님은 말 없이도 다 해내. 너처럼!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "熊队长话很少，却什么都能办好。就像你！"
+          }
+        }
+      }
     },
     "Chief Bear never gets poked like this!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クマ隊長はこんなにつつかれないもん！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "곰 대장님은 이렇게 안 찔린단 말이야!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "熊队长才不会被这样戳呢！"
+          }
+        }
+      }
     },
     "Christmas" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリスマス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "크리스마스"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圣诞"
+          }
+        }
+      }
     },
     "Christmas Eve" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリスマスイブ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "크리스마스 이브"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平安夜"
+          }
+        }
+      }
     },
     "Classic" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クラシック"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기본"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "经典"
+          }
+        }
+      }
     },
     "Cloud sync paused" : {
       "comment" : "Text displayed in a sync state display when cloud syncing is paused.",
@@ -1715,7 +2418,26 @@
       }
     },
     "Cold? I'm right here. Let's do one more round!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "寒い？そばにいるよ。もう1回いこっ！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추워? 나 옆에 있잖아. 한 판만 더 하자!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "冷吗？我就在你身边。再来一轮吧！"
+          }
+        }
+      }
     },
     "Collect the friends you hatch" : {
       "localizations" : {
@@ -1808,7 +2530,26 @@
       }
     },
     "Compliment delivery! ...I'll be just like Chief Bear someday." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほめ言葉のお届けでーす！…ぼくもいつか、クマ隊長みたいになるんだ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "칭찬 선물 배달 왔습니다! …나도 크면 곰 대장님처럼 될 거야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夸夸快递到！……我以后也要像熊队长一样。"
+          }
+        }
+      }
     },
     "Consistency beats intensity. Study says so." : {
       "localizations" : {
@@ -1877,7 +2618,26 @@
       }
     },
     "Cool head, steady focus. Literally." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "頭はひんやり、集中は安定。文字どおりね。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "머리는 차갑게, 집중은 꾸준히. 진짜로 차가워~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "头脑冷静，专注稳定。字面意义上的冷。"
+          }
+        }
+      }
     },
     "Could be a coincidence." : {
       "localizations" : {
@@ -1968,10 +2728,48 @@
       }
     },
     "Crackle crackle. That means 'great job.'" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パチパチ。それは「よくできました」って意味！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "타닥타닥. '잘하고 있어'라는 뜻이야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "噼啪噼啪。意思是“干得漂亮”。"
+          }
+        }
+      }
     },
     "Crackle! Let's warm things up." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パチッ！あったかくしていこう！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "타닥! 분위기 좀 데워 볼까!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "噼啪！来暖暖场子吧。"
+          }
+        }
+      }
     },
     "Cracks don't appear in a day. Keep going." : {
       "localizations" : {
@@ -1996,7 +2794,26 @@
       }
     },
     "Crisp edges, crisp focus." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ふちはサクッと、集中もサクッと。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바삭한 테두리, 바삭한 집중."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "边缘酥脆，专注干脆。"
+          }
+        }
+      }
     },
     "Cross-device sync on" : {
       "localizations" : {
@@ -2021,7 +2838,26 @@
       }
     },
     "Crumbs! You're making crumbs!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "くずが！くずが出ちゃうのです！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부스러기! 부스러기 떨어진다고!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掉渣了！你戳得我掉渣了！"
+          }
+        }
+      }
     },
     "Current streak" : {
       "localizations" : {
@@ -2376,10 +3212,48 @@
       }
     },
     "Don't mind me. Just guarding your snacks." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "気にしないで。キミのおやつを見張ってるだけ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "신경 쓰지 마. 네 간식 지키는 중이야~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "别管我，我只是在看守你的零食。"
+          }
+        }
+      }
     },
     "Don't turn on the heater... let's just focus. I melt, okay?" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヒーターつけないで…集中しよ。ぼく、とけるんだからね？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "히터 켜지 마… 그냥 집중하자. 녹는다고."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "别开暖气……专心就好。我会化的，好吗？"
+          }
+        }
+      }
     },
     "Don't you dare check your phone." : {
       "localizations" : {
@@ -2426,7 +3300,26 @@
       }
     },
     "Drip... no wait, false alarm. Keep going." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ぽたっ…あ、ちがった、気のせい。続けよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "똑… 아, 아니다. 괜찮아. 계속해~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滴答……啊不对，虚惊一场。继续。"
+          }
+        }
+      }
     },
     "Each finished session scores up to 100. You lose points for ending early, leaving the app, or long distractions. This is the average across your sessions." : {
       "comment" : "A description of the focus quality metric.",
@@ -2453,13 +3346,70 @@
       }
     },
     "Each quiet minute is a star on your map." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "静かな1分は、きみの地図にともる星ひとつ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조용한 1분마다 네 지도에 별이 하나씩 생겨."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每一分安静，都是你星图上的一颗星。"
+          }
+        }
+      }
     },
     "Easy, I'm still a tiny flame!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やさしくね、まだちっちゃい炎なんだから！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "살살, 나 아직 꼬마 불씨라고!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点，我还是个小火苗呢！"
+          }
+        }
+      }
     },
     "Easy. I'm navigating here." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "落ち着け。今ナビ中なんだ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "살살. 나 지금 길 찾는 중이야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点，我在带路呢。"
+          }
+        }
+      }
     },
     "Edit your name" : {
       "localizations" : {
@@ -2484,7 +3434,26 @@
       }
     },
     "Eep! Back in the box!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ひゃっ！箱にもどる！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "히익! 상자 속으로!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "呀！缩回盒子里！"
+          }
+        }
+      }
     },
     "Effort becomes flame. Keep feeding it." : {
       "localizations" : {
@@ -2509,7 +3478,26 @@
       }
     },
     "Elf Penguin" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エルフペンギン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "엘프 펭귄"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "精灵企鹅"
+          }
+        }
+      }
     },
     "Energy up! Focus up! Let's GO!" : {
       "localizations" : {
@@ -2666,7 +3654,26 @@
       }
     },
     "Even the moon takes its time to fill." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月だって、満ちるのには時間をかける。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "달도 차오르는 데는 시간이 걸린단다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "月亮也要慢慢才会圆。"
+          }
+        }
+      }
     },
     "Even treasure needs time buried before it shines." : {
       "localizations" : {
@@ -2691,10 +3698,48 @@
       }
     },
     "Even wise owls get ticklish." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "かしこいフクロウだって、くすぐったいものはくすぐったい。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현명한 올빼미도 간지러운 건 못 참아."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再聪明的猫头鹰也怕痒。"
+          }
+        }
+      }
     },
     "Every minute is another log on the fire." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1分ごとに、暖炉の薪が1本ふえていく！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1분 1분이 장작 하나씩이야!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每一分钟，都是往火里添的一根柴。"
+          }
+        }
+      }
     },
     "Every minute you focus, I get shinier. Somehow." : {
       "localizations" : {
@@ -2741,7 +3786,26 @@
       }
     },
     "Every poke costs me a snowflake." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "つつかれるたび、雪がひとひら減るんだよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찌를 때마다 눈송이 하나씩 녹아~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每戳一下，我就少一片雪花。"
+          }
+        }
+      }
     },
     "Every roar starts as a tiny growl. Keep growling." : {
       "localizations" : {
@@ -2922,7 +3986,26 @@
       }
     },
     "Fine work. Not a crumb out of place." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いい仕事なのです。くずひとつ、こぼれていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "훌륭해. 부스러기 하나 흐트러짐 없어."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "做得好。一粒碎屑都没掉。"
+          }
+        }
+      }
     },
     "Fine. Take five. Don't get comfortable." : {
       "localizations" : {
@@ -2991,7 +4074,26 @@
       }
     },
     "Fingers off the workbench." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作業台から手をどけて。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작업대에서 손 떼."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手指离工作台远点。"
+          }
+        }
+      }
     },
     "Finish a focus session and it'll show up here" : {
       "localizations" : {
@@ -3038,10 +4140,48 @@
       }
     },
     "Fireplace 1" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暖炉 1"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "벽난로 1"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "壁炉 1"
+          }
+        }
+      }
     },
     "Fireplace 2" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暖炉 2"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "벽난로 2"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "壁炉 2"
+          }
+        }
+      }
     },
     "Five minutes. I'm counting." : {
       "localizations" : {
@@ -3220,7 +4360,26 @@
       }
     },
     "Focus music" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "集中BGM"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "집중 음악"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "专注音乐"
+          }
+        }
+      }
     },
     "Focus quality" : {
       "comment" : "Label for the focus quality stat card.",
@@ -3423,10 +4582,48 @@
       }
     },
     "Fog's thick out there. Good thing I'm shining." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外は霧が濃いな。オレが光っててよかっただろ？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "밖에 안개 자욱하네. 내가 빛나서 다행이지."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外面雾好大。幸好有我在发光。"
+          }
+        }
+      }
     },
     "Freshly baked. Handle with care." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "焼きたてなのです。取り扱い注意。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "갓 구웠어. 조심히 다뤄 줘."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刚出炉的。小心轻放。"
+          }
+        }
+      }
     },
     "Fri" : {
       "localizations" : {
@@ -3473,10 +4670,48 @@
       }
     },
     "Front of the sled feels good, huh? I'd know." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そりの先頭は気持ちいいだろ？オレが言うんだから間違いない。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "썰매 맨 앞, 기분 좋지? 난 잘 알지."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "站在雪橇最前面很爽吧？我最懂了。"
+          }
+        }
+      }
     },
     "Front of the sled. Obviously." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そりの先頭。当然だろ？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "썰매 맨 앞자리. 당연히 나지."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪橇最前面？当然是我。"
+          }
+        }
+      }
     },
     "Fully evolved ✨" : {
       "localizations" : {
@@ -3501,7 +4736,26 @@
       }
     },
     "Gently. I snap." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やさしく。パキッといくのです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "살살. 나 부러져."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点。我会断的。"
+          }
+        }
+      }
     },
     "Get a new egg?" : {
       "localizations" : {
@@ -3526,7 +4780,26 @@
       }
     },
     "Get distracted and I'm eating your snack~ For real." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よそ見したら、キミのおやつ食べちゃうよ〜。本気で。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "딴짓하면 네 간식 내가 먹는다~ 진짜로."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分心的话，你的零食我就吃掉啦～说真的。"
+          }
+        }
+      }
     },
     "Get new egg" : {
       "localizations" : {
@@ -3551,10 +4824,48 @@
       }
     },
     "Gift Box Penguin" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "はこいりペンギン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선물상자 펭귄"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "礼物盒企鹅"
+          }
+        }
+      }
     },
     "Gingerbread Chick" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クッキーひよこ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진저브레드 병아리"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "姜饼小鸡"
+          }
+        }
+      }
     },
     "Gold doesn't shine without pressure. Neither do you." : {
       "localizations" : {
@@ -3579,7 +4890,26 @@
       }
     },
     "Golden brown takes patience. So does this." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "こんがりきつね色には、忍耐が必要なのです。これも同じ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "노릇노릇해지려면 기다려야 해. 이것도 마찬가지."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "烤到金黄要有耐心。专注也是。"
+          }
+        }
+      }
     },
     "Golden Chick" : {
       "localizations" : {
@@ -3604,10 +4934,48 @@
       }
     },
     "Good things come out of a slow oven." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いいものは、じっくり焼くオーブンから生まれるのです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "좋은 건 천천히 구워져 나와."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好东西都是慢火烤出来的。"
+          }
+        }
+      }
     },
     "Good work hides in the small details." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いい仕事は、小さなところに宿る。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "좋은 작품은 작은 디테일에 숨어 있어."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好手艺藏在细节里。"
+          }
+        }
+      }
     },
     "Good. Now do it again." : {
       "localizations" : {
@@ -3722,7 +5090,26 @@
       }
     },
     "Hands are toasty. Please stop." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手がぽかぽかだよ。やめて〜。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "손이 너무 따끈해. 제발 그만~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手太暖了。求你停下。"
+          }
+        }
+      }
     },
     "Hands off the merchandise." : {
       "localizations" : {
@@ -3769,7 +5156,26 @@
       }
     },
     "Hatch odds" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ふ化確率"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부화 확률"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "孵化概率"
+          }
+        }
+      }
     },
     "Hatch progress" : {
       "localizations" : {
@@ -3838,13 +5244,70 @@
       }
     },
     "Heh. Found you." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "へへっ。みーつけた。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "헤헤. 찾았다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "嘿嘿，找到你了。"
+          }
+        }
+      }
     },
     "Hey, I'm hot! ...Like, actually. Careful." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ちょっと、熱いよ！…ほんとに。気をつけて。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "야, 나 뜨거워! …진짜로. 조심해."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喂，我很烫的！……是真的烫。小心。"
+          }
+        }
+      }
     },
     "Hey! I'm the one who pranks here." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ちょっと！イタズラするのはボクの役目！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "야! 장난은 내 담당이야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喂！这里搞恶作剧的是我才对。"
+          }
+        }
+      }
     },
     "Hey! My tiny arms can't poke back!" : {
       "localizations" : {
@@ -3869,7 +5332,26 @@
       }
     },
     "Hey! The nose isn't a button." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おい！鼻はボタンじゃないぞ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "야! 코는 버튼이 아니거든."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喂！鼻子不是按钮。"
+          }
+        }
+      }
     },
     "Hey. Personal space." : {
       "localizations" : {
@@ -3938,7 +5420,26 @@
       }
     },
     "Ho ho... ho? Did I do it right?" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホッホッ…ホー？うまくできてた？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "호, 호… 호? 나 잘했어?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吼吼……吼？我学得像吗？"
+          }
+        }
+      }
     },
     "Home" : {
       "localizations" : {
@@ -3963,13 +5464,70 @@
       }
     },
     "Hoo! You ruffled my feathers." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホウ！羽が逆立っちゃった。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부엉! 깃털 다 헝클어졌잖아."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "咕！我的羽毛被你弄乱了。"
+          }
+        }
+      }
     },
     "Hoo. The stars said you'd come." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホウ。星たちが、きみが来るって言ってた。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부엉. 별들이 네가 올 거라고 했어."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "咕——星星说过你会来。"
+          }
+        }
+      }
     },
     "Hoo... the sky is clear. So is your mind." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホウ…空が澄んでる。きみの心もね。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부엉… 하늘이 맑아. 네 마음도 그렇구나."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "咕……天空很晴朗。你的心也是。"
+          }
+        }
+      }
     },
     "How Pomodoro works" : {
       "comment" : "A heading for Pomodoro timer rules.",
@@ -4042,10 +5600,48 @@
       }
     },
     "I came out a tiny bit more. Don't look. Okay, look." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もうちょっとだけ出てきたよ。見ないで。…やっぱり見て。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조금 더 나왔어. 보지 마. …아, 봐도 돼."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我又出来了一点点。别看。……好吧，看吧。"
+          }
+        }
+      }
     },
     "I can turn my head all the way around. Still see you." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首は真後ろまで回るんだ。どこにいても見えてるよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고개를 빙 돌려도 다 보여. 너도."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的头能转一整圈。照样看得见你。"
+          }
+        }
+      }
     },
     "I can't even make fun of you anymore." : {
       "localizations" : {
@@ -4136,7 +5732,26 @@
       }
     },
     "I don't crumble under pressure. Neither do you." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "わたしはプレッシャーで崩れたりしないのです。あなたもね。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "난 압박에도 안 부서져. 너도 그렇고."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我压力再大也不会碎。你也不会。"
+          }
+        }
+      }
     },
     "I felt that. Keep going." : {
       "localizations" : {
@@ -4161,7 +5776,26 @@
       }
     },
     "I had a whole prank ready. You're too focused." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "イタズラ準備万端だったのに。集中しすぎだよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장난 다 준비했는데. 너무 집중하잖아."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我整个恶作剧都准备好了。你太专注了。"
+          }
+        }
+      }
     },
     "I have low expectations." : {
       "localizations" : {
@@ -4186,7 +5820,26 @@
       }
     },
     "I like focusing together. Is that weird?" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いっしょに集中するの、好き。…へんかな？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같이 집중하는 거 좋아. …이상해?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我喜欢和你一起专注。这样……奇怪吗？"
+          }
+        }
+      }
     },
     "I noticed." : {
       "localizations" : {
@@ -4277,7 +5930,26 @@
       }
     },
     "I tried to hug the snowman again. Still no." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "また雪だるまにハグしようとしたけど、やっぱりダメだった。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눈사람 또 안아 주려 했는데. 여전히 싫대."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我又想去抱雪人了。还是不行。"
+          }
+        }
+      }
     },
     "I walked under a ladder for you. You're welcome." : {
       "localizations" : {
@@ -4522,7 +6194,26 @@
       }
     },
     "I'm practicing my ho-ho-ho. You keep practicing focus!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ぼくはホッホッホーの練習中。キミは集中の練習を続けてね！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "난 호호호 연습 중. 넌 집중 연습 계속해!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我在练“吼吼吼”，你继续练专注！"
+          }
+        }
+      }
     },
     "I'm proud of you. Don't tell anyone." : {
       "localizations" : {
@@ -4547,7 +6238,26 @@
       }
     },
     "I'm reading the sky. It says: keep going." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空を読んでいるよ。『続けなさい』だって。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하늘을 읽는 중이야. 이렇게 쓰여 있네: 계속하렴."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我在读星空。它说：继续前进。"
+          }
+        }
+      }
     },
     "I'm rooting for you. Quietly." : {
       "localizations" : {
@@ -4704,10 +6414,48 @@
       }
     },
     "Icing's perfect. Naturally." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アイシングは完璧。当然なのです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아이싱 완벽. 당연하지."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "糖霜完美。理所当然。"
+          }
+        }
+      }
     },
     "If that ember shows up, tell it I'm busy." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あのひのこが来たら、ぼくは忙しいって言っといて。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그 불씨 오면 나 바쁘다고 해 줘."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要是那团小火苗来了，就说我在忙。"
+          }
+        }
+      }
     },
     "Interesting." : {
       "localizations" : {
@@ -4776,16 +6524,92 @@
       }
     },
     "Is it okay if I just peek for now?" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今はちょっと、のぞくだけでもいい？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은… 살짝 보기만 해도 돼?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我先偷偷看一眼……可以吗？"
+          }
+        }
+      }
     },
     "Is it warm in here? It feels warm. Keep going anyway." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここ、暖かくない？暖かい気がする…まあ、続けよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여기 좀 덥지 않아? 더운 것 같은데… 그래도 계속해~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这里是不是有点热？感觉好热。不管了，继续吧。"
+          }
+        }
+      }
     },
     "Is this how the big boss feels? So proud!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大ボスってこんな気持ちなのかな？誇らしいー！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대장님도 이런 기분일까? 완전 뿌듯해!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原来当大人物是这种感觉吗？好骄傲！"
+          }
+        }
+      }
     },
     "It's quiet in here. Quiet is nice with you." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここ、静か。きみといる静かさは、好き。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "여긴 조용해. 너랑 있으면 조용한 게 좋아."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这里好安静。和你一起安静，挺好的。"
+          }
+        }
+      }
     },
     "Jiggle limit reached." : {
       "localizations" : {
@@ -4986,7 +6810,26 @@
       }
     },
     "Keep it burning. I'll keep you warm." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "燃やし続けよう。キミのことはあっためておくから。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계속 타오르자. 내가 따뜻하게 해 줄게."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让火一直烧下去。我来给你取暖。"
+          }
+        }
+      }
     },
     "Keep it up, nerd. I mean that as a compliment. Barely." : {
       "localizations" : {
@@ -5011,10 +6854,48 @@
       }
     },
     "Keep pace. The sled doesn't pull itself." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペースを保て。そりは勝手に進まないぜ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "속도 맞춰. 썰매가 저절로 가는 줄 알아?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟上节奏。雪橇可不会自己跑。"
+          }
+        }
+      }
     },
     "Keep poking and I'll hide your pencil." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだつつくなら、キミのえんぴつ隠しちゃうよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계속 찌르면 네 연필 숨긴다~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再戳，我就把你的铅笔藏起来。"
+          }
+        }
+      }
     },
     "Keep screen on" : {
       "localizations" : {
@@ -5085,7 +6966,26 @@
       }
     },
     "Lead penguins don't get poked. It's a rule." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先頭ペンギンはつつかれないもんなんだ。決まりだぜ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선두 펭귄은 찌르는 거 아니야. 규칙이야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "领头企鹅不许戳。这是规矩。"
+          }
+        }
+      }
     },
     "Legendary" : {
       "localizations" : {
@@ -5242,19 +7142,114 @@
       }
     },
     "Like wrapping a gift. One piece at a time, carefully." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレゼントを包むみたいに。ひとつずつ、ていねいに。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선물 포장하듯이. 하나씩, 꼼꼼하게."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "像包礼物一样。一件一件，仔仔细细。"
+          }
+        }
+      }
     },
     "Little Ember" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ちびひのこ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "꼬마 불씨"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小火苗"
+          }
+        }
+      }
     },
     "Little Ember keeps offering hugs. Hard no." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ちびひのこがハグしようとしてくる。ぜったいムリ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "꼬마 불씨가 자꾸 안아 준대. 절대 안 돼."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小火苗老想抱我。坚决不要。"
+          }
+        }
+      }
     },
     "Lo-fi Beat" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローファイビート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로파이 비트"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo-fi 节拍"
+          }
+        }
+      }
     },
     "Loading price…" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "価格を読み込み中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가격 불러오는 중…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加载价格…"
+          }
+        }
+      }
     },
     "Logging this as a distraction event." : {
       "localizations" : {
@@ -5389,13 +7384,70 @@
       }
     },
     "Meadow Breeze 1" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "草原のそよ風 1"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초원의 바람 1"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "草原微风 1"
+          }
+        }
+      }
     },
     "Meadow Breeze 2" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "草原のそよ風 2"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초원의 바람 2"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "草原微风 2"
+          }
+        }
+      }
     },
     "Measure twice. Focus once." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測るのは二度。集中は一度で。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 번 재고, 한 번에 집중."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "量两遍，专注一遍。"
+          }
+        }
+      }
     },
     "Mental gains." : {
       "localizations" : {
@@ -5464,7 +7516,26 @@
       }
     },
     "Mm. Keep going." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "うむ。続けろ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음. 계속."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "嗯。继续。"
+          }
+        }
+      }
     },
     "Mmm, squishy focus. Feels nice." : {
       "localizations" : {
@@ -5651,28 +7722,180 @@
       }
     },
     "Music Box" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オルゴール"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오르골"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "八音盒"
+          }
+        }
+      }
     },
     "Music off" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BGMオフ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음악 없음"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭音乐"
+          }
+        }
+      }
     },
     "My beard keeps slipping. Your focus isn't!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おひげがずれちゃう。でもキミの集中はずれてない！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 수염은 자꾸 미끄러지는데, 네 집중은 끄떡없네!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的胡子老往下掉，你的专注可一点没掉！"
+          }
+        }
+      }
     },
     "My beard! You'll knock off my beard!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おひげ！おひげが取れちゃう！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 수염! 수염 떨어진단 말이야!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的胡子！胡子要被你戳掉啦！"
+          }
+        }
+      }
     },
     "My candy buttons are not for pressing." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンディのボタンは押すものじゃないのです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 사탕 단추는 누르는 거 아니야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的糖果纽扣不是用来按的。"
+          }
+        }
+      }
     },
     "My icing lines are extra straight today. Thanks to you." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日はアイシングの線がとくにまっすぐなのです。あなたのおかげ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 아이싱 선이 유난히 반듯해. 네 덕분이야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天我的糖霜线条格外直。多亏了你。"
+          }
+        }
+      }
     },
     "My nose gets brighter every minute. Coincidence? No." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オレの鼻、1分ごとに明るくなってる。偶然？まさか。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1분마다 코가 더 밝아져. 우연? 아니지."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的鼻子每分钟都更亮。巧合？才不是。"
+          }
+        }
+      }
     },
     "My tail's bigger than me, and even I'm sitting still." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "しっぽの方が体より大きいボクだって、じっとしてるんだよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "꼬리가 나보다 큰데도 난 가만히 있잖아."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的尾巴比我还大，连我都坐得住。"
+          }
+        }
+      }
     },
     "MyPage" : {
       "extractionState" : "stale",
@@ -5742,7 +7965,26 @@
       }
     },
     "Neat corners, tight ribbon. Just like this session." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角はきっちり、リボンはしっかり。このセッションみたいに。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "반듯한 모서리, 단단한 리본. 이번 세션처럼."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "边角整齐，丝带系紧。就像这次专注。"
+          }
+        }
+      }
     },
     "Nest" : {
       "localizations" : {
@@ -5833,7 +8075,26 @@
       }
     },
     "Nice focus. My candy cane and I approve." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いい集中。ボクとこのキャンディケーンが認めてあげる。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "집중 좋은데? 나랑 내 사탕 지팡이가 인정."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "专注得不错。我和我的拐杖糖都认可。"
+          }
+        }
+      }
     },
     "Nine lives. One focus session. Use it well." : {
       "localizations" : {
@@ -5924,7 +8185,26 @@
       }
     },
     "No previous purchase found for this Apple ID." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このApple IDでの購入履歴が見つかりませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 Apple ID로 구매한 내역이 없어요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到此 Apple ID 的购买记录。"
+          }
+        }
+      }
     },
     "No records yet" : {
       "localizations" : {
@@ -5971,7 +8251,26 @@
       }
     },
     "No rushing in the workshop. Rushed toys break." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工房では急がない。急いだおもちゃは壊れる。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공방에선 서두르지 않아. 서두른 장난감은 부서져."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工坊里不着急。赶出来的玩具会坏。"
+          }
+        }
+      }
     },
     "No shortcuts. Just reps." : {
       "localizations" : {
@@ -5996,10 +8295,48 @@
       }
     },
     "Nose still glowing. That means you're on track." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鼻はまだ光ってる。つまり順調ってことさ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코가 아직 빛나. 제대로 가고 있다는 뜻이야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鼻子还亮着，说明你没跑偏。"
+          }
+        }
+      }
     },
     "Not available right now. Try again later." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在ご利用いただけません。しばらくしてからもう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 이용할 수 없어요. 잠시 후 다시 시도해 주세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂时无法购买，请稍后再试。"
+          }
+        }
+      }
     },
     "Not bad. Not that I was worried." : {
       "localizations" : {
@@ -6024,7 +8361,26 @@
       }
     },
     "Not bad. You almost keep up with me." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "悪くない。オレにほぼついて来られてる。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나쁘지 않네. 나 따라오기 거의 성공."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不错嘛，快跟上我了。"
+          }
+        }
+      }
     },
     "Not terrible." : {
       "localizations" : {
@@ -6049,7 +8405,26 @@
       }
     },
     "Nothing to restore" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対象なし"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복원할 내역 없음"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无可恢复"
+          }
+        }
+      }
     },
     "Notifications" : {
       "localizations" : {
@@ -6098,13 +8473,70 @@
       }
     },
     "Ocean Waves 1" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "波の音 1"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파도 소리 1"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "海浪 1"
+          }
+        }
+      }
     },
     "Ocean Waves 2" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "波の音 2"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파도 소리 2"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "海浪 2"
+          }
+        }
+      }
     },
     "Odds above are for one 25-minute focus. Longer focus rolls up to 4 times and gives you a friend you don't have yet first." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上の確率は25分の集中1回分です。長く集中すると最大4回まで抽選され、まだ持っていない仲間が優先されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위 확률은 25분 집중 1번 기준이에요. 더 오래 집중하면 최대 4번까지 뽑고, 아직 없는 친구가 먼저 나와요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以上为单次25分钟专注的概率。专注越久，最多可抽4次，并优先给你还没有的伙伴。"
+          }
+        }
+      }
     },
     "Oh? Still here?" : {
       "localizations" : {
@@ -6305,7 +8737,26 @@
       }
     },
     "One more peek... still here. Good." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一回のぞく…まだいる。よかった。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 번 더 빼꼼… 아직 있네. 다행이다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再偷看一眼……还在。太好了。"
+          }
+        }
+      }
     },
     "One more set." : {
       "localizations" : {
@@ -6330,10 +8781,48 @@
       }
     },
     "One more star just lit up. That was you." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "またひとつ星がともった。きみのしわざだね。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방금 별 하나가 더 켜졌어. 네 덕분이야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "又一颗星亮了。那是你。"
+          }
+        }
+      }
     },
     "One piece fits. Now the next." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ひとつはまった。次へ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 조각 맞췄어. 이제 다음."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这块装好了。下一块。"
+          }
+        }
+      }
     },
     "Open Settings" : {
       "localizations" : {
@@ -6424,10 +8913,48 @@
       }
     },
     "Please knock first. It's a box." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノックしてね。箱だから。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "노크 먼저 해 줘. 상자잖아."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先敲敲门……这是盒子。"
+          }
+        }
+      }
     },
     "Please. I'm holding a hammer." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やめて。今、金づち持ってるんだ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제발. 나 망치 들고 있어."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拜托，我手里拿着锤子呢。"
+          }
+        }
+      }
     },
     "Please. I'm polished." : {
       "localizations" : {
@@ -6474,7 +9001,26 @@
       }
     },
     "Poke it again and the glow dims. Probably." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "またつついたら、光が弱まる。…たぶん。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "또 찌르면 불빛 약해진다. 아마도."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再戳，光就要变暗了。大概吧。"
+          }
+        }
+      }
     },
     "Poke me again and I start charging." : {
       "localizations" : {
@@ -6499,10 +9045,48 @@
       }
     },
     "Pokes aren't presents, you know." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "つんつんはプレゼントじゃないよ〜。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찌르기는 선물이 아니라고."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戳戳可不算礼物哦。"
+          }
+        }
+      }
     },
     "Pokes make me sparkle. Stop it, hehe." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "つつかれると火花が出ちゃう。やめてってば、えへへ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찌르면 불똥 튄다. 그만해, 헤헤."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一戳我就冒火花。别戳啦，嘿嘿。"
+          }
+        }
+      }
     },
     "Pokes per second: concerning." : {
       "localizations" : {
@@ -6571,7 +9155,26 @@
       }
     },
     "Polar Bear" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シロクマ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "북극곰"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "北极熊"
+          }
+        }
+      }
     },
     "Pomodoro" : {
       "localizations" : {
@@ -6664,7 +9267,26 @@
       }
     },
     "Profile" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マイページ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로필"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的"
+          }
+        }
+      }
     },
     "Progress" : {
       "localizations" : {
@@ -6689,7 +9311,26 @@
       }
     },
     "Proudly fragile. Quietly focused." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "誇り高く、こわれやすく。静かに集中。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자랑스럽게 연약하고, 조용히 집중해."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "骄傲地易碎，安静地专注。"
+          }
+        }
+      }
     },
     "Prove me wrong." : {
       "localizations" : {
@@ -6714,7 +9355,26 @@
       }
     },
     "Purchase failed. Please try again." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入できませんでした。もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매에 실패했어요. 다시 시도해 주세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "购买失败，请重试。"
+          }
+        }
+      }
     },
     "Push through. Growth happens here." : {
       "localizations" : {
@@ -6739,13 +9399,70 @@
       }
     },
     "Quiet night. Good for thinking." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "静かな夜。考えごとにちょうどいい。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조용한 밤이야. 생각하기 좋은."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安静的夜，适合思考。"
+          }
+        }
+      }
     },
     "Rainy Day 1" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雨の日 1"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비 오는 날 1"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雨天 1"
+          }
+        }
+      }
     },
     "Rainy Day 2" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雨の日 2"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비 오는 날 2"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雨天 2"
+          }
+        }
+      }
     },
     "Rare" : {
       "localizations" : {
@@ -6990,7 +9707,26 @@
       }
     },
     "Red-Nose Penguin" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あかはなペンギン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빨간코 펭귄"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "红鼻子企鹅"
+          }
+        }
+      }
     },
     "Relax your shoulders. Keep your mind soft, not lazy." : {
       "localizations" : {
@@ -7015,7 +9751,26 @@
       }
     },
     "Relax. I know the way." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安心しな。道はわかってる。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "걱정 마. 길은 내가 알아."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放轻松，路我熟。"
+          }
+        }
+      }
     },
     "Research shows poking me doesn't boost focus." : {
       "localizations" : {
@@ -7106,13 +9861,70 @@
       }
     },
     "Restore purchases" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入を復元"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매 복원"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复购买"
+          }
+        }
+      }
     },
     "Restored" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復元済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복원됨"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已恢复"
+          }
+        }
+      }
     },
     "Restoring…" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復元中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복원 중…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在恢复…"
+          }
+        }
+      }
     },
     "Reveal" : {
       "localizations" : {
@@ -7181,10 +9993,48 @@
       }
     },
     "Sand the edges. Then move on." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角をやすりで整えて。それから次へ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모서리 다듬고. 그다음으로."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "磨平边角，再往下做。"
+          }
+        }
+      }
     },
     "Santa Penguin" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サンタペンギン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "산타 펭귄"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圣诞老人企鹅"
+          }
+        }
+      }
     },
     "Sat" : {
       "localizations" : {
@@ -7253,10 +10103,48 @@
       }
     },
     "See my nose glow? I'm lighting your focus path today." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鼻が光ってるの見た？今日のキミの集中ルートは、オレが照らすぜ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코 빛나는 거 봤지? 오늘 집중 길은 내가 비춘다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看到我鼻子在发光没？今天你的专注之路我来照亮。"
+          }
+        }
+      }
     },
     "See what's inside" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中身を見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자세히 보기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看看有谁"
+          }
+        }
+      }
     },
     "session.stopped" : {
       "localizations" : {
@@ -7331,7 +10219,26 @@
       }
     },
     "Shh. I lost my place in the sky." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "しっ。空のどこを読んでたか、わからなくなった。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "쉿. 읽던 별자리를 놓쳤어."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "嘘。我读星星读到哪儿都忘了。"
+          }
+        }
+      }
     },
     "Shh. Sleeping. Mostly." : {
       "localizations" : {
@@ -7554,10 +10461,48 @@
       }
     },
     "Sleigh Bells 1" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そりの鈴 1"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "썰매 종소리 1"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪橇铃声 1"
+          }
+        }
+      }
     },
     "Sleigh Bells 2" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そりの鈴 2"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "썰매 종소리 2"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪橇铃声 2"
+          }
+        }
+      }
     },
     "Slime" : {
       "localizations" : {
@@ -7582,7 +10527,26 @@
       }
     },
     "Slow and chilly. My favorite pace." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゆっくり、ひんやり。ぼくの好きなペース。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "느리고 시원하게. 내가 제일 좋아하는 속도~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "慢慢的，凉凉的。我最喜欢的节奏。"
+          }
+        }
+      }
     },
     "Slow and steady. Like me. Mostly slow." : {
       "localizations" : {
@@ -7717,19 +10681,114 @@
       }
     },
     "Snowman Slime" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪だるまスライム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눈사람 슬라임"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪人史莱姆"
+          }
+        }
+      }
     },
     "Snowy Night" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スノーナイト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눈 오는 밤"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪夜"
+          }
+        }
+      }
     },
     "Snowy Owl" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シロフクロウ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눈올빼미"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪鸮"
+          }
+        }
+      }
     },
     "Snowy Woods 1" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪の森 1"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눈 덮인 숲 1"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪中森林 1"
+          }
+        }
+      }
     },
     "Snowy Woods 2" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪の森 2"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눈 덮인 숲 2"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪中森林 2"
+          }
+        }
+      }
     },
     "Soft and steady wins too, you know." : {
       "localizations" : {
@@ -7776,7 +10835,26 @@
       }
     },
     "Soft wings, steady eyes. You're doing well." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やわらかな翼、ぶれない瞳。いい調子だよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "부드러운 날개, 흔들림 없는 눈. 잘하고 있어."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "翅膀轻柔，目光沉稳。你做得很好。"
+          }
+        }
+      }
     },
     "Some call it luck. I call it showing up." : {
       "localizations" : {
@@ -7845,13 +10923,70 @@
       }
     },
     "Sound effects" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "効果音"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "효과음"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音效"
+          }
+        }
+      }
     },
     "Speed" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再生速度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "속도"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "速度"
+          }
+        }
+      }
     },
     "Squish. Cold squish. Hi." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ぷにっ。ひんやりぷにっ。やあ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "말랑. 차가운 말랑. 안녕~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "噗叽。冰凉的噗叽。你好呀。"
+          }
+        }
+      }
     },
     "Squish. Hi." : {
       "localizations" : {
@@ -7920,7 +11055,26 @@
       }
     },
     "Stars don't rush, and they still arrive." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星は急がない。それでもちゃんと届く。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "별은 서두르지 않아도 결국 도착해."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星星从不赶路，却总会到来。"
+          }
+        }
+      }
     },
     "Start" : {
       "localizations" : {
@@ -7967,7 +11121,26 @@
       }
     },
     "Stay behind my nose. I know where we're going." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オレの鼻についてきな。行き先はわかってる。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 코만 따라와. 어디로 가는지 아니까."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟着我的鼻子走。我知道往哪去。"
+          }
+        }
+      }
     },
     "Stay calm." : {
       "localizations" : {
@@ -7992,13 +11165,70 @@
       }
     },
     "Stay cool. Panic melts things." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クールにいこ。あせると、とけちゃう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "침착하게~ 당황하면 녹아."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持冷静。一慌就会化。"
+          }
+        }
+      }
     },
     "Stay cozy. Stay focused." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ぬくぬくして、集中していこ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "따뜻하게. 집중하게."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暖暖的，专注的。"
+          }
+        }
+      }
     },
     "Stay crispy. Stay sharp." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サクサクのまま。キリッとしたまま。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바삭하게. 날카롭게."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持酥脆，保持清醒。"
+          }
+        }
+      }
     },
     "Stay focused or I swear—" : {
       "localizations" : {
@@ -8067,7 +11297,26 @@
       }
     },
     "Stay sharp. Foxes can smell a distraction." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "油断しないで。キツネは、気が散るにおいをかぎつけるから。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정신 바짝. 여우는 딴짓 냄새를 맡거든."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打起精神。狐狸能闻到分心的味道。"
+          }
+        }
+      }
     },
     "Stay squishy. Stay focused. Somehow both work." : {
       "localizations" : {
@@ -8092,7 +11341,26 @@
       }
     },
     "Steady hands. Steady mind." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手元を安定させて。心も安定させて。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "손도 차분히. 마음도 차분히."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手要稳，心要稳。"
+          }
+        }
+      }
     },
     "Still focused? Suspicious." : {
       "localizations" : {
@@ -8117,7 +11385,26 @@
       }
     },
     "Still frozen. Still focused. Good." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ凍ってる。まだ集中してる。よし。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 꽁꽁. 아직 집중. 좋아~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还冻着，还专注着。很好。"
+          }
+        }
+      }
     },
     "Still going? Didn't peg you for the type." : {
       "localizations" : {
@@ -8142,7 +11429,26 @@
       }
     },
     "Still here? Aw, no prank today then." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだいるの？ちぇっ、今日はイタズラなしか。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 있어? 쳇, 오늘 장난은 글렀네."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还在？唉，今天没法恶作剧了。"
+          }
+        }
+      }
     },
     "Still ticking. I'm still watching." : {
       "localizations" : {
@@ -8409,10 +11715,48 @@
       }
     },
     "Switch" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切り替える"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전환"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换"
+          }
+        }
+      }
     },
     "Switch to %@ World?" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ワールドに切り替えますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 월드로 바꿀까요?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要切换到%@世界吗？"
+          }
+        }
+      }
     },
     "Sync didn't finish. Everything is saved on this device and will sync automatically next time." : {
       "localizations" : {
@@ -8483,10 +11827,48 @@
       }
     },
     "T-too much! Lid's closing." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "も、もうむり！フタ閉めます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "너, 너무 많아! 뚜껑 닫을래."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "太、太多了！盖子要关上了。"
+          }
+        }
+      }
     },
     "Tail grab? Rude. Fluffy, but rude." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "しっぽつかむ？失礼な。もふもふだけど、失礼。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "꼬리 잡기? 무례해. 폭신하지만, 무례해."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "抓尾巴？没礼貌。毛茸茸的，但没礼貌。"
+          }
+        }
+      }
     },
     "Taking a break ☕" : {
       "localizations" : {
@@ -8533,7 +11915,26 @@
       }
     },
     "Tap, tap. Another piece finished." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トン、トン。またひとつ完成。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "톡, 톡. 한 조각 또 완성."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "叮叮当当，又完成一件。"
+          }
+        }
+      }
     },
     "That was a long side quest." : {
       "localizations" : {
@@ -8668,7 +12069,26 @@
       }
     },
     "That's not on my checklist." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "それ、作業リストにないよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그건 내 체크리스트에 없어."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这不在我的清单上。"
+          }
+        }
+      }
     },
     "That's statistically too many pokes." : {
       "localizations" : {
@@ -8827,7 +12247,26 @@
       }
     },
     "The night is long. There's no hurry." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜は長い。急がなくていい。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "밤은 길어. 서두를 것 없단다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜还很长，慢慢来。"
+          }
+        }
+      }
     },
     "The number of days in a row with a finished session. Miss a whole day and it resets — but today never counts against you until it's over." : {
       "comment" : "A description of the streak system.",
@@ -8854,10 +12293,48 @@
       }
     },
     "The process is the present." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作る過程こそが、贈りもの。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "과정이 곧 선물이야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "过程本身就是礼物。"
+          }
+        }
+      }
     },
     "The ribbon feels lighter today. Maybe I'm less nervous." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日はリボンが軽い気がする。緊張、へったのかな。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘은 리본이 가벼워. 덜 떨려서 그런가 봐."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天丝带好像轻了。也许是我没那么紧张了。"
+          }
+        }
+      }
     },
     "The shell cracked a little. Not bad." : {
       "localizations" : {
@@ -8882,7 +12359,26 @@
       }
     },
     "The snowman says I'm 'too much.' I say I'm toasty." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪だるまに「暑苦しい」って言われた。ぬくぬくなだけなのに！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눈사람은 내가 '과하대'. 난 그냥 따끈한 건데!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雪人说我“太热情了”。我说我只是暖和！"
+          }
+        }
+      }
     },
     "Theme" : {
       "comment" : "The title of the setting that lets the user choose the app's theme.",
@@ -8909,10 +12405,48 @@
       }
     },
     "This hat's a little big. I'll grow into it!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この帽子、ちょっと大きいや。すぐぴったりになるもん！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모자가 좀 크네. 금방 맞게 클 거야!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "帽子有点大……我会长大戴合适的！"
+          }
+        }
+      }
     },
     "This icing took hours. Please." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアイシング、何時間もかかったのです。お願い。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 아이싱 몇 시간 걸렸어. 제발."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这糖霜我画了好几个小时。拜托。"
+          }
+        }
+      }
     },
     "This is getting serious." : {
       "localizations" : {
@@ -8981,7 +12515,26 @@
       }
     },
     "This path? I lit it. You're welcome." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この道？オレが照らしたんだ。感謝してくれていいぜ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 길? 내가 밝힌 거야. 고마워해도 돼."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这条路？我照亮的。不客气。"
+          }
+        }
+      }
     },
     "This session is statistically productive so far." : {
       "localizations" : {
@@ -9138,7 +12691,26 @@
       }
     },
     "Tiny flame, big cheer. Let's go!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小さな炎で、大きな応援。いくよー！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "불꽃은 쪼끄매도 응원은 크게. 가자!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "火苗虽小，加油声超大。出发！"
+          }
+        }
+      }
     },
     "Tiny now. Giant soon." : {
       "localizations" : {
@@ -9187,10 +12759,48 @@
       }
     },
     "Tonight's constellation is named 'Sit Until the End.'" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今夜の星座の名は『さいごまで座る座』だよ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 밤 별자리 이름은 '끝까지 앉아 있기'야."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今晚的星座，名叫“坐到最后”。"
+          }
+        }
+      }
     },
     "Too many pokes and I'll pop like popcorn!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "つつきすぎると、ポップコーンみたいにはじけちゃう！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자꾸 찌르면 팝콘처럼 터진다!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再戳我就要像爆米花一样爆开啦！"
+          }
+        }
+      }
     },
     "Total focus" : {
       "localizations" : {
@@ -9281,7 +12891,26 @@
       }
     },
     "Um. You're doing really well. (hides)" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あの。すごく、がんばってるね。（かくれる）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저기… 너 정말 잘하고 있어. (쏙)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "那个……你做得很好。（躲起来）"
+          }
+        }
+      }
     },
     "Uncommon" : {
       "localizations" : {
@@ -9350,16 +12979,92 @@
       }
     },
     "Unlock · %@" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解放 · %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠금 해제 · %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁 · %@"
+          }
+        }
+      }
     },
     "Unlocked" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解放済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매 완료"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已解锁"
+          }
+        }
+      }
     },
     "Until your collection is complete, the same friend appears at most %lld times." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "図鑑がそろうまで、同じ仲間は最大%lld回までしか出ません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도감을 다 채우기 전까지 같은 친구는 최대 %lld번만 나와요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "集齐图鉴之前，同一位伙伴最多出现%lld次。"
+          }
+        }
+      }
     },
     "Unwrap this: three more focused minutes. Great job!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開けてみて：さらに3分集中！よくできました！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "풀어 봐: 집중 3분 추가! 최고야!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拆礼物啦：又专注了三分钟。干得好！"
+          }
+        }
+      }
     },
     "Use that energy on your work!" : {
       "localizations" : {
@@ -9406,7 +13111,26 @@
       }
     },
     "Waiting for approval. It unlocks automatically once approved." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "承認待ちです。承認されると自動で解放されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "승인을 기다리고 있어요. 승인되면 자동으로 잠금 해제돼요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待批准中，批准后会自动解锁。"
+          }
+        }
+      }
     },
     "Wake me up when we hatch." : {
       "localizations" : {
@@ -9431,13 +13155,70 @@
       }
     },
     "Wandering eyes? I'll notice. I always notice." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よそ見？気づくよ。いつだって気づくんだから。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눈 돌리면? 내가 알아챈다. 언제나~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "眼睛乱瞟？我会发现的。我每次都会发现。"
+          }
+        }
+      }
     },
     "Warm fingers! Warm fingers!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指があったかい！指があったかいってば！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "손 따뜻해! 손 따뜻하다고!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手指好热！手指好热！"
+          }
+        }
+      }
     },
     "Warm hands, warm heart, warm focus!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手もぽかぽか、心もぽかぽか、集中もぽかぽか！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "따뜻한 손, 따뜻한 마음, 따뜻한 집중!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手暖暖，心暖暖，专注也暖暖！"
+          }
+        }
+      }
     },
     "We'll tell you when it's time" : {
       "localizations" : {
@@ -9662,13 +13443,70 @@
       }
     },
     "Workbench is ready. Let's build." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作業台の準備はできた。さあ、作ろう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작업대 준비 끝. 만들어 보자."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工作台准备好了。开工。"
+          }
+        }
+      }
     },
     "World" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワールド"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "월드"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "世界"
+          }
+        }
+      }
     },
     "World: %@" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワールド：%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "월드: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "世界：%@"
+          }
+        }
+      }
     },
     "Worth building, you are." : {
       "localizations" : {
@@ -9825,7 +13663,26 @@
       }
     },
     "You found my ticklish spot. Stop!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "くすぐったいとこ見つけたな。やめてー！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "간지러운 데 찾았네. 그만!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被你找到痒痒肉了。住手！"
+          }
+        }
+      }
     },
     "You got distracted, didn't you?" : {
       "localizations" : {
@@ -9894,7 +13751,26 @@
       }
     },
     "You just made me miss a nail." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほら、釘を打ちそこねた。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방금 못 빗나갔잖아."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你害我钉歪了一颗钉子。"
+          }
+        }
+      }
     },
     "You might actually hatch me." : {
       "localizations" : {
@@ -9991,6 +13867,24 @@
             "state" : "new",
             "value" : "You'll collect all %1$lld within %2$lld hatches at most."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大%2$lld回のふ化で、%1$lld匹すべてがそろいます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld마리 모두, 최대 %lld번 부화 안에 모을 수 있어요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最多孵化%2$lld次，就能集齐全部%1$lld位。"
+          }
         }
       }
     },
@@ -10061,7 +13955,26 @@
       }
     },
     "You're glowing. That's my job, but okay!" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キミ、輝いてる！それ本当はこっちの役目だけど、まあいっか！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "너 빛나고 있어. 그건 내 일인데, 뭐 좋아!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你在发光耶。那本来是我的活儿，不过没关系！"
+          }
+        }
+      }
     },
     "You're leaving fingerprints in me." : {
       "localizations" : {
@@ -10152,7 +14065,26 @@
       }
     },
     "You're melting my carrot nose." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ぼくのニンジンの鼻がとけちゃう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 당근 코 녹고 있어~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的胡萝卜鼻子要被你戳化了。"
+          }
+        }
+      }
     },
     "You're not the same person anymore." : {
       "localizations" : {
@@ -10199,7 +14131,26 @@
       }
     },
     "You're still here. ...That makes me brave." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだいてくれる。…ちょっと勇気が出る。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 있구나. …그럼 용기가 나."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你还在。……这让我勇敢了一点。"
+          }
+        }
+      }
     },
     "You're still here. Suspicious, but fine." : {
       "localizations" : {
@@ -10290,7 +14241,26 @@
       }
     },
     "Your current egg and friend will reset. Your collection and stats stay." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今のたまごと仲間はリセットされます。図鑑と記録はそのまま残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 키우던 알과 친구는 초기화되지만, 도감과 기록은 그대로 남아요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前的蛋和伙伴会重置，图鉴和统计数据会保留。"
+          }
+        }
+      }
     },
     "Your current friend stays in your collection, but Home restarts from a new egg." : {
       "localizations" : {
@@ -10381,7 +14351,26 @@
       }
     },
     "Your phone looks lonely. Let's keep it that way." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スマホがさびしそう。そのままにしとこ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폰이 외로워 보이네. 계속 그렇게 두자~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的手机看起来好寂寞。就让它继续寂寞吧。"
+          }
+        }
+      }
     },
     "Your sign-in expired. Sign in again to keep syncing. Nothing on this device was lost." : {
       "localizations" : {
@@ -10406,7 +14395,26 @@
       }
     },
     "Your snack is still safe. For now." : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キミのおやつ、まだ無事だよ。今のところはね。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네 간식은 아직 무사해. 아직은~"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的零食还安全。暂时。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"
