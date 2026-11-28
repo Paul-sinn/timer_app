@@ -23,6 +23,8 @@ struct CreatureImage: View {
     var silhouette: Bool = false
     /// idle/action 모션 재생 여부. 조용해야 하는 자리(컬렉션 그리드)는 기본값 false로 둔다.
     var animated: Bool = false
+    /// 투명 여백을 잘라 그림을 칸에 꽉 채운다(정지 그림). 구매 화면 72pt 칸 전용 — 도감·홈은 기본값(캔버스 기준) 그대로.
+    var trimsTransparentEdges: Bool = false
 
     /// 실루엣에 쓸 에셋명. 단계 아트가 있으면 그 단계 idle, 없으면 기존 단일 이미지.
     private var silhouetteAssetName: String {
@@ -53,6 +55,12 @@ struct CreatureImage: View {
                 Text("?")
                     .font(.system(size: size * 0.34, weight: .heavy, design: .rounded))
                     .foregroundStyle(AppColor.textSecondary)
+            } else if trimsTransparentEdges {
+                AlphaTrim.image(silhouetteAssetName)   // 같은 단계 idle 그림(세트 없으면 단일 이미지)
+                    .interpolation(.none)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(size * 0.1)
             } else {
                 // 3단계 아트를 가진 닭 변형이면 단계별 이미지 + idle/action 모션,
                 // 그 외 종은 AnimatedCreatureView가 기존 단일 이미지로 폴백한다.

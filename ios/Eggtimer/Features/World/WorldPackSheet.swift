@@ -124,7 +124,7 @@ struct WorldPackSheet: View {
 
     private func revealed(_ form: CreatureForm) -> some View {
         VStack(spacing: 4) {
-            CreatureImage(imageName: form.imageName, rarity: form.rarity, size: Self.cellSize)
+            CreatureImage(imageName: form.imageName, rarity: form.rarity, size: Self.cellSize, trimsTransparentEdges: true)
             Text(form.name)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(AppColor.textBody)
@@ -138,7 +138,8 @@ struct WorldPackSheet: View {
         VStack(spacing: 4) {
             ZStack {
                 RarityGlow(rarity: form.rarity, size: Self.cellSize)
-                Image(CreatureArt.animatedAssetName(base: form.imageName, stage: 0, frame: .idle) ?? form.imageName)
+                // 투명 여백을 잘라 몸이 칸의 80%를 채우게(캔버스째 넣으면 1/3 남짓으로 작아진다).
+                AlphaTrim.image(CreatureArt.animatedAssetName(base: form.imageName, stage: 0, frame: .idle) ?? form.imageName)
                     .interpolation(.none)
                     .resizable()
                     .renderingMode(.template)   // 알파는 그대로, 색만 검정
