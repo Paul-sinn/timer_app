@@ -86,11 +86,19 @@ Where to find it (no account needed):
 - Home → tap the world button next to the "Home" title (shows "Classic") → choose
   "Christmas" (lock icon) → the purchase sheet opens.
 - Or: Collection tab → "Christmas" segment → "See what's inside".
-Odds disclosure (Guideline 3.1.1): the purchase sheet shows, BEFORE the buy button, all
-10 creatures and a "Hatch odds" card — Common 48%, Uncommon 30%, Rare 16%,
-Legendary 6%, the chance per creature, and the rules (new creatures first; the same
-creature at most 3 times until the collection is complete; all 10 within 28 hatches at
-most).
+Purchase sheet, top to bottom:
+- Previews of the 2 Christmas backgrounds.
+- "Hatches from gift boxes" (the eggs in this world are gift boxes).
+- The 10 creatures as silhouettes: name shown as "???", rarity shown. After purchase
+  the same sheet reveals their pictures and names.
+- The 7 focus music tracks, each with a 15-second preview (play/stop button).
+- Odds disclosure (Guideline 3.1.1), above the buy button: a "Hatch odds" card —
+  Common 48%, Uncommon 30%, Rare 16%, Legendary 6%, the chance per creature, and the
+  rules (new creatures first; the same creature at most 3 times until the collection
+  is complete; all 10 within 28 hatches at most).
+- A "Christmas price · until Dec 26" badge above the buy button, shown until Dec 26
+  (device local time). The price itself comes from the App Store; it is scheduled in
+  App Store Connect to rise on Dec 27. No "was" or strikethrough price is shown.
 Buy button: "Unlock · <price>". When bought from the Home world button, the app then
 switches to the Christmas world (if an egg is in progress, an alert confirms first
 because the current egg resets; collection and stats are kept). The world can be
