@@ -10,7 +10,7 @@
 //  배경이 불투명 사각형으로 보이므로 `videoTrackContainsAlpha` 테스트가 이를 막는다.
 //
 //  소스: images/eggs 원본과 동일 좌표계(942×1672)에서 crop=606:566:167:672 로 잘라낸 뒤
-//  단색 배경(#25232A)을 키잉해 알파로 바꿨다. 세로 566px는 기존 crack PNG(590×566)와 같아
+//  단색 배경(#25232A)을 테두리 flood fill로 알파로 바꿨다(scripts/make_hatch_burst_video.py). 세로 566px는 기존 crack PNG(590×566)와 같아
 //  `.frame(height:)`가 같으면 알 크기·바닥선이 PNG 시퀀스와 정확히 일치한다.
 //
 
