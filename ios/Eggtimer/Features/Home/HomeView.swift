@@ -855,7 +855,7 @@ struct HomeView: View {
     }
 
     /// 확률 상승을 시각화하는 작은 pill(시간 + 채워진 점 + 라벨).
-    private func luckOddsPill(_ time: String, _ label: String, filled: Int) -> some View {
+    private func luckOddsPill(_ time: LocalizedStringKey, _ label: LocalizedStringKey, filled: Int) -> some View {
         VStack(spacing: 5) {
             Text(time)
                 .font(AppFont.cardTitle)

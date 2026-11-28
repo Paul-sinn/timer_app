@@ -66,7 +66,9 @@ enum DialogueTrigger: Equatable, Hashable, Sendable {
 
 struct DialogueLine: Identifiable, Equatable, Sendable {
     let id: String
-    let text: String
+    /// 카탈로그 키 = 영어 원문. 표시 시점 언어로 풀린다(ko/ja/zh-Hans, 없으면 영어).
+    let resource: LocalizedStringResource
+    var text: String { String(localized: resource) }
     let speaker: DialogueSpeaker
     let trigger: DialogueTrigger
     /// 가중치(높을수록 자주).
@@ -74,10 +76,10 @@ struct DialogueLine: Identifiable, Equatable, Sendable {
     /// 같은 줄 재등장 최소 간격(초).
     let cooldown: TimeInterval
 
-    init(id: String, text: String, speaker: DialogueSpeaker = .egg,
+    init(id: String, text: LocalizedStringResource, speaker: DialogueSpeaker = .egg,
          trigger: DialogueTrigger, weight: Int = 10, cooldown: TimeInterval = 90) {
         self.id = id
-        self.text = text
+        self.resource = text
         self.speaker = speaker
         self.trigger = trigger
         self.weight = weight

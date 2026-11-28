@@ -71,17 +71,17 @@ struct RootView: View {
     private var tabs: some View {
         TabView(selection: $selection) {
             HomeView(session: session, store: store, history: history, sync: sync)
-                .tabItem { Label(RootTab.home.title, systemImage: RootTab.home.systemImage) }
+                .tabItem { Label(String(localized: RootTab.home.title), systemImage: RootTab.home.systemImage) }
                 .tag(RootTab.home)
             CollectionView(creatures: store.creatures,
                            completedSessionsSinceHatch: { history.completedSessions(forCompanion: $0.id) })
-                .tabItem { Label(RootTab.collection.title, systemImage: RootTab.collection.systemImage) }
+                .tabItem { Label(String(localized: RootTab.collection.title), systemImage: RootTab.collection.systemImage) }
                 .tag(RootTab.collection)
             ProgressScreen(sessions: history.sessions)
-                .tabItem { Label(RootTab.progress.title, systemImage: RootTab.progress.systemImage) }
+                .tabItem { Label(String(localized: RootTab.progress.title), systemImage: RootTab.progress.systemImage) }
                 .tag(RootTab.progress)
             MyPageView(hatchedCount: store.creatures.count, auth: auth, sync: sync, history: history)
-                .tabItem { Label(RootTab.myPage.title, systemImage: RootTab.myPage.systemImage) }
+                .tabItem { Label(String(localized: RootTab.myPage.title), systemImage: RootTab.myPage.systemImage) }
                 .tag(RootTab.myPage)
         }
         .tint(theme.onPageAccent)   // 선택 탭 글자가 밝은 탭바(파스텔 테마)에서도 읽히게

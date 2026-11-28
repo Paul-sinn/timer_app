@@ -1,0 +1,3 @@
+ko.json: 441/441 keys (189 UI + 252 dialogue), JSON valid, placeholders/positional (%1$@…%4$lld)/\n checked by script; listing docs/appstore/ko.md (name 17, subtitle 22, keywords 96, promo 65, description 1,007 chars).
+Glossary: Collection=도감, 알/부화/진화/집중/휴식/뽀모도로, rarity 일반·고급·레어·전설 (old UI), hens = "○○ 토종닭" family, Focus quality=집중도, streak=연속 기록; particle-free name toasts ("%@ 탄생! 🎉").
+Doubts: "0h" y-axis kept as-is (other ticks unlocalized "%.1fh"); Korean "%lld시간 %lld분" longer than "1h 24m" and status lines need on-device width check; Buff Hen = 헬스 토종닭 (avoided slang 헬창).

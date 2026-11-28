@@ -27,8 +27,8 @@ enum RootTab: CaseIterable, Identifiable {
         }
     }
 
-    /// 탭바 라벨(레퍼런스 디자인에 맞춘 영문).
-    var title: String {
+    /// 탭바 라벨(카탈로그 키 = 영문).
+    var title: LocalizedStringResource {
         switch self {
         case .home:       return "Home"
         case .collection: return "Collection"
