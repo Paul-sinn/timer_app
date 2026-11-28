@@ -20,7 +20,7 @@ struct EggtimerApp: App {
     @State private var auth: AuthService
     /// 로그인↔로컬 동기화 오케스트레이터.
     @State private var sync: SyncCoordinator
-    /// "Hatcho Pro" 접근 게이트(테마 등 유료 콘텐츠 gate). 명시적 @MainActor라 init에서 생성.
+    /// 유료 콘텐츠(월드 팩) 보유 게이트(StoreKit). 명시적 @MainActor라 init에서 생성.
     @State private var pro: ProAccess
 
     init() {

@@ -595,7 +595,7 @@ struct MyPageView: View {
 }
 
 /// 소셜 로그인 버튼(UI 껍데기). light=흰 채움/검정, outline=보더만.
-/// 실제 인증 호출은 하지 않으며 action은 주입된 클로저(현재 print/TODO)만 실행한다.
+/// 버튼 자체는 인증을 모르고, 호출부가 넘긴 action(예: `signInWithGoogle()`)만 실행한다.
 private struct AuthButton: View {
     enum Style { case light, outline }
 

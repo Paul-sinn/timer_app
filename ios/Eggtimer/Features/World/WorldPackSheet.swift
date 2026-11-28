@@ -190,12 +190,16 @@ struct WorldPackSheet: View {
     private func restore() async {
         busy = true
         defer { busy = false }
-        await pro.restore()
+        let outcome = await pro.restore()
         if pro.owns(world) {
             onUnlocked()
             dismiss()
-        } else {
-            message = String(localized: "No previous purchase found for this Apple ID.")
+            return
+        }
+        switch outcome {
+        case .restored, .nothingToRestore: message = String(localized: "No previous purchase found for this Apple ID.")
+        case .failed:                      message = String(localized: "Not available right now. Try again later.")
+        case .cancelled:                   message = nil
         }
     }
 }

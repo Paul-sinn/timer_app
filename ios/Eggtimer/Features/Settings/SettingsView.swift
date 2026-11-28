@@ -126,9 +126,12 @@ struct SettingsView: View {
     private func restorePurchases() async {
         restoring = true
         restoreStatus = String(localized: "Restoring…")
-        await pro.restore()
-        let ownsAPack = World.allCases.contains { $0.productID != nil && pro.owns($0) }
-        restoreStatus = ownsAPack ? String(localized: "Restored") : String(localized: "Nothing to restore")
+        switch await pro.restore() {
+        case .restored:         restoreStatus = String(localized: "Restored")
+        case .nothingToRestore: restoreStatus = String(localized: "Nothing to restore")
+        case .failed:           restoreStatus = String(localized: "Not available right now. Try again later.")
+        case .cancelled:        restoreStatus = ""
+        }
         restoring = false
     }
 
