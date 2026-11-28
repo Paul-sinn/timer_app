@@ -22,3 +22,7 @@ images/eggs/**/*.mp4            filter=lfs diff=lfs merge=lfs -text
 images/pomodorobreak/**/*.png   filter=lfs diff=lfs merge=lfs -text
 
 # images/eggs/ 안의 .md 는 일반 텍스트로 둔다(작고, 변경 내용이 보여야 한다).
+
+# 집중 음악 원본(PixelLab 곡, 2~4MB씩 12개 이상 늘어남). 기존 audio/source 파일은 일반 git 그대로.
+audio/source/classic_*.mp3      filter=lfs diff=lfs merge=lfs -text
+audio/source/xmas_*.mp3         filter=lfs diff=lfs merge=lfs -text
