@@ -45,6 +45,10 @@ struct HomeView: View {
     @State private var bornEffect = false
     /// 화면 전체 섬광 오버레이 활성. 영상보다 조금 더 오래 남아 캐릭터를 빛 속에서 드러낸다.
     @State private var revealFlash = false
+    /// 지금 부화 중인 캐릭터의 등급. 섬광 색을 정한다(빛이 먼저 등급을 알려준다).
+    @State private var revealRarity: Rarity = .common
+    /// body 식을 짧게 두려고 뺀 계산(HomeView.body는 타입체커 한계에 가깝다).
+    private var revealEdge: Color { AppColor.hatchFlashEdge(for: revealRarity) }
     /// 임팩트 화면 흔들림 진행도(0 → 1). 애니메이션되며 HatchReveal.shakeOffset을 그린다.
     @State private var shakeProgress: Double = 0
     /// 알의 화면 좌표. 섬광이 화면 중앙이 아니라 알 자리에서 터지게 한다.
@@ -70,6 +74,8 @@ struct HomeView: View {
     @AppStorage("home.seenFocusLuckTip") private var seenFocusLuckTip = false
     /// 진동(부화·진화·휴식 진입 햅틱) 사용 여부.
     @AppStorage(AppSettings.hapticsKey) private var hapticsEnabled = AppSettings.defaultOn
+    /// 효과음(부화 "팡"·레어/진화 반짝임) 사용 여부. 알 금 소리는 EggView가 같은 키로 읽는다.
+    @AppStorage(AppSettings.soundEffectsKey) private var soundEffectsEnabled = AppSettings.soundEffectsDefault
     /// 로컬 알림 사용 여부. 백그라운드 알림 예약·권한 요청을 게이트.
     @AppStorage(AppSettings.notificationsKey) private var notificationsEnabled = AppSettings.defaultOn
 
@@ -127,11 +133,13 @@ struct HomeView: View {
         logHatchForDebug(focusSeconds: session.activeSecondsLive, draws: draws, born: born)
         sync?.pushNewCreature(born)                   // 로그인 시 원격 동기화
         bornEffect = true                             // 알 자리에 버스트 영상 재생(몬스터 아직 X)
+        revealRarity = born.rarity                    // 섬광 색 = 등급(레어 파랑·전설 보라)
         revealFlash = true                            // 화면 전체 섬광 시작(영상보다 오래 남는다)
         HatchHaptics.shared.play(enabled: hapticsEnabled)   // 충전 떨림 → 임팩트 → 등장(영상과 같은 시계)
         Task { @MainActor in
             // ── 임팩트: 껍질이 벌어지는 순간(영상 1.28초). 화면을 한 번 흔든다. ──
             try? await Task.sleep(for: .seconds(HatchReveal.impact))
+            SoundPlayer.shared.play(.hatchPop, enabled: soundEffectsEnabled)   // 껍질이 터지는 "팡"
             if !reduceMotion {
                 shakeProgress = 0
                 withAnimation(.linear(duration: HatchReveal.shakeDuration)) { shakeProgress = 1 }
@@ -140,6 +148,7 @@ struct HomeView: View {
             // ── 등장: 섬광이 아직 사그라드는 중에 캐릭터가 빛 속에서 나온다. ──
             try? await Task.sleep(for: .seconds(HatchReveal.creatureEntry - HatchReveal.impact))
             hatchling = born                          // 태어난 캐릭터 노출
+            SoundPlayer.shared.play(SoundEffect.reveal(for: born.rarity), enabled: soundEffectsEnabled)  // 레어 이상만 반짝
             bornEffect = false                        // 영상 내림 → 캐릭터가 알 자리를 차지
             companionID = born.id.uuidString          // 콜드런치 복원용 영속
             session.companionID = born.id             // 이후 세션을 이 캐릭터에 귀속(진화 단계)
@@ -256,7 +265,7 @@ struct HomeView: View {
         }
         // 화면을 가득 채우는 부화 섬광. 탭바·안전영역까지 덮도록 ZStack 바깥에 얹는다.
         .onPreferenceChange(HatchRevealOriginKey.self) { revealOrigin = $0 }
-        .overlay { if revealFlash { HatchRevealOverlay(origin: revealOrigin) } }
+        .overlay { if revealFlash { HatchRevealOverlay(origin: revealOrigin, edge: revealEdge) } }
         .onChange(of: session.isCompleted) { _, completed in
             guard completed else { return }
             if hatchling == nil {
@@ -272,6 +281,7 @@ struct HomeView: View {
             // 동료가 한 단계 진화(Keep focusing 1세션 Done). 등장 연출은 centerStage의 .id 변화가 재생.
             guard new > old, hatchling != nil else { return }
             justEvolvedStage = new
+            SoundPlayer.shared.play(.sparkle, enabled: soundEffectsEnabled)   // 진화 반짝임
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds(3))
                 if justEvolvedStage == new { justEvolvedStage = nil }   // 연출 문구 자동 해제
@@ -360,6 +370,7 @@ struct HomeView: View {
             }
             // 햅틱 엔진도 미리 세운다. 부화 순간에 처음 만들면 첫 진동이 늦게 온다.
             if hapticsEnabled { HatchHaptics.shared.prepare() }
+            if soundEffectsEnabled { SoundPlayer.shared.prepare() }   // 효과음도 미리 읽어 첫 소리가 늦지 않게
         }
         .task {
             // Charging 집중하면 랜덤 주기로 "찌릿" → 부화 +1~2% 보너스(A+). 실기기에서만 충전 감지됨.
@@ -514,7 +525,7 @@ struct HomeView: View {
     private var header: some View {
         HStack(spacing: AppSpacing.element) {
             Text("Home")
-                .font(.title.weight(.bold))
+                .font(AppFont.pageTitle)
                 .foregroundStyle(theme.onPagePrimary)
             // 어느 월드의 알을 키울지. 바꾸면 키우던 알·동료는 경고 후 리셋.
             WorldPicker(selection: worldBinding,
@@ -543,6 +554,8 @@ struct HomeView: View {
             .buttonStyle(.plain)
         }
         .padding(.top, AppSpacing.elementTight)
+        // 집중 음악 켜고 끄기. 헤더는 세로·가로 두 레이아웃에 모두 있어 여기 붙인다(body 사슬엔 안 붙임).
+        .background(FocusMusicDriver(isRunning: session.isRunning))
     }
 
     /// 우상단 소형 "Get new egg" 토글(최종 진화 시 노출).

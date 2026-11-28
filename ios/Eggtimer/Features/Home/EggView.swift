@@ -25,6 +25,8 @@ struct EggView: View {
     @State private var crackPop = false
     /// 마지막 단계 두근두근(심장박동) 펄스.
     @State private var beat = false
+    /// 효과음 스위치(설정). 금이 갈 때 "딱" 소리.
+    @AppStorage(AppSettings.soundEffectsKey) private var soundEffectsEnabled = AppSettings.soundEffectsDefault
 
     private static var stageCount: Int { EggState.visualStages }
 
@@ -69,8 +71,9 @@ struct EggView: View {
                 .animation(.easeInOut(duration: 0.42).repeatForever(autoreverses: true), value: beat)
         }
         .onAppear { wobbling = true; beat = true }
-        .onChange(of: stageIndex) { _, _ in
-            // crack(단계 상승) 시 한 번 "팍" 튀어 변화 강조.
+        .onChange(of: stageIndex) { old, new in
+            // crack(단계 상승) 시 한 번 "팍" 튀어 변화 강조. 소리는 올라갈 때만(새 알 리셋은 조용히).
+            SoundPlayer.shared.play(SoundEffect.crack(from: old, to: new), enabled: soundEffectsEnabled)
             crackPop = true
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(300))

@@ -64,8 +64,8 @@ struct MyPageView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: AppSpacing.section) {
-                    Text("MyPage")
-                        .font(.title.weight(.bold))
+                    Text("Profile")
+                        .font(AppFont.pageTitle)
                         .foregroundStyle(theme.onPagePrimary)
                         .frame(maxWidth: .infinity, alignment: .leading)
 

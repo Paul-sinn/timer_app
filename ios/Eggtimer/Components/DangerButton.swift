@@ -27,9 +27,9 @@ struct DangerButton: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, AppSpacing.elementTight)
                 .background(theme.cardBackground,
-                            in: RoundedRectangle(cornerRadius: AppSpacing.buttonCornerRadius))
+                            in: PixelCornerShape())
                 .overlay(
-                    RoundedRectangle(cornerRadius: AppSpacing.buttonCornerRadius)
+                    PixelCornerShape()
                         .stroke(AppColor.danger, lineWidth: AppSpacing.borderWidth)
                 )
         }

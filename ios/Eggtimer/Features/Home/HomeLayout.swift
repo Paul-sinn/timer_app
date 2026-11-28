@@ -66,6 +66,6 @@ extension AppFont {
     static func timer(size: CGFloat) -> Font {
         size == HomeLayout.timerBaseFontSize
             ? timer
-            : Font.system(size: size, weight: .bold, design: .rounded).monospacedDigit()
+            : Font.custom(pixelFontName, fixedSize: size).monospacedDigit()
     }
 }

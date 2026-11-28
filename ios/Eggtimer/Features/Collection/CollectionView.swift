@@ -136,7 +136,7 @@ struct CollectionView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: AppSpacing.elementTight) {
             Text("Collection")
-                .font(.title.weight(.bold))
+                .font(AppFont.pageTitle)
                 .foregroundStyle(theme.onPagePrimary)
             Picker("World", selection: Binding(get: { world }, set: { shownWorld = $0 })) {
                 ForEach(World.allCases) { Text($0.name).tag($0) }
