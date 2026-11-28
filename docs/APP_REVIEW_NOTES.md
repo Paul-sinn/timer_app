@@ -96,9 +96,9 @@ Purchase sheet, top to bottom:
   Common 48%, Uncommon 30%, Rare 16%, Legendary 6%, the chance per creature, and the
   rules (new creatures first; the same creature at most 3 times until the collection
   is complete; all 10 within 28 hatches at most).
-- A "Christmas price · until Dec 26" badge above the buy button, shown until Dec 26
+- A "Christmas price · until Jan 1" badge above the buy button, shown until Jan 1, 2027
   (device local time). The price itself comes from the App Store; it is scheduled in
-  App Store Connect to rise on Dec 27. No "was" or strikethrough price is shown.
+  App Store Connect to rise on Jan 2, 2027. No "was" or strikethrough price is shown.
 Buy button: "Unlock · <price>". When bought from the Home world button, the app then
 switches to the Christmas world (if an egg is in progress, an alert confirms first
 because the current egg resets; collection and stats are kept). The world can be

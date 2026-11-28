@@ -73,12 +73,12 @@ enum World: String, CaseIterable, Identifiable, Sendable {
     }
 
     /// 구매 화면 "특가" 배지가 사라지는 날(그날 0시, 기기 현지 시각). nil = 배지 없음.
-    /// App Store Connect 가격 일정(12/27부터 정가로 오름)과 같은 날이어야 "특가"가 사실이 된다.
+    /// App Store Connect 가격 일정(2027-01-02부터 정가로 오름)과 같은 날이어야 "특가"가 사실이 된다.
     /// shortcut: 연도가 고정이라 다음 시즌엔 날짜를 새로 넣어야 한다.
     private var saleEnds: DateComponents? {
         switch self {
         case .classic:   return nil
-        case .christmas: return DateComponents(year: 2026, month: 12, day: 27)
+        case .christmas: return DateComponents(year: 2027, month: 1, day: 2)
         }
     }
 

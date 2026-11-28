@@ -294,7 +294,7 @@ struct WorldPackSheet: View {
         }
     }
 
-    /// 크리스마스 특가(ASC 가격 일정으로 12/27부터 정가). 가격 숫자·취소선 정가는 쓰지 않는다(판 적 없는 정가 = 허위 할인).
+    /// 크리스마스 특가(1/1까지. ASC 가격 일정으로 2027-01-02부터 정가). 가격 숫자·취소선 정가는 쓰지 않는다(판 적 없는 정가 = 허위 할인).
     private func saleBadge(until lastDay: Date) -> some View {
         Text("🎄 Christmas price · until \(lastDay.formatted(.dateTime.month(.abbreviated).day()))")
             .font(AppFont.cardTitle)

@@ -4573,8 +4573,8 @@
   {
     "key": "🎄 Christmas price · until %@",
     "en": "🎄 Christmas price · until %@",
-    "context": "Christmas World purchase sheet — small badge (capsule) right above the buy button 'Unlock · <price>'. Hidden from Dec 27, 2026 | code: WorldPackSheet.swift:299: Text(\"🎄 Christmas price · until \\(lastDay.formatted(.dateTime.month(.abbreviated).day()))\")",
+    "context": "Christmas World purchase sheet — small badge (capsule) right above the buy button 'Unlock · <price>'. Hidden from Jan 2, 2027 | code: WorldPackSheet.swift:299: Text(\"🎄 Christmas price · until \\(lastDay.formatted(.dateTime.month(.abbreviated).day()))\")",
     "speaker": "",
-    "note": "%@ = the last day, already formatted for the device language (e.g. 'Dec 26', '12월 26일', '12月26日'). The price itself is NOT in this text and there is no 'was $X' — do not add words like 'discount %' or 'sale price was'. Keep the 🎄. Narrow slot — keep it short."
+    "note": "%@ = the last day, already formatted for the device language (e.g. 'Jan 1', '1월 1일', '1月1日'). The price itself is NOT in this text and there is no 'was $X' — do not add words like 'discount %' or 'sale price was'. Keep the 🎄. Narrow slot — keep it short."
   }
 ]

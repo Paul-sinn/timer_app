@@ -282,21 +282,21 @@ struct WorldTests {
         return (cal.date(from: DateComponents(year: y, month: mo, day: d, hour: h, minute: mi))!, cal)
     }
 
-    /// 기기 현지 시각 12/26 23:59까지 보이고 12/27 00:00부터 숨는다(App Store 가격 일정과 같은 날).
+    /// 기기 현지 시각 2027-01-01 23:59까지 보이고 01-02 00:00부터 숨는다(App Store 가격 일정과 같은 날).
     @Test(arguments: ["Asia/Seoul", "America/Los_Angeles", "Europe/Berlin"])
-    func christmasPriceBadgeEndsAtLocalMidnightDec27(tz: String) {
-        let (lastMinute, cal) = local(tz, 2026, 12, 26, 23, 59)
-        let (midnight, _) = local(tz, 2026, 12, 27, 0, 0)
+    func christmasPriceBadgeEndsAtLocalMidnightJan2(tz: String) {
+        let (lastMinute, cal) = local(tz, 2027, 1, 1, 23, 59)
+        let (midnight, _) = local(tz, 2027, 1, 2, 0, 0)
         #expect(World.christmas.showsSaleBadge(now: lastMinute, calendar: cal))
         #expect(!World.christmas.showsSaleBadge(now: midnight, calendar: cal))
     }
 
-    /// 배지 날짜는 마지막 날(12/26).
+    /// 배지 날짜는 마지막 날(1/1) — 연도가 바뀌어도 하루 전으로 맞게 계산.
     @Test func christmasPriceBadgeShowsTheLastDay() {
         let (_, cal) = local("Asia/Seoul", 2026, 12, 1, 0, 0)
         let last = World.christmas.saleLastDay(calendar: cal)
         #expect(last.map { cal.dateComponents([.year, .month, .day], from: $0) }
-                == DateComponents(year: 2026, month: 12, day: 26))
+                == DateComponents(year: 2027, month: 1, day: 1))
     }
 
     @Test func classicWorldHasNoPriceBadge() {
