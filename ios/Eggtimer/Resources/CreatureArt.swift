@@ -35,6 +35,15 @@ nonisolated struct CreatureMotionTiming: Equatable, Sendable {
     let action: Double
     /// action 프레임에서 위로 띄우는 양(pt). 픽셀 리샘플이 생기는 스케일 대신 정수 오프셋만 쓴다.
     let lift: CGFloat
+    /// 두 번째 동작(윙크 등, `CreatureArt.secondActionAssetName`) 노출 시간(초). 없으면 action과 같다.
+    let secondAction: Double
+
+    init(idle: Double, action: Double, lift: CGFloat, secondAction: Double? = nil) {
+        self.idle = idle
+        self.action = action
+        self.lift = lift
+        self.secondAction = secondAction ?? action
+    }
 
     var period: Double { idle + action }
 
@@ -122,6 +131,15 @@ nonisolated enum CreatureArt {
         return "\(prefix)Stage\(artStage(forEvolutionStage: stage))\(frame.suffix)"
     }
 
+    /// 자세가 3개(기본 A · 동작 B · 윙크 C)인 캐릭터. 사용자 제작 펭귄 팩(A→B→A→C 반복).
+    private static let secondActionBases: Set<String> = ["RedNosePenguin", "SantaPenguin", "ElfPenguin", "GiftBoxPenguin"]
+
+    /// 두 번째 동작 에셋명(`…Stage{n}Action2`). 없는 캐릭터는 nil → action만 반복한다.
+    static func secondActionAssetName(base: String, stage: Int) -> String? {
+        guard let prefix = assetPrefix[base], secondActionBases.contains(prefix) else { return nil }
+        return "\(prefix)Stage\(artStage(forEvolutionStage: stage))Action2"
+    }
+
     // MARK: - 모션 타이밍
 
     /// 성격이 드러나도록 캐릭터·단계별로 속도를 다르게 준다.
@@ -170,6 +188,10 @@ nonisolated enum CreatureArt {
 
         case "Phoenix":                            // 불꽃 — 쉼 없이 일렁
             return CreatureMotionTiming(idle: 0.60, action: 0.36, lift: 3)
+
+        // 펭귄 팩 지정 박자: A 1100ms → B 450ms → A 1000ms → C 300ms (idle = 두 A의 평균). 움직임은 그림에 들어 있다.
+        case "RedNosePenguin", "SantaPenguin", "ElfPenguin", "GiftBoxPenguin":
+            return CreatureMotionTiming(idle: 1.05, action: 0.45, lift: 1, secondAction: 0.30)
 
         default:
             return CreatureMotionTiming(idle: 0.80, action: 0.35, lift: 2)

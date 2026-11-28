@@ -34,6 +34,8 @@ struct AnimatedCreatureView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @State private var frame: CreatureMotionFrame = .idle
+    /// 이번 action 차례에 두 번째 동작(윙크)을 보여줄지. 펭귄 팩: A→B→A→C.
+    @State private var secondTurn = false
     /// 반응 점프 중의 높이. nil이면 평소 모션(`timing.lift`).
     @State private var hopLift: CGFloat?
     /// 마지막으로 처리한 `reactionTrigger`. nil = 아직 첫 등장 전.
@@ -44,12 +46,13 @@ struct AnimatedCreatureView: View {
     /// 이 단계에서 실제로 그릴 두 프레임의 에셋명. 한 장이라도 번들에 없으면 nil →
     /// 기존 단일 이미지(`base`)로 폴백해 화면이 비지 않게 한다.
     /// (세트 유무를 매번 따로 묻지 않도록 해석 결과를 한 번에 만든다.)
-    private var resolvedFrames: (idle: String, action: String)? {
+    private var resolvedFrames: (idle: String, action: String, secondAction: String?)? {
         guard let idle = CreatureArt.animatedAssetName(base: base, stage: stage, frame: .idle),
               let action = CreatureArt.animatedAssetName(base: base, stage: stage, frame: .action),
               UIImage(named: idle) != nil, UIImage(named: action) != nil
         else { return nil }
-        return (idle, action)
+        let second = CreatureArt.secondActionAssetName(base: base, stage: stage).flatMap { UIImage(named: $0) != nil ? $0 : nil }
+        return (idle, action, second)
     }
 
     /// Reduce Motion·백그라운드·`animated == false`·세트 없음이면 움직이지 않는다.
@@ -61,7 +64,9 @@ struct AnimatedCreatureView: View {
 
     private var artwork: some View {
         let frames = resolvedFrames
-        let name = frames.map { frame == .action ? $0.action : $0.idle } ?? base
+        let name = frames.map { f in
+            frame == .idle ? f.idle : (secondTurn ? f.secondAction ?? f.action : f.action)
+        } ?? base
 
         return Image(name)
             .interpolation(.none)          // 픽셀아트 선명하게(업스케일 시 뭉개짐 방지)
@@ -81,7 +86,9 @@ struct AnimatedCreatureView: View {
         let reacting = seenReaction.map { $0 != reactionTrigger } ?? false
         seenReaction = reactionTrigger
         hopLift = nil
+        secondTurn = false   // 반응 점프는 항상 기본 동작(B) 자세
         guard shouldAnimate else { frame = .idle; return }
+        let hasSecond = resolvedFrames?.secondAction != nil
 
         if reacting {
             for step in CreatureArt.hop {
@@ -101,7 +108,8 @@ struct AnimatedCreatureView: View {
             frame = .idle
             if await sleep(seconds: timing.idleDuration(roll: .random(in: 0..<1))) == false { return }
             frame = .action
-            if await sleep(seconds: timing.action) == false { return }
+            if await sleep(seconds: secondTurn ? timing.secondAction : timing.action) == false { return }
+            if hasSecond { secondTurn.toggle() }
         }
     }
 

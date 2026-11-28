@@ -1,0 +1,362 @@
+{
+  "version": 3,
+  "frame_size": [
+    512,
+    512
+  ],
+  "frame_order": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "pose_order": [
+    "A",
+    "B",
+    "A",
+    "C"
+  ],
+  "durations_ms": [
+    1100,
+    450,
+    1000,
+    300
+  ],
+  "loop": true,
+  "pack_id": "hatcho_christmas_penguins",
+  "evolution_stage_order": [
+    1,
+    2,
+    3
+  ],
+  "final_evolution_stage": 3,
+  "coordinate_origin": "top_left",
+  "static_images_directory": "base_sprites",
+  "characters": {
+    "red_nose": {
+      "display_name_ko": "빨간코 펭귄",
+      "rarity": "common",
+      "stages": {
+        "1": {
+          "anchor_px": [
+            237.36,
+            472
+          ],
+          "relative_evolution_size": 0.59,
+          "frames": [
+            "red_nose/stage_01/frames/red_nose_stage1_00.png",
+            "red_nose/stage_01/frames/red_nose_stage1_01.png",
+            "red_nose/stage_01/frames/red_nose_stage1_02.png",
+            "red_nose/stage_01/frames/red_nose_stage1_03.png"
+          ],
+          "sprite_strip": "red_nose/stage_01/red_nose_stage1_motion_strip.png",
+          "preview": "red_nose/stage_01/red_nose_stage1_preview.gif",
+          "evolution_stage": 1,
+          "is_final_form": false,
+          "base_image": "base_sprites/hatcho_xmas_red_nose_stage_01.png",
+          "base_asset_name": "hatcho_xmas_red_nose_stage_01",
+          "frame_asset_names": [
+            "red_nose_stage1_00",
+            "red_nose_stage1_01",
+            "red_nose_stage1_02",
+            "red_nose_stage1_03"
+          ]
+        },
+        "2": {
+          "anchor_px": [
+            237.36,
+            472
+          ],
+          "relative_evolution_size": 0.85,
+          "frames": [
+            "red_nose/stage_02/frames/red_nose_stage2_00.png",
+            "red_nose/stage_02/frames/red_nose_stage2_01.png",
+            "red_nose/stage_02/frames/red_nose_stage2_02.png",
+            "red_nose/stage_02/frames/red_nose_stage2_03.png"
+          ],
+          "sprite_strip": "red_nose/stage_02/red_nose_stage2_motion_strip.png",
+          "preview": "red_nose/stage_02/red_nose_stage2_preview.gif",
+          "evolution_stage": 2,
+          "is_final_form": false,
+          "base_image": "base_sprites/hatcho_xmas_red_nose_stage_02.png",
+          "base_asset_name": "hatcho_xmas_red_nose_stage_02",
+          "frame_asset_names": [
+            "red_nose_stage2_00",
+            "red_nose_stage2_01",
+            "red_nose_stage2_02",
+            "red_nose_stage2_03"
+          ]
+        },
+        "3": {
+          "anchor_px": [
+            237.36,
+            472
+          ],
+          "reuse_approved_stage3": true,
+          "frames": [
+            "red_nose/stage_03/frames/red_nose_stage3_00.png",
+            "red_nose/stage_03/frames/red_nose_stage3_01.png",
+            "red_nose/stage_03/frames/red_nose_stage3_02.png",
+            "red_nose/stage_03/frames/red_nose_stage3_03.png"
+          ],
+          "sprite_strip": "red_nose/stage_03/red_nose_stage3_motion_strip.png",
+          "preview": "red_nose/stage_03/red_nose_stage3_preview.gif",
+          "evolution_stage": 3,
+          "is_final_form": true,
+          "base_image": "base_sprites/hatcho_xmas_red_nose_stage_03.png",
+          "base_asset_name": "hatcho_xmas_red_nose_stage_03",
+          "frame_asset_names": [
+            "red_nose_stage3_00",
+            "red_nose_stage3_01",
+            "red_nose_stage3_02",
+            "red_nose_stage3_03"
+          ]
+        }
+      }
+    },
+    "santa": {
+      "display_name_ko": "산타 펭귄",
+      "rarity": "common",
+      "stages": {
+        "1": {
+          "anchor_px": [
+            188.2,
+            472
+          ],
+          "relative_evolution_size": 0.6,
+          "frames": [
+            "santa/stage_01/frames/santa_stage1_00.png",
+            "santa/stage_01/frames/santa_stage1_01.png",
+            "santa/stage_01/frames/santa_stage1_02.png",
+            "santa/stage_01/frames/santa_stage1_03.png"
+          ],
+          "sprite_strip": "santa/stage_01/santa_stage1_motion_strip.png",
+          "preview": "santa/stage_01/santa_stage1_preview.gif",
+          "evolution_stage": 1,
+          "is_final_form": false,
+          "base_image": "base_sprites/hatcho_xmas_santa_stage_01.png",
+          "base_asset_name": "hatcho_xmas_santa_stage_01",
+          "frame_asset_names": [
+            "santa_stage1_00",
+            "santa_stage1_01",
+            "santa_stage1_02",
+            "santa_stage1_03"
+          ],
+          "art_revision": "v3_moustache_above_single_visible_beak_all_poses"
+        },
+        "2": {
+          "anchor_px": [
+            188.2,
+            472
+          ],
+          "relative_evolution_size": 0.85,
+          "frames": [
+            "santa/stage_02/frames/santa_stage2_00.png",
+            "santa/stage_02/frames/santa_stage2_01.png",
+            "santa/stage_02/frames/santa_stage2_02.png",
+            "santa/stage_02/frames/santa_stage2_03.png"
+          ],
+          "sprite_strip": "santa/stage_02/santa_stage2_motion_strip.png",
+          "preview": "santa/stage_02/santa_stage2_preview.gif",
+          "evolution_stage": 2,
+          "is_final_form": false,
+          "base_image": "base_sprites/hatcho_xmas_santa_stage_02.png",
+          "base_asset_name": "hatcho_xmas_santa_stage_02",
+          "frame_asset_names": [
+            "santa_stage2_00",
+            "santa_stage2_01",
+            "santa_stage2_02",
+            "santa_stage2_03"
+          ]
+        },
+        "3": {
+          "anchor_px": [
+            188.2,
+            472
+          ],
+          "reuse_approved_stage3": true,
+          "frames": [
+            "santa/stage_03/frames/santa_stage3_00.png",
+            "santa/stage_03/frames/santa_stage3_01.png",
+            "santa/stage_03/frames/santa_stage3_02.png",
+            "santa/stage_03/frames/santa_stage3_03.png"
+          ],
+          "sprite_strip": "santa/stage_03/santa_stage3_motion_strip.png",
+          "preview": "santa/stage_03/santa_stage3_preview.gif",
+          "evolution_stage": 3,
+          "is_final_form": true,
+          "base_image": "base_sprites/hatcho_xmas_santa_stage_03.png",
+          "base_asset_name": "hatcho_xmas_santa_stage_03",
+          "frame_asset_names": [
+            "santa_stage3_00",
+            "santa_stage3_01",
+            "santa_stage3_02",
+            "santa_stage3_03"
+          ]
+        }
+      }
+    },
+    "elf": {
+      "display_name_ko": "엘프 펭귄",
+      "rarity": "common",
+      "stages": {
+        "1": {
+          "anchor_px": [
+            249.09,
+            472
+          ],
+          "relative_evolution_size": 0.6,
+          "frames": [
+            "elf/stage_01/frames/elf_stage1_00.png",
+            "elf/stage_01/frames/elf_stage1_01.png",
+            "elf/stage_01/frames/elf_stage1_02.png",
+            "elf/stage_01/frames/elf_stage1_03.png"
+          ],
+          "sprite_strip": "elf/stage_01/elf_stage1_motion_strip.png",
+          "preview": "elf/stage_01/elf_stage1_preview.gif",
+          "evolution_stage": 1,
+          "is_final_form": false,
+          "base_image": "base_sprites/hatcho_xmas_elf_stage_01.png",
+          "base_asset_name": "hatcho_xmas_elf_stage_01",
+          "frame_asset_names": [
+            "elf_stage1_00",
+            "elf_stage1_01",
+            "elf_stage1_02",
+            "elf_stage1_03"
+          ]
+        },
+        "2": {
+          "anchor_px": [
+            249.09,
+            472
+          ],
+          "relative_evolution_size": 0.85,
+          "frames": [
+            "elf/stage_02/frames/elf_stage2_00.png",
+            "elf/stage_02/frames/elf_stage2_01.png",
+            "elf/stage_02/frames/elf_stage2_02.png",
+            "elf/stage_02/frames/elf_stage2_03.png"
+          ],
+          "sprite_strip": "elf/stage_02/elf_stage2_motion_strip.png",
+          "preview": "elf/stage_02/elf_stage2_preview.gif",
+          "evolution_stage": 2,
+          "is_final_form": false,
+          "base_image": "base_sprites/hatcho_xmas_elf_stage_02.png",
+          "base_asset_name": "hatcho_xmas_elf_stage_02",
+          "frame_asset_names": [
+            "elf_stage2_00",
+            "elf_stage2_01",
+            "elf_stage2_02",
+            "elf_stage2_03"
+          ]
+        },
+        "3": {
+          "anchor_px": [
+            249.09,
+            472
+          ],
+          "reuse_approved_stage3": true,
+          "frames": [
+            "elf/stage_03/frames/elf_stage3_00.png",
+            "elf/stage_03/frames/elf_stage3_01.png",
+            "elf/stage_03/frames/elf_stage3_02.png",
+            "elf/stage_03/frames/elf_stage3_03.png"
+          ],
+          "sprite_strip": "elf/stage_03/elf_stage3_motion_strip.png",
+          "preview": "elf/stage_03/elf_stage3_preview.gif",
+          "evolution_stage": 3,
+          "is_final_form": true,
+          "base_image": "base_sprites/hatcho_xmas_elf_stage_03.png",
+          "base_asset_name": "hatcho_xmas_elf_stage_03",
+          "frame_asset_names": [
+            "elf_stage3_00",
+            "elf_stage3_01",
+            "elf_stage3_02",
+            "elf_stage3_03"
+          ]
+        }
+      }
+    },
+    "gift": {
+      "display_name_ko": "선물상자 펭귄",
+      "rarity": "common",
+      "stages": {
+        "1": {
+          "anchor_px": [
+            249.67,
+            472
+          ],
+          "relative_evolution_size": 0.64,
+          "frames": [
+            "gift/stage_01/frames/gift_stage1_00.png",
+            "gift/stage_01/frames/gift_stage1_01.png",
+            "gift/stage_01/frames/gift_stage1_02.png",
+            "gift/stage_01/frames/gift_stage1_03.png"
+          ],
+          "sprite_strip": "gift/stage_01/gift_stage1_motion_strip.png",
+          "preview": "gift/stage_01/gift_stage1_preview.gif",
+          "evolution_stage": 1,
+          "is_final_form": false,
+          "base_image": "base_sprites/hatcho_xmas_gift_stage_01.png",
+          "base_asset_name": "hatcho_xmas_gift_stage_01",
+          "frame_asset_names": [
+            "gift_stage1_00",
+            "gift_stage1_01",
+            "gift_stage1_02",
+            "gift_stage1_03"
+          ]
+        },
+        "2": {
+          "anchor_px": [
+            249.67,
+            472
+          ],
+          "relative_evolution_size": 0.86,
+          "frames": [
+            "gift/stage_02/frames/gift_stage2_00.png",
+            "gift/stage_02/frames/gift_stage2_01.png",
+            "gift/stage_02/frames/gift_stage2_02.png",
+            "gift/stage_02/frames/gift_stage2_03.png"
+          ],
+          "sprite_strip": "gift/stage_02/gift_stage2_motion_strip.png",
+          "preview": "gift/stage_02/gift_stage2_preview.gif",
+          "evolution_stage": 2,
+          "is_final_form": false,
+          "base_image": "base_sprites/hatcho_xmas_gift_stage_02.png",
+          "base_asset_name": "hatcho_xmas_gift_stage_02",
+          "frame_asset_names": [
+            "gift_stage2_00",
+            "gift_stage2_01",
+            "gift_stage2_02",
+            "gift_stage2_03"
+          ]
+        },
+        "3": {
+          "anchor_px": [
+            249.67,
+            472
+          ],
+          "reuse_approved_stage3": true,
+          "frames": [
+            "gift/stage_03/frames/gift_stage3_00.png",
+            "gift/stage_03/frames/gift_stage3_01.png",
+            "gift/stage_03/frames/gift_stage3_02.png",
+            "gift/stage_03/frames/gift_stage3_03.png"
+          ],
+          "sprite_strip": "gift/stage_03/gift_stage3_motion_strip.png",
+          "preview": "gift/stage_03/gift_stage3_preview.gif",
+          "evolution_stage": 3,
+          "is_final_form": true,
+          "base_image": "base_sprites/hatcho_xmas_gift_stage_03.png",
+          "base_asset_name": "hatcho_xmas_gift_stage_03",
+          "frame_asset_names": [
+            "gift_stage3_00",
+            "gift_stage3_01",
+            "gift_stage3_02",
+            "gift_stage3_03"
+          ]
+        }
+      }
+    }
+  }
+}

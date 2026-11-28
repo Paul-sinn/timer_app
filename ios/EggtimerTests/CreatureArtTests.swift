@@ -166,6 +166,48 @@ struct CreatureArtTests {
         }
     }
 
+    // MARK: - 두 번째 동작(펭귄 팩: A→B→A→C)
+
+    static let penguins = ["RedNosePenguin", "SantaPenguin", "ElfPenguin", "GiftBoxPenguin"]
+
+    @Test func penguinsHaveASecondActionOthersDoNot() {
+        // 펭귄 팩은 자세가 3개(기본·동작·윙크). 나머지는 기존 2프레임 그대로.
+        for base in Self.penguins {
+            #expect(CreatureArt.secondActionAssetName(base: base, stage: 0) == "\(base)Stage1Action2")
+            #expect(CreatureArt.secondActionAssetName(base: base, stage: 2) == "\(base)Stage3Action2")
+        }
+        for base in ["ChickenBro", "PolarBear", "PhoenixEvolved", "Unicorn"] {
+            #expect(CreatureArt.secondActionAssetName(base: base, stage: 1) == nil)
+        }
+    }
+
+    @MainActor
+    @Test func penguinSecondActionIsBundledOnTheSameCanvas() {
+        for base in Self.penguins {
+            for stage in 0...Creature.maxEvolutionStage {
+                let name = CreatureArt.secondActionAssetName(base: base, stage: stage) ?? ""
+                let idle = CreatureArt.animatedAssetName(base: base, stage: stage, frame: .idle) ?? ""
+                #expect(UIImage(named: name) != nil, "번들에 없음: \(name)")
+                #expect(UIImage(named: name)?.size == UIImage(named: idle)?.size, "\(name) 캔버스가 idle과 다름")
+            }
+        }
+    }
+
+    @Test func penguinRhythmFollowsThePack() {
+        // 팩 지정: A 1100ms → B 450ms → A 1000ms → C 300ms. idle은 두 A의 평균.
+        for base in Self.penguins {
+            for stage in 0...Creature.maxEvolutionStage {
+                let t = CreatureArt.timing(base: base, stage: stage)
+                #expect(t.idle == 1.05)
+                #expect(t.action == 0.45)
+                #expect(t.secondAction == 0.30)
+            }
+        }
+        // 두 번째 동작이 없는 캐릭터는 action 시간을 그대로 쓴다.
+        let bro = CreatureArt.timing(base: "ChickenBro", stage: 0)
+        #expect(bro.secondAction == bro.action)
+    }
+
     // MARK: - 모션 타이밍
 
     @Test func idleIsShownLongerThanActionForEveryCharacter() {
@@ -197,6 +239,7 @@ struct CreatureArtTests {
                 let t = CreatureArt.timing(base: base, stage: stage)
                 #expect(t.period >= 0.8, "\(base) stage\(stage) 주기 \(t.period)s — 너무 빠름")
                 #expect(t.action >= 0.25, "\(base) stage\(stage) action \(t.action)s — 너무 짧음")
+                #expect(t.secondAction >= 0.25, "\(base) stage\(stage) secondAction \(t.secondAction)s — 너무 짧음")
             }
         }
     }
