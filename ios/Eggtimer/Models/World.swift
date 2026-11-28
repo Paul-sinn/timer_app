@@ -72,7 +72,7 @@ enum World: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// 구매 화면 "특가" 배지가 사라지는 날(그날 0시, 기기 현지 시각). nil = 배지 없음.
+    /// 구매 화면 "특가" 배지가 사라지는 날(양력, 그날 0시, 기기 현지 시각). nil = 배지 없음.
     /// App Store Connect 가격 일정(2027-01-02부터 정가로 오름)과 같은 날이어야 "특가"가 사실이 된다.
     /// shortcut: 연도가 고정이라 다음 시즌엔 날짜를 새로 넣어야 한다.
     private var saleEnds: DateComponents? {
@@ -82,14 +82,24 @@ enum World: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// 지금 특가 배지를 보여야 하는가.
+    /// `saleEnds`는 양력이다. 기기 달력이 일본력·불교력 등이면 "2027년"이 다른 해가 되므로
+    /// 날짜 계산은 양력으로 하고 시간대만 기기 것을 쓴다.
+    private static func gregorian(in device: Calendar) -> Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = device.timeZone
+        return calendar
+    }
+
+    /// 지금 특가 배지를 보여야 하는가. `calendar`는 기기 달력(시간대만 쓴다).
     func showsSaleBadge(now: Date, calendar: Calendar = .current) -> Bool {
+        let calendar = Self.gregorian(in: calendar)
         guard let ends = saleEnds, let end = calendar.date(from: ends) else { return false }
         return now < end
     }
 
-    /// 배지에 적는 마지막 날(사라지는 날의 전날).
+    /// 배지에 적는 마지막 날(사라지는 날의 전날). `calendar`는 기기 달력(시간대만 쓴다).
     func saleLastDay(calendar: Calendar = .current) -> Date? {
+        let calendar = Self.gregorian(in: calendar)
         guard let ends = saleEnds, let end = calendar.date(from: ends) else { return nil }
         return calendar.date(byAdding: .day, value: -1, to: end)
     }

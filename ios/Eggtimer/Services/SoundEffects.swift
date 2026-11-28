@@ -6,8 +6,8 @@
 //  원본은 레포의 audio/source/, 앱에 들어가는 다듬은 파일은 Resources/Sounds/
 //  (scripts/make_sounds.py가 만든다). 압축 없는 CAF라 눌렀을 때 바로 소리가 난다.
 //
-//  오디오 세션 규칙: iOS 기본값(.soloAmbient)은 유저가 듣던 음악을 끊는다. 그래서 효과음은
-//  .ambient(다른 앱 음악과 섞임 + 무음 스위치를 따름)로 낸다. 집중 음악이 도는 중엔
+//  오디오 세션 규칙: iOS 기본값(.soloAmbient)은 유저가 듣던 음악을 끊는다. 그래서 앱 시작 때
+//  (EggtimerApp.init) 바로 .ambient(다른 앱 음악과 섞임 + 무음 스위치를 따름)로 바꾸고, 효과음도 그 세션으로 낸다. 집중 음악이 도는 중엔
 //  FocusMusic이 세션을 바꿔두므로 여기서 건드리지 않는다.
 //
 

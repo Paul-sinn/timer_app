@@ -49,6 +49,34 @@ struct SoundEffectsTests {
         #expect(!FocusMusic.shouldPlay(enabled: true, isRunning: true, isForeground: false))   // 앱을 벗어남
     }
 
+    /// 전화·Siri·알람이 끝나고 시스템이 "이어 틀어도 된다"고 할 때만 다시 튼다.
+    /// 실제 알림의 값은 NSNumber라 테스트도 NSNumber로 넣는다.
+    @Test func musicResumesOnlyWhenInterruptionEndsWithShouldResume() {
+        func info(_ type: AVAudioSession.InterruptionType, shouldResume: Bool) -> [AnyHashable: Any] {
+            var info: [AnyHashable: Any] = [AVAudioSessionInterruptionTypeKey: NSNumber(value: type.rawValue)]
+            if shouldResume {
+                info[AVAudioSessionInterruptionOptionKey] =
+                    NSNumber(value: AVAudioSession.InterruptionOptions.shouldResume.rawValue)
+            }
+            return info
+        }
+        #expect(FocusMusic.resumesAfterInterruption(info(.ended, shouldResume: true)))
+        #expect(!FocusMusic.resumesAfterInterruption(info(.ended, shouldResume: false)))   // 시스템이 이어 틀지 말라고 함
+        #expect(!FocusMusic.resumesAfterInterruption(info(.began, shouldResume: true)))    // 아직 끊기는 중
+        #expect(!FocusMusic.resumesAfterInterruption(nil))
+    }
+
+    /// 이어폰을 뽑거나 에어팟 배터리가 다 되면(듣던 장치가 사라짐) 스피커로 넘기지 않고 끈다.
+    @Test func musicStopsOnlyWhenTheOutputDeviceGoesAway() {
+        func change(_ reason: AVAudioSession.RouteChangeReason) -> [AnyHashable: Any] {
+            [AVAudioSessionRouteChangeReasonKey: NSNumber(value: reason.rawValue)]
+        }
+        #expect(FocusMusic.outputWentAway(change(.oldDeviceUnavailable)))
+        #expect(!FocusMusic.outputWentAway(change(.newDeviceAvailable)))   // 이어폰을 꽂음 → 그대로
+        #expect(!FocusMusic.outputWentAway(change(.categoryChange)))       // 효과음↔음악 세션 전환
+        #expect(!FocusMusic.outputWentAway(nil))
+    }
+
     // MARK: - 설정 기본값
 
     @Test func soundEffectsDefaultOnAndMusicDefaultOff() {

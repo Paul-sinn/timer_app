@@ -299,6 +299,21 @@ struct WorldTests {
                 == DateComponents(year: 2027, month: 1, day: 1))
     }
 
+    /// 기기 달력(`Calendar.current`)이 일본력·불교력·민국력이어도 양력 2027-01-02 0시(현지)에 끝난다.
+    /// 그 달력으로 "2027년"을 읽으면 수백 년 뒤(배지가 영원히 남음)나 1484년(배지가 안 보임)이 된다.
+    @Test(arguments: [Calendar.Identifier.japanese, .buddhist, .republicOfChina])
+    func christmasPriceBadgeIgnoresTheDeviceCalendarSystem(id: Calendar.Identifier) {
+        let (lastMinute, gregorian) = local("Asia/Tokyo", 2027, 1, 1, 23, 59)
+        let (midnight, _) = local("Asia/Tokyo", 2027, 1, 2, 0, 0)
+        var device = Calendar(identifier: id)
+        device.timeZone = gregorian.timeZone
+        #expect(World.christmas.showsSaleBadge(now: lastMinute, calendar: device))
+        #expect(!World.christmas.showsSaleBadge(now: midnight, calendar: device))
+        let last = World.christmas.saleLastDay(calendar: device)
+        #expect(last.map { gregorian.dateComponents([.year, .month, .day], from: $0) }
+                == DateComponents(year: 2027, month: 1, day: 1))
+    }
+
     @Test func classicWorldHasNoPriceBadge() {
         let (now, cal) = local("Asia/Seoul", 2026, 12, 1, 0, 0)
         #expect(!World.classic.showsSaleBadge(now: now, calendar: cal))

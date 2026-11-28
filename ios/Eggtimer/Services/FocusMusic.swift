@@ -34,6 +34,20 @@ final class FocusMusic {
         enabled && isRunning && isForeground
     }
 
+    /// 전화·Siri·알람이 끝났고 시스템이 "이어 틀어도 된다"고 했는가(순수 규칙 — SoundEffectsTests).
+    nonisolated static func resumesAfterInterruption(_ info: [AnyHashable: Any]?) -> Bool {
+        guard let type = info?[AVAudioSessionInterruptionTypeKey] as? UInt,
+              AVAudioSession.InterruptionType(rawValue: type) == .ended,
+              let options = info?[AVAudioSessionInterruptionOptionKey] as? UInt else { return false }
+        return AVAudioSession.InterruptionOptions(rawValue: options).contains(.shouldResume)
+    }
+
+    /// 듣던 출력 장치가 사라졌는가(이어폰 뽑힘·에어팟 배터리 끝·블루투스 끊김) — 순수 규칙.
+    nonisolated static func outputWentAway(_ info: [AnyHashable: Any]?) -> Bool {
+        (info?[AVAudioSessionRouteChangeReasonKey] as? UInt)
+            .flatMap(AVAudioSession.RouteChangeReason.init) == .oldDeviceUnavailable
+    }
+
     private let engine = AVAudioEngine()
     private let node = AVAudioPlayerNode()
     /// 플레이어와 믹서 사이. 빠르기만 바꾸고 음높이는 그대로(pitch 0).
@@ -60,6 +74,28 @@ final class FocusMusic {
                 guard let self, self.isPlaying else { return }
                 self.isPlaying = false
                 self.setPlaying(true, track: self.wanted)
+            }
+        }
+        // 전화·Siri·알람이 세션을 가져가면 엔진이 멈춘다(isPlaying은 true로 남는다). 끝나면 이어 튼다.
+        NotificationCenter.default.addObserver(
+            forName: AVAudioSession.interruptionNotification, object: nil, queue: .main
+        ) { [weak self] note in
+            guard Self.resumesAfterInterruption(note.userInfo) else { return }
+            MainActor.assumeIsolated {
+                guard let self, self.wantsPlaying, !self.suspended else { return }
+                self.start()   // 엔진이 멈춰 있으면 다시 세운다(이미 돌고 있으면 아무것도 안 함)
+            }
+        }
+        // 이어폰을 뽑거나 에어팟 배터리가 다 되면 스피커로 넘기지 않고 끈다. .playback은 무음 스위치도
+        // 무시해서 도서관에서 소리가 난다(Apple 기본 앱과 같은 동작). 다음 집중 시작·재개 때 다시 켜진다.
+        NotificationCenter.default.addObserver(
+            forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main
+        ) { [weak self] note in
+            guard Self.outputWentAway(note.userInfo) else { return }
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.wantsPlaying = false
+                self.stop()
             }
         }
     }

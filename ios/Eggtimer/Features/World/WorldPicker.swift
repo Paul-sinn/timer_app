@@ -29,17 +29,20 @@ struct WorldPicker: View {
 
     var body: some View {
         Menu {
-            ForEach(World.allCases) { world in
-                Button { choose(world) } label: {
-                    if world == selection {
-                        Label(world.name, systemImage: "checkmark")
-                    } else if !pro.owns(world) {
-                        Label(world.name, systemImage: "lock.fill")
+            // Picker라 지금 월드에 시스템 체크 표시가 붙고 VoiceOver도 "선택됨"으로 읽는다(아이콘만으론 안 읽힘).
+            // 고르면 바로 바꾸지 않고 choose()를 거친다: 안 산 월드는 선택 그대로 두고 구매 화면.
+            Picker(selection: Binding(get: { selection }, set: { choose($0) })) {
+                ForEach(World.allCases) { world in
+                    if pro.owns(world) {
+                        Text(world.name).tag(world)
                     } else {
-                        Text(world.name)
+                        Label(world.name, systemImage: "lock.fill").tag(world)
                     }
                 }
+            } label: {
+                Text("World: \(selection.name)")
             }
+            .pickerStyle(.inline)
         } label: {
             HStack(spacing: 4) {
                 Text(selection.name)

@@ -213,9 +213,10 @@ final class SessionManager {
     }
 
     /// Stop(부화 없음). 의미 있는 집중이 있었으면 미Done 세션으로 기록.
+    /// 완료(.completed)된 세션은 완료 순간 이미 기록했으므로 다시 남기지 않는다(부화 연출 중 전환 등).
     func stop() {
         recompute()
-        if let s = session, activeSecondsLive > 0 {
+        if let s = session, s.phase != .completed, activeSecondsLive > 0 {
             onSessionEnd?(buildResult(from: s, completed: false))
         }
         clearSession()

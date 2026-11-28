@@ -89,6 +89,34 @@ struct SessionManagerTests {
         #expect(m.activeSecondsLive == 0)
     }
 
+    /// 부화 연출 중(.completed) 월드 전환·새 알 받기가 stop()을 불러도, 이미 완료로 기록된 세션을
+    /// 미완료 사본으로 한 번 더 남기지 않는다(집중 기록 중복 회귀).
+    @Test func stopAfterCompletionDoesNotRecordTwice() {
+        let clock = ClockBox()
+        let m = make(planned: 100, clock)
+        var records: [Bool] = []
+        m.onSessionEnd = { records.append($0.completed) }
+        m.start()
+        clock.advance(100); m.recompute()
+        #expect(m.isCompleted)
+        m.stop()
+        #expect(records == [true])
+        #expect(m.isIdle)
+    }
+
+    @Test func pomodoroStopDuringRewardDoesNotRecordTwice() {
+        let clock = ClockBox()
+        let m = makePomodoro(clock)
+        var records: [Bool] = []
+        m.onSessionEnd = { records.append($0.completed) }
+        m.start()
+        clock.advance(PomodoroConfig.focusBlock); m.recompute()          // → 휴식
+        clock.advance(PomodoroConfig.breakLength + 1); m.recompute()     // 휴식 종료 → 보상(.completed)
+        #expect(m.isCompleted)
+        m.stop()
+        #expect(records == [true])
+    }
+
     @Test func backgroundAutoPausesAndDoesNotCount() {
         let clock = ClockBox()
         let m = make(planned: 100, clock)

@@ -209,7 +209,9 @@ struct HomeView: View {
     }
 
     /// 현재 동료를 보내고 New egg을 받는다(진행 중이면 세션 Stop·기록 후 알로 리셋).
+    /// 부화 버스트 중엔 거절: 끝나면 부화 task가 동료를 다시 앉혀 리셋이 무효가 된다(월드 전환도 이 길을 탄다).
     private func takeNewEgg() {
+        guard !bornEffect else { return }
         session.stop()
         hatchling = nil
         justEvolvedStage = nil
@@ -667,8 +669,10 @@ struct HomeView: View {
     /// 지금 부화에 쓰는 월드(소유 확인을 거친 값).
     private var world: World { World.resolved(worldRaw, owns: pro.owns) }
 
+    /// 월드 전환의 단일 길(월드 메뉴·상점·배너 모두 WorldPicker를 거쳐 여기로 온다).
+    /// 부화 버스트 중엔 거절 — 그사이 바꾸면 이전 월드 동료가 새 월드에 남는다(takeNewEgg와 같은 조건).
     private var worldBinding: Binding<World> {
-        Binding(get: { world }, set: { worldRaw = $0.rawValue })
+        Binding(get: { world }, set: { if !bornEffect { worldRaw = $0.rawValue } })
     }
     /// 방금 부화해 쉬는 중(축하 카드·탄생 문구 노출 — 집중 중에는 숨김).
     private var justHatched: Bool { hatchling != nil && session.isIdle }
