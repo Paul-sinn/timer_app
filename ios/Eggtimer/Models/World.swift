@@ -91,6 +91,14 @@ enum World: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// 집중 음악 파일 이름(Resources/Sounds/*.m4a, scripts/make_sounds.py가 만든다). 월드를 바꾸면 곡도 바뀐다.
+    var focusMusicTrack: String {
+        switch self {
+        case .classic:   return "music_focus_loop"
+        case .christmas: return "music_focus_loop_christmas"
+        }
+    }
+
     /// 부화 그릇의 진행 6단계 이미지(EggState.visualStages). 기본 = 알 금 가기, 크리스마스 = 선물상자 뚜껑 열기.
     var vesselStageAssets: [String] {
         switch self {

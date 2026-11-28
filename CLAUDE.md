@@ -51,9 +51,9 @@ audio/             # 소리 원본(앱 번들 아님). 파생본은 Resources/So
 - 크리스마스 펭귄 4종은 사용자 제작 팩(`images/final-character/_penguin_pack/`)이라 자세가 3개: `…Action2`(윙크)가 더 있고 A→B→A→C로 돈다(`CreatureArt.secondActionAssetName`). 원본이 이미 투명·정렬돼 있어 `make_christmas_assets.py`가 배경 제거 없이 9장을 같은 상자로 자른다.
 
 ## 소리 파이프라인
-- 원본: `audio/source/*.mp3`(Higgsfield 생성, 앱 번들 아님, 출처·프롬프트는 `audio/README.md`). **원본은 손대지 않는다.**
+- 원본: `audio/source/`(Higgsfield 생성 mp3 + 크리스마스 합성 flac, 앱 번들 아님, 출처·프롬프트는 `audio/README.md`). **원본은 손대지 않는다.**
 - 파생본: `scripts/make_sounds.py`가 잘라 다듬어 `ios/Eggtimer/Resources/Sounds/`에 쓴다. 효과음 = 무압축 CAF(지연 없음), 음악 = AAC m4a.
-- 재생: 효과음 `SoundPlayer`(+ 규칙 `SoundEffect`), 집중 음악 `FocusMusic`(AVAudioEngine 버퍼 루프 = 이음매 끊김 없음).
+- 재생: 효과음 `SoundPlayer`(+ 규칙 `SoundEffect`), 집중 음악 `FocusMusic`(AVAudioEngine 버퍼 루프 = 이음매 끊김 없음). 곡은 월드마다 `World.focusMusicTrack`.
 - CRITICAL: 오디오 세션을 iOS 기본값(`.soloAmbient`)으로 두지 말 것 — 유저가 듣던 음악이 끊긴다. 효과음은 `.ambient`, 집중 음악은 `.playback + .mixWithOthers`(`AppAudioSession`).
 - 설정 키: `AppSettings.soundEffectsKey`(기본 켬) · `focusMusicKey`(기본 끔). 새 소리는 반드시 이 스위치를 따른다.
 - `HomeView.body` 사슬에 `.onChange`를 더하지 말 것(타입체커 한계). 음악은 헤더에 붙인 `FocusMusicDriver`가 켜고 끈다.

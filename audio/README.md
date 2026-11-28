@@ -22,7 +22,16 @@ uv run --with numpy python scripts/make_sounds.py   # ffmpeg·afconvert 필요
 | `crack_b.mp3` | `sfx_crack_big.caf` | 알 금 4~5단계 | mirelo_text_to_audio · 1초 · 0.25 |
 | `hatch_pop.mp3` | `sfx_hatch_pop.caf` | 부화 임팩트(영상 1.28초) | mirelo_text_to_audio · 2초 · 0.5 |
 | `sparkle.mp3` | `sfx_sparkle.caf` | 레어·전설 등장, 진화 | mirelo_text_to_audio · 2초 · 0.5 |
-| `focus_loop.mp3` | `music_focus_loop.m4a` | 집중 음악(설정에서 켜야 재생) | elevenlabs_music_v2 · 45초 · 2.88 |
+| `focus_loop.mp3` | `music_focus_loop.m4a` | 집중 음악 — 기본 월드(설정에서 켜야 재생) | elevenlabs_music_v2 · 45초 · 2.88 |
+| `xmas_focus_loop.flac` | `music_focus_loop_christmas.m4a` | 집중 음악 — 크리스마스 월드 | 직접 합성(아래) · 80초 · 크레딧 없음 |
+
+월드별 곡은 `World.focusMusicTrack`이 정한다(화면에서 월드 이름으로 분기하지 않음). 모든 곡은 같은 형식(44.1kHz 스테레오 AAC)이어야 한다 — `FocusMusic`이 플레이어를 처음 곡 형식으로 한 번만 잇기 때문(`SoundEffectsTests.allMusicTracksShareOneFormat`).
+
+## 크리스마스 집중 음악 (합성)
+
+- Higgsfield 크레딧이 없어 `audio/christmas_draft/make_draft.py`로 직접 합성했다(오르골 멜로디 + 일렉피아노 + 베이스 + 썰매방울 + 로파이 비트). **멜로디는 새로 쓴 것**이라 기존 곡·생성 서비스 약관 문제가 없다. 만든 과정·지시문은 같은 폴더 `BRIEF.md`·`NOTES.md`.
+- 원본 `xmas_focus_loop.flac` = 그 스크립트가 낸 `xmas_focus_loop_draft.wav`를 무손실 FLAC로 옮긴 것(디코드한 PCM이 바이트까지 같다, 14MB → 4.9MB).
+- `make_sounds.py`는 자르지 않는다(이미 이음매 없는 80초 루프). 음량만 기본 곡과 같은 −20 LUFS로 맞춘다.
 
 ## 프롬프트
 

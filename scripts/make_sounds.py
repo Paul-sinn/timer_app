@@ -11,6 +11,9 @@ Higgsfield에서 뽑은 원본 소리(audio/source/*.mp3)를 앱에 넣을 파�
   32박(2구절, 25.6초)을 잘라 루프로 만든다. 이음매는 쉬는 구간에 오므로 귀에 덜 띈다.
   끝의 50ms를 처음 50ms에 겹쳐 섞어(crossfade) 이음매 파형을 이어 붙인다.
   → ios/Eggtimer/Resources/Sounds/music_focus_loop.m4a (AAC 스테레오)
+- 크리스마스 집중 음악: audio/christmas_draft/make_draft.py가 합성한 80초 곡(이미 이음매 없는 루프)을
+  무손실 FLAC로 보관한 것. 자르지 않고 음량만 기본 곡과 같게(-20 LUFS) 맞춘다.
+  → ios/Eggtimer/Resources/Sounds/music_focus_loop_christmas.m4a
 - 원본은 손대지 않는다. 시간·음량 값은 원본 파형을 재서 정했다(스크립트 아래 주석).
 """
 import os
@@ -45,6 +48,7 @@ LOOP_BEATS = 32        # 2구절
 LOOP_START = 8.90      # 첫 쉬는 구간(8.27~9.52s) 한가운데
 CROSSFADE = 0.05
 MUSIC_LUFS = -20.0     # 배경으로 깔리게 원본(-14.2)보다 낮춘다
+XMAS_SRC = "xmas_focus_loop.flac"   # 72BPM 24마디 = 정확히 80초, 끝 꼬리를 앞에 접어 넣은 루프(NOTES.md)
 
 
 def decode(name, channels):
@@ -103,6 +107,18 @@ def make_music():
     ramp = np.linspace(0, 1, c)[:, None]
     # 루프 끝 다음에 올 원래 소리(x[s+n:s+n+c])를 처음 c샘플에 섞는다 → 끝→처음이 원곡처럼 이어진다
     loop[:c] = loop[:c] * ramp + x[s + n:s + n + c] * (1 - ramp)
+    write_music(loop, "music_focus_loop")
+
+
+def make_christmas_music():
+    loop = decode(XMAS_SRC, 2)
+    assert abs(len(loop) / SR - 80.0) < 0.001, "크리스마스 곡은 정확히 80초 루프여야 한다"
+    write_music(loop, "music_focus_loop_christmas")
+
+
+def write_music(loop, name):
+    """음량을 MUSIC_LUFS로 맞추고 이음매를 검사한 뒤 AAC m4a로 쓴다. 모든 곡이 같은 형식(44.1kHz 스테레오)."""
+    n = len(loop)
     loop *= 10 ** ((MUSIC_LUFS - loudness(loop)) / 20)
     loop = np.clip(loop, -0.98, 0.98)
     # 자가검사: 이음매(끝 샘플 → 첫 샘플) 점프가 곡 안의 보통 샘플 간 변화 수준인가
@@ -112,9 +128,9 @@ def make_music():
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, "m.wav")
         write_wav(wav, loop)
-        out = os.path.join(OUT, "music_focus_loop.m4a")
+        out = os.path.join(OUT, name + ".m4a")
         subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "128000", wav, out], check=True)
-    print(f"music_focus_loop.m4a  {n / SR:.2f}s  seam {seam:.4f} (곡 안 99%: {typical:.4f})  "
+    print(f"{name}.m4a  {n / SR:.2f}s  seam {seam:.4f} (곡 안 99%: {typical:.4f})  "
           f"{os.path.getsize(out) // 1024}KB")
 
 
@@ -123,3 +139,4 @@ if __name__ == "__main__":
     for name, args in SFX.items():
         make_sfx(name, *args)
     make_music()
+    make_christmas_music()

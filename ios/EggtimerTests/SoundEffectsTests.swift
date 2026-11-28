@@ -8,6 +8,7 @@
 
 import Testing
 import Foundation
+import AVFoundation
 @testable import Eggtimer
 
 @MainActor   // AppSettings·FocusMusic이 앱 타깃 기본 격리(MainActor)라 같은 격리에서 읽는다
@@ -64,6 +65,27 @@ struct SoundEffectsTests {
             #expect(Bundle.main.url(forResource: effect.fileName, withExtension: "caf") != nil,
                     "\(effect.fileName).caf 가 앱 번들에 없다")
         }
-        #expect(FocusMusic.fileURL != nil, "집중 음악 파일이 앱 번들에 없다")
+        for world in World.allCases {
+            #expect(FocusMusic.fileURL(for: world) != nil, "\(world.rawValue) 집중 음악 파일이 앱 번들에 없다")
+        }
+    }
+
+    // MARK: - 월드별 집중 음악
+
+    @Test func focusMusicTrackPerWorld() {
+        // 기본 월드는 1.1 곡 그대로, 크리스마스는 오르골 곡. 월드마다 다른 파일이어야 바꾸면 곡이 바뀐다.
+        #expect(World.classic.focusMusicTrack == "music_focus_loop")
+        #expect(World.christmas.focusMusicTrack == "music_focus_loop_christmas")
+        #expect(Set(World.allCases.map(\.focusMusicTrack)).count == World.allCases.count)
+    }
+
+    @Test func allMusicTracksShareOneFormat() throws {
+        // FocusMusic은 플레이어 노드를 처음 곡의 형식으로 한 번만 잇는다 → 곡을 바꿔도 형식이 같아야 한다.
+        let formats = try World.allCases.map { world in
+            let url = try #require(FocusMusic.fileURL(for: world))
+            let f = try AVAudioFile(forReading: url).processingFormat
+            return "\(f.sampleRate)/\(f.channelCount)"
+        }
+        #expect(Set(formats).count == 1, "곡마다 형식이 다르다: \(formats)")
     }
 }

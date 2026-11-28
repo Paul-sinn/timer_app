@@ -555,7 +555,7 @@ struct HomeView: View {
         }
         .padding(.top, AppSpacing.elementTight)
         // 집중 음악 켜고 끄기. 헤더는 세로·가로 두 레이아웃에 모두 있어 여기 붙인다(body 사슬엔 안 붙임).
-        .background(FocusMusicDriver(isRunning: session.isRunning))
+        .background(FocusMusicDriver(isRunning: session.isRunning, world: world))
     }
 
     /// 우상단 소형 "Get new egg" 토글(최종 진화 시 노출).
