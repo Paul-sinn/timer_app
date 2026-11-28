@@ -273,4 +273,35 @@ struct WorldTests {
         #expect(World.christmas.vesselAsset(stage: -1, exists: { _ in true }) == "giftbox_stage1")
         #expect(World.christmas.vesselAsset(stage: 99, exists: { _ in true }) == "giftbox_stage6")
     }
+
+    // MARK: - 크리스마스 특가 배지 (구매 화면)
+
+    private func local(_ tz: String, _ y: Int, _ mo: Int, _ d: Int, _ h: Int, _ mi: Int) -> (Date, Calendar) {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: tz)!
+        return (cal.date(from: DateComponents(year: y, month: mo, day: d, hour: h, minute: mi))!, cal)
+    }
+
+    /// 기기 현지 시각 12/26 23:59까지 보이고 12/27 00:00부터 숨는다(App Store 가격 일정과 같은 날).
+    @Test(arguments: ["Asia/Seoul", "America/Los_Angeles", "Europe/Berlin"])
+    func christmasPriceBadgeEndsAtLocalMidnightDec27(tz: String) {
+        let (lastMinute, cal) = local(tz, 2026, 12, 26, 23, 59)
+        let (midnight, _) = local(tz, 2026, 12, 27, 0, 0)
+        #expect(World.christmas.showsSaleBadge(now: lastMinute, calendar: cal))
+        #expect(!World.christmas.showsSaleBadge(now: midnight, calendar: cal))
+    }
+
+    /// 배지 날짜는 마지막 날(12/26).
+    @Test func christmasPriceBadgeShowsTheLastDay() {
+        let (_, cal) = local("Asia/Seoul", 2026, 12, 1, 0, 0)
+        let last = World.christmas.saleLastDay(calendar: cal)
+        #expect(last.map { cal.dateComponents([.year, .month, .day], from: $0) }
+                == DateComponents(year: 2026, month: 12, day: 26))
+    }
+
+    @Test func classicWorldHasNoPriceBadge() {
+        let (now, cal) = local("Asia/Seoul", 2026, 12, 1, 0, 0)
+        #expect(!World.classic.showsSaleBadge(now: now, calendar: cal))
+        #expect(World.classic.saleLastDay(calendar: cal) == nil)
+    }
 }

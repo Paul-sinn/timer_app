@@ -42,6 +42,9 @@ enum AppColor {
     // 눈 내리기(크리스마스 월드). 살짝 푸른 흰색 — 따뜻한 배경 위에서도 "눈"으로 읽힌다.
     static let snowflake = Color(hex: 0xF4F8FF)
 
+    /// 아직 모르는 캐릭터 실루엣(구매 화면). 그림의 알파는 그대로 두고 색만 칠한다.
+    static let silhouette = Color(hex: 0x000000)
+
     /// 전설 등급 섬광. 앰버·골드와 섞이지 않게 보라 계열(검은고양이 오라·라벤더 테마와 같은 결).
     static let hatchFlashLegendary = Color(hex: 0xC9A0FF)
 

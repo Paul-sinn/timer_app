@@ -72,6 +72,28 @@ enum World: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// 구매 화면 "특가" 배지가 사라지는 날(그날 0시, 기기 현지 시각). nil = 배지 없음.
+    /// App Store Connect 가격 일정(12/27부터 정가로 오름)과 같은 날이어야 "특가"가 사실이 된다.
+    /// shortcut: 연도가 고정이라 다음 시즌엔 날짜를 새로 넣어야 한다.
+    private var saleEnds: DateComponents? {
+        switch self {
+        case .classic:   return nil
+        case .christmas: return DateComponents(year: 2026, month: 12, day: 27)
+        }
+    }
+
+    /// 지금 특가 배지를 보여야 하는가.
+    func showsSaleBadge(now: Date, calendar: Calendar = .current) -> Bool {
+        guard let ends = saleEnds, let end = calendar.date(from: ends) else { return false }
+        return now < end
+    }
+
+    /// 배지에 적는 마지막 날(사라지는 날의 전날).
+    func saleLastDay(calendar: Calendar = .current) -> Date? {
+        guard let ends = saleEnds, let end = calendar.date(from: ends) else { return nil }
+        return calendar.date(byAdding: .day, value: -1, to: end)
+    }
+
     /// 이 월드에서 고를 수 있는 배경. `AppTheme` 선언 순서를 따른다.
     var themes: [AppTheme] { AppTheme.allCases.filter { $0.world == self } }
 

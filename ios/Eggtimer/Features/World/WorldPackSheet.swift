@@ -2,9 +2,10 @@
 //  WorldPackSheet.swift
 //  Eggtimer
 //
-//  유료 월드(팩) 구매 화면. 구매 **전에** 캐릭터 미리보기 + 확률표를 보여준다(App Review 3.1.1:
+//  유료 월드(팩) 구매 화면 = App Store 심사용 IAP 스크린샷. 구매 **전에** 무엇이 들어 있는지 보여준다:
+//  배경 2장 · 선물상자 알 · 친구 실루엣(등급만 공개) · 집중 음악 15초 미리 듣기 · 확률표(App Review 3.1.1:
 //  무작위 아이템은 구매 전 확률 공개). 숫자는 전부 `World`에서 파생 — 화면에 하드코딩하지 않는다.
-//  가격은 StoreKit 상품에서 받는다(상품을 못 받으면 구매 버튼 비활성).
+//  가격은 StoreKit 상품에서 받는다(상품을 못 받으면 구매 버튼 비활성). 이미 산 사람에겐 그림·이름을 공개한다.
 //
 
 import SwiftUI
@@ -21,6 +22,9 @@ struct WorldPackSheet: View {
     @State private var loading = true
     @State private var busy = false
     @State private var message: String?
+    @State private var preview = MusicPreview()
+
+    private var owned: Bool { pro.owns(world) }
 
     var body: some View {
         ZStack {
@@ -28,8 +32,11 @@ struct WorldPackSheet: View {
             AppColor.pageBackground.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: AppSpacing.section) {
+                    mapPreview
                     titleBlock
+                    if world == .christmas { giftBoxRow }   // 문구가 선물상자 전용
                     lineup
+                    musicCard
                     oddsCard
                     actions
                 }
@@ -42,6 +49,41 @@ struct WorldPackSheet: View {
         .preferredColorScheme(.dark)
         .environment(\.appTheme, .nest)
         .task { await loadProduct() }
+        .onDisappear { preview.stop() }
+    }
+
+    // MARK: - 배경 미리보기
+
+    /// 이 월드 전용 배경. 세로 그림을 위쪽 기준 3:4로 잘라(바닥만 잘림) 벽난로·달·산타 썰매가 보이게.
+    private var mapPreview: some View {
+        HStack(spacing: AppSpacing.elementTight) {
+            ForEach(world.themes) { theme in
+                VStack(spacing: 6) {
+                    Color.clear
+                        .aspectRatio(3 / 4, contentMode: .fit)
+                        .overlay(alignment: .top) {
+                            if let name = theme.backgroundImage {
+                                Image(name)
+                                    .resizable()
+                                    .interpolation(.none)
+                                    .scaledToFill()
+                            } else {
+                                theme.pageBackground
+                            }
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cardCornerRadius))
+                        .overlay(RoundedRectangle(cornerRadius: AppSpacing.cardCornerRadius)
+                            .stroke(AppColor.border, lineWidth: AppSpacing.borderWidth))
+                    Text(theme.displayName)
+                        .font(AppFont.cardTitle)
+                        .foregroundStyle(AppColor.textBody)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .frame(maxWidth: .infinity)
+                .accessibilityElement(children: .combine)
+            }
+        }
     }
 
     // MARK: - 제목
@@ -57,20 +99,105 @@ struct WorldPackSheet: View {
         }
     }
 
+    // MARK: - 선물상자 알
+
+    private var giftBoxRow: some View {
+        HStack(spacing: AppSpacing.elementTight) {
+            if let vessel = world.vesselStageAssets.first {
+                Image(vessel)
+                    .resizable()
+                    .interpolation(.none)
+                    .scaledToFit()
+                    .frame(width: 48, height: 48)
+                    .accessibilityHidden(true)
+            }
+            Text("Hatches from gift boxes")
+                .font(AppFont.body)
+                .foregroundStyle(AppColor.textBody)
+        }
+    }
+
     // MARK: - 캐릭터 미리보기 (등급 오름차순)
 
+    private static let cellSize: CGFloat = 72
+
+    /// 안 산 사람: 실루엣 + 등급 빛(등급은 확률표와 같은 공개 정보). 산 사람: 그림 + 이름.
+    /// 구매 직후 같은 화면에서 실루엣 → 공개로 짧게 페이드.
     private var lineup: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 76), spacing: AppSpacing.elementTight)],
                   spacing: AppSpacing.elementTight) {
             ForEach(world.forms) { form in
-                VStack(spacing: 4) {
-                    CreatureImage(imageName: form.imageName, rarity: form.rarity, size: 72)
-                    Text(form.name)
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(AppColor.textBody)
-                        .lineLimit(2)
-                        .multilineTextAlignment(.center)
-                        .minimumScaleFactor(0.8)
+                Group {
+                    if owned { revealed(form) } else { hidden(form) }
+                }
+                .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.6), value: owned)
+    }
+
+    private func revealed(_ form: CreatureForm) -> some View {
+        VStack(spacing: 4) {
+            CreatureImage(imageName: form.imageName, rarity: form.rarity, size: Self.cellSize)
+            Text(form.name)
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(AppColor.textBody)
+                .lineLimit(2)
+                .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.8)
+        }
+    }
+
+    private func hidden(_ form: CreatureForm) -> some View {
+        VStack(spacing: 4) {
+            ZStack {
+                RarityGlow(rarity: form.rarity, size: Self.cellSize)
+                Image(CreatureArt.animatedAssetName(base: form.imageName, stage: 0, frame: .idle) ?? form.imageName)
+                    .interpolation(.none)
+                    .resizable()
+                    .renderingMode(.template)   // 알파는 그대로, 색만 검정
+                    .scaledToFit()
+                    .foregroundStyle(AppColor.silhouette)
+                    .padding(Self.cellSize * 0.1)
+            }
+            .frame(width: Self.cellSize, height: Self.cellSize)
+            Text(verbatim: "???")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(AppColor.textSecondary)
+            Text(form.rarity.label)
+                .font(.caption2)
+                .foregroundStyle(form.rarity.color)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(String(localized: "Undiscovered creature")), \(form.rarity.label)"))
+    }
+
+    // MARK: - 집중 음악 미리 듣기
+
+    /// 곡마다 ▶/■. 15초만, 한 번에 한 곡(`MusicPreview`). 시트 닫힘·구매·다른 곡에서 바로 멈춘다.
+    private var musicCard: some View {
+        AppCard {
+            VStack(alignment: .leading, spacing: AppSpacing.elementTight) {
+                Text("Focus music")
+                    .font(AppFont.cardTitle)
+                    .foregroundStyle(AppColor.textPrimary)
+                ForEach(world.focusMusicTracks) { track in
+                    let playing = preview.current == track.file
+                    Button { preview.toggle(track.file) } label: {
+                        HStack(spacing: AppSpacing.elementTight) {
+                            Image(systemName: playing ? "stop.fill" : "play.fill")
+                                .foregroundStyle(playing ? AppColor.eggAccent : AppColor.textSecondary)
+                                .frame(width: 20)
+                            Text(track.title)
+                                .foregroundStyle(AppColor.textBody)
+                            Spacer(minLength: 0)
+                        }
+                        .font(AppFont.body)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
@@ -142,6 +269,9 @@ struct WorldPackSheet: View {
                     .foregroundStyle(AppColor.success)
                     .frame(maxWidth: .infinity)
             } else if let product {
+                if world.showsSaleBadge(now: .now), let lastDay = world.saleLastDay() {
+                    saleBadge(until: lastDay)
+                }
                 PrimaryButton("Unlock · \(product.displayPrice)") { Task { await buy() } }
                     .disabled(busy)
             } else {
@@ -164,19 +294,39 @@ struct WorldPackSheet: View {
         }
     }
 
+    /// 크리스마스 특가(ASC 가격 일정으로 12/27부터 정가). 가격 숫자·취소선 정가는 쓰지 않는다(판 적 없는 정가 = 허위 할인).
+    private func saleBadge(until lastDay: Date) -> some View {
+        Text("🎄 Christmas price · until \(lastDay.formatted(.dateTime.month(.abbreviated).day()))")
+            .font(AppFont.cardTitle)
+            .foregroundStyle(AppColor.legendary)
+            .padding(.horizontal, AppSpacing.elementTight)
+            .padding(.vertical, 6)
+            .background(Capsule().fill(AppColor.legendary.opacity(0.14)))
+            .overlay(Capsule().stroke(AppColor.legendary.opacity(0.45), lineWidth: AppSpacing.borderWidth))
+            .frame(maxWidth: .infinity)
+    }
+
+    /// 산 직후: 실루엣이 그림으로 바뀌는 걸 잠깐 보여 준 뒤 닫는다. `onUnlocked`를 먼저 불러야
+    /// 그사이 유저가 시트를 내려도 호출부(월드 전환)가 놓치지 않는다.
+    private func finishUnlock() async {
+        onUnlocked()
+        try? await Task.sleep(for: .seconds(1.2))
+        dismiss()
+    }
+
     private func loadProduct() async {
         product = await pro.product(for: world)
         loading = false
     }
 
     private func buy() async {
+        preview.stop()
         busy = true
         defer { busy = false }
         do {
             switch try await pro.purchase(world) {
             case .purchased:
-                onUnlocked()
-                dismiss()
+                await finishUnlock()
             case .pending:
                 message = String(localized: "Waiting for approval. It unlocks automatically once approved.")
             case .cancelled:
@@ -188,12 +338,12 @@ struct WorldPackSheet: View {
     }
 
     private func restore() async {
+        preview.stop()   // 애플 계정 창이 뜰 수 있다
         busy = true
         defer { busy = false }
         let outcome = await pro.restore()
         if pro.owns(world) {
-            onUnlocked()
-            dismiss()
+            await finishUnlock()
             return
         }
         switch outcome {

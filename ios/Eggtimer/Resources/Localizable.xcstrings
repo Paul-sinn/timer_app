@@ -1037,6 +1037,9 @@
         }
       }
     },
+    "🎄 Christmas price · until %@" : {
+
+    },
     "🐣 Your focus paused — come back and continue" : {
       "localizations" : {
         "ja" : {
@@ -5220,6 +5223,9 @@
           }
         }
       }
+    },
+    "Hatches from gift boxes" : {
+
     },
     "Hatching egg · stage %lld" : {
       "localizations" : {

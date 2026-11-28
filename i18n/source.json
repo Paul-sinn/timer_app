@@ -4562,5 +4562,19 @@
     "context": "Character speech bubble — when the user pokes the creature 5 times quickly — cute, mildly annoyed, never blames the user",
     "speaker": "Polar Bear (legendary, Christmas) — the real Santa, called 'Chief Bear' by the penguins; says very little and each word weighs a lot; watches over silently rather than advising. Lines often start with '…'.",
     "note": "Keep it short (one speech bubble, 1–2 lines)."
+  },
+  {
+    "key": "Hatches from gift boxes",
+    "en": "Hatches from gift boxes",
+    "context": "Christmas World purchase sheet — one line next to a small gift-box egg picture, under the title | code: WorldPackSheet.swift:114: Text(\"Hatches from gift boxes\")",
+    "speaker": "",
+    "note": "In this world the eggs are gift boxes; the friends hatch out of them. Reuse your 'gift box' word from 'Gift Box Penguin' and the 1.1 store texts. One line."
+  },
+  {
+    "key": "🎄 Christmas price · until %@",
+    "en": "🎄 Christmas price · until %@",
+    "context": "Christmas World purchase sheet — small badge (capsule) right above the buy button 'Unlock · <price>'. Hidden from Dec 27, 2026 | code: WorldPackSheet.swift:299: Text(\"🎄 Christmas price · until \\(lastDay.formatted(.dateTime.month(.abbreviated).day()))\")",
+    "speaker": "",
+    "note": "%@ = the last day, already formatted for the device language (e.g. 'Dec 26', '12월 26일', '12月26日'). The price itself is NOT in this text and there is no 'was $X' — do not add words like 'discount %' or 'sale price was'. Keep the 🎄. Narrow slot — keep it short."
   }
 ]

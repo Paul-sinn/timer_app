@@ -47,6 +47,9 @@ final class FocusMusic {
     private var fadeTask: Task<Void, Never>?
     /// 유저 입장에서 "음악이 나오는 중"인가. 효과음이 오디오 세션을 덮어쓰지 않게 참고한다.
     private(set) var isPlaying = false
+    /// 구매 화면 미리 듣기 중. 그동안 들어온 켜기/끄기 요청은 `wantsPlaying`에 기억만 했다가 `resume()`에서 반영.
+    private var suspended = false
+    private var wantsPlaying = false
 
     private init() {
         // 이어폰을 뽑는 등 출력 장치가 바뀌면 엔진이 멈춘다. 틀던 중이었으면 다시 세운다.
@@ -63,6 +66,8 @@ final class FocusMusic {
 
     func setPlaying(_ playing: Bool, track: String) {
         wanted = track
+        wantsPlaying = playing
+        guard !suspended else { return }
         playing ? start() : stop()
     }
 
@@ -122,7 +127,7 @@ final class FocusMusic {
             guard let self, !self.isPlaying else { return }
             self.node.pause()
             self.engine.pause()
-            AppAudioSession.useAmbient()
+            if !PreviewPlayer.isActive { AppAudioSession.useAmbient() }
         }
     }
 
@@ -153,6 +158,26 @@ final class FocusMusic {
         self.buffer = buffer
         track = wanted
         return buffer
+    }
+}
+
+extension FocusMusic: PausableMusic {
+    /// 미리 듣기가 시작될 때: 짧게 줄이고 멈춘다. 세션은 미리 듣기가 쓰는 중이라 건드리지 않는다.
+    func suspend() {
+        suspended = true
+        guard isPlaying else { return }
+        isPlaying = false
+        fade(to: 0, over: Self.switchFade) { [weak self] in
+            guard let self, !self.isPlaying else { return }
+            self.node.pause()
+            self.engine.pause()
+        }
+    }
+
+    /// 미리 듣기가 끝나면: 그사이 꺼지지 않았으면 멈춘 자리에서 다시 튼다.
+    func resume() {
+        suspended = false
+        if wantsPlaying { start() }
     }
 }
 

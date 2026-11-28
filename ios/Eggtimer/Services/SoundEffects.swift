@@ -70,7 +70,7 @@ final class SoundPlayer {
     /// - Parameter enabled: 설정의 효과음 스위치. 꺼져 있으면 아무것도 안 한다.
     func play(_ effect: SoundEffect?, enabled: Bool) {
         guard enabled, let effect, let player = player(for: effect) else { return }
-        if !FocusMusic.shared.isPlaying { AppAudioSession.useAmbient() }
+        if !FocusMusic.shared.isPlaying && !PreviewPlayer.isActive { AppAudioSession.useAmbient() }
         player.currentTime = 0
         player.play()
     }
