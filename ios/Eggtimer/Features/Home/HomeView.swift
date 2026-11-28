@@ -88,10 +88,15 @@ struct HomeView: View {
         [100, 30, 7, 3].first { streak >= $0 }
     }
 
+    /// 배너·상점 탭에서 온 "이 월드로" 요청. 월드 버튼(WorldPicker)이 받아 같은 흐름으로 처리한다.
+    @Binding private var worldRequest: World?
+
     init(session: SessionManager,
          store: CollectionStore = CollectionStore(),
          history: FocusHistoryStore = FocusHistoryStore(),
-         sync: SyncCoordinator? = nil) {
+         sync: SyncCoordinator? = nil,
+         worldRequest: Binding<World?> = .constant(nil)) {
+        _worldRequest = worldRequest
         _session = State(initialValue: session)
         self.store = store
         self.history = history
@@ -405,6 +410,7 @@ struct HomeView: View {
         return FitOrScroll {
             VStack(spacing: 0) {
                 header
+                promoBanners
                 Spacer(minLength: 0)
                 if session.isIdle && hatchling == nil {
                     modeAndDurationSection
@@ -435,6 +441,7 @@ struct HomeView: View {
             header
             HStack(spacing: AppSpacing.sectionLoose) {
                 VStack(spacing: 0) {
+                    promoBanners   // 알 컬럼 맨 위(한 컬럼일 때와 같은 자리: 헤더 아래·알 위)
                     Spacer(minLength: 0)
                     dialogueBubble
                     stage(maxHeight: stageMax)
@@ -488,6 +495,14 @@ struct HomeView: View {
         .layoutPriority(1)
     }
 
+    /// 안 산 유료 월드 배너(헤더 아래·알 위). 누르면 월드 버튼과 같은 흐름 → 구매 화면.
+    private var promoBanners: some View {
+        ForEach(World.forSale) { world in
+            WorldPromoBanner(world: world, sessionIdle: session.isIdle,
+                             hatching: bornEffect || revealFlash) { worldRequest = world }
+        }
+    }
+
     @ViewBuilder
     private var evolutionBadge: some View {
         if hasCompanion && !session.isOnBreak {
@@ -531,7 +546,8 @@ struct HomeView: View {
             // 어느 월드의 알을 키울지. 바꾸면 키우던 알·동료는 경고 후 리셋.
             WorldPicker(selection: worldBinding,
                         switchResets: hasCompanion || !session.isIdle,
-                        reset: takeNewEgg)
+                        reset: takeNewEgg,
+                        request: $worldRequest)
             Spacer()
             // 최종 진화 상태에선 집중이 끊김없이 이어지므로, 새 종을 받고 싶은 유저용
             // 작은 "New egg" 토글을 기어 옆에 둔다. 기어를 대체하면 세션 중 설정에 못 들어간다.

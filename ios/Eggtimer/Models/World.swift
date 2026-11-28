@@ -94,6 +94,25 @@ enum World: String, CaseIterable, Identifiable, Sendable {
         return calendar.date(byAdding: .day, value: -1, to: end)
     }
 
+    /// 상점 탭에 파는 팩(상품 ID가 있는 월드).
+    static var forSale: [World] { allCases.filter { $0.productID != nil } }
+
+    /// 홈 알 위 작은 배너 문구. nil = 배너 없음(무료 월드).
+    var homeBanner: LocalizedStringResource? {
+        switch self {
+        case .classic:   return nil
+        case .christmas: return "🎄 Christmas World · NEW"
+        }
+    }
+
+    /// 배너를 x로 닫았는지 저장 키(팩마다 따로 — 다음 팩 배너는 다시 뜬다).
+    var homeBannerDismissedKey: String { "home.bannerDismissed.\(rawValue)" }
+
+    /// 홈 배너를 보일지: 안 샀고 · 닫지 않았고 · 세션(집중·일시정지·휴식)이 없고 · 부화 연출 중이 아닐 때.
+    func showsHomeBanner(owned: Bool, dismissed: Bool, sessionIdle: Bool, hatching: Bool) -> Bool {
+        homeBanner != nil && !owned && !dismissed && sessionIdle && !hatching
+    }
+
     /// 이 월드에서 고를 수 있는 배경. `AppTheme` 선언 순서를 따른다.
     var themes: [AppTheme] { AppTheme.allCases.filter { $0.world == self } }
 
