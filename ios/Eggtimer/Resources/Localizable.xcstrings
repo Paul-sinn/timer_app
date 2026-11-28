@@ -1038,7 +1038,26 @@
       }
     },
     "🎄 Christmas price · until %@" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🎄 クリスマス価格 · %@まで"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🎄 크리스마스 특가 · %@까지"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🎄 圣诞价 · 截至%@"
+          }
+        }
+      }
     },
     "🐣 Your focus paused — come back and continue" : {
       "localizations" : {
@@ -5225,7 +5244,26 @@
       }
     },
     "Hatches from gift boxes" : {
-
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレゼント箱から生まれる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선물상자에서 부화해요"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从礼物盒里孵出"
+          }
+        }
+      }
     },
     "Hatching egg · stage %lld" : {
       "localizations" : {
