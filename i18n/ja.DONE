@@ -1,0 +1,3 @@
+ja: 441/441 keys (189 UI + 252 dialogue), JSON valid, placeholders/\n/emoji checked per key (0 problems; 1 positional: Pomodoro rules caption). App Store: name 20/30, subtitle 13/30, keywords 96/100, promo 93/170, description 1022 chars.
+Glossary: たまご・ふ化/生まれる・進化・集中・休憩・図鑑(Collection)・仲間・コモン/アンコモン/レア/レジェンド・連続記録・集中度; names 赤/ジト目/ねむねむ/ガリ勉/ムキムキ/ぷんぷんニワトリ, スライム, ちびザウルス, 黒ねこ, 金のひよこ, 白虎, 不死鳥. UI です/ます, characters each own voice (tsundere hen, 我/汝 phoenix, etc.).
+Doubts: onboarding "legendary friend" kept as 伝説の仲間; %lldh → %lld時間 may be wide on chart axis; trademark-safe (no ルドルフ/クロネコ/火の鳥). Details in i18n/ja_NOTES.md.

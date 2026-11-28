@@ -9,9 +9,11 @@ uv run --with numpy python scripts/make_sounds.py   # ffmpeg·afconvert 필요
 
 ## ⚠️ 출시 전 확인
 
-- **상업적 사용 권한**: 2026-11-07 Higgsfield **무료 플랜**으로 생성했다. 무료 플랜 결과물을 유료·무료 앱에
-  넣어도 되는지 약관을 확인해야 한다(`tasks/todo.md`의 "Higgsfield 상업적 사용 약관 + 플랜" 항목과 같은 문제).
-  안 된다면 유료 플랜에서 같은 프롬프트로 다시 뽑아 `audio/source/`의 파일만 바꾸고 스크립트를 다시 돌리면 된다.
+- **상업적 사용 권한 (2026-11-28 확인, 문제 없음)**: 2026-11-07 Higgsfield **무료 플랜**으로 생성했다.
+  공식 도움말 "Who owns my generations and can I use them commercially"
+  (https://higgsfield.ai/creator-hub/help-center/account-and-privacy/who-owns-my-generations-and-can-i-use-them-commercially)
+  기준으로 상업적 사용 권한은 **플랜과 무관**하다(약관 4.4: Higgsfield는 생성물 소유권을 주장하지 않음 · 5.2(i)는 서비스
+  자체를 되파는 것만 제한). 오디오라 워터마크 문제도 없다.
 - **귀로 확인**: 생성·편집은 파형과 주파수 그림으로만 확인했다. 실기기에서 직접 들어보고 어색하면 바꾼다.
 
 ## 파일

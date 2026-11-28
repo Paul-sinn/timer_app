@@ -3,7 +3,8 @@
 //  Eggtimer
 //
 //  대사 정적 카탈로그(dialoguesystem.md). 알 풀(Start/경과분/복귀/스트릭) + 생명체 성격별 풀.
-//  라인 본문은 스펙의 영어·풍자 톤을 그대로 사용. 추후 리모트 컨피그/현지화/AI 확장으로 교체 가능.
+//  라인 본문은 스펙의 영어·풍자 톤 원문이자 String Catalog 키(LocalizedStringResource).
+//  ko/ja/zh-Hans 번역은 Localizable.xcstrings에 있다(i18n/*.json → scripts/i18n_merge.py). 문구를 바꾸면 키도 바뀐다.
 //
 
 import Foundation
@@ -14,7 +15,7 @@ enum DialogueCatalog {
 
     /// 한 (화자, 트리거) 풀의 텍스트 배열 → DialogueLine 배열.
     private static func pool(_ idPrefix: String, _ speaker: DialogueSpeaker,
-                             _ trigger: DialogueTrigger, _ texts: [String],
+                             _ trigger: DialogueTrigger, _ texts: [LocalizedStringResource],
                              cooldown: TimeInterval = 90) -> [DialogueLine] {
         texts.enumerated().map { i, t in
             DialogueLine(id: "\(idPrefix)_\(i)", text: t, speaker: speaker,
@@ -22,17 +23,17 @@ enum DialogueCatalog {
         }
     }
 
-    private static func creaturePool(_ p: CreaturePersonality, _ texts: [String]) -> [DialogueLine] {
+    private static func creaturePool(_ p: CreaturePersonality, _ texts: [LocalizedStringResource]) -> [DialogueLine] {
         pool("creature_\(p.rawValue)", .creature(p), .greeting, texts, cooldown: 60)
     }
 
     /// 집중 3분 tick 풀(화자별). 같은 줄은 200초 내 재등장 안 함 + 최근 표시 제외로 다양성 확보.
-    private static func tickPool(_ p: CreaturePersonality, _ texts: [String]) -> [DialogueLine] {
+    private static func tickPool(_ p: CreaturePersonality, _ texts: [LocalizedStringResource]) -> [DialogueLine] {
         pool("tick_\(p.rawValue)", .creature(p), .focusTick, texts, cooldown: 200)
     }
 
     /// 연타 투덜 풀. 연달아 터질 수 있어 쿨다운을 짧게(최근 표시 제외가 반복을 막는다).
-    private static func pesteredPool(_ p: CreaturePersonality, _ texts: [String]) -> [DialogueLine] {
+    private static func pesteredPool(_ p: CreaturePersonality, _ texts: [LocalizedStringResource]) -> [DialogueLine] {
         pool("pestered_\(p.rawValue)", .creature(p), .pestered, texts, cooldown: 20)
     }
 
