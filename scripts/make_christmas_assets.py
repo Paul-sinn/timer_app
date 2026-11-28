@@ -43,6 +43,8 @@ CHARACTERS = {
 }
 
 TOLERANCE = 40         # 배경으로 볼 색 거리
+# 선물상자 흔들림 표시(흰 괄호 선)는 흰색이 배경 베이지와 거리 37뿐이라 40이면 지워지고 회색 테두리만 남는다.
+BOX_TOLERANCE = 30
 MIN_SPECK = 24         # 이보다 작은 조각(px)은 노이즈로 버림
 # 고리(북극곰 3단계 아우라)처럼 테두리와 막힌 안쪽 배경: 배경색과 거의 같은(≤8) 덩어리가 이만큼 크면
 # 그 자리도 배경으로 보고 같은 방식으로 지운다. 그늘진 흰 털도 배경과 ≤8인 덩어리를 만든다(북극곰 2단계 action,
@@ -55,13 +57,13 @@ EGG_CANVAS = (590, 566)
 EGG_BOTTOM, EGG_CENTER_X, EGG_HEIGHT = 548, 295.5, 400
 
 
-def remove_background(src: Image.Image) -> Image.Image:
+def remove_background(src: Image.Image, tolerance: int = TOLERANCE) -> Image.Image:
     im = src.convert("RGBA")
     w, h = im.size
     px = im.load()
     corners = [px[3, 3], px[w - 4, 3], px[3, h - 4], px[w - 4, h - 4]]
     br, bgc, bb = (sum(c[i] for c in corners) // 4 for i in range(3))
-    tol2 = TOLERANCE * TOLERANCE
+    tol2 = tolerance * tolerance
 
     def dist2(p):
         return (p[0] - br) ** 2 + (p[1] - bgc) ** 2 + (p[2] - bb) ** 2
@@ -218,7 +220,7 @@ def make_character(slug: str, prefix: str) -> None:
 
 
 def make_giftbox() -> None:
-    frames = [remove_background(Image.open(os.path.join(BOX_SRC, f"giftbox_stage{i}.png")))
+    frames = [remove_background(Image.open(os.path.join(BOX_SRC, f"giftbox_stage{i}.png")), BOX_TOLERANCE)
               for i in range(1, 7)]
     b1 = frames[0].getchannel("A").getbbox()
     scale = EGG_HEIGHT / (b1[3] - b1[1])
