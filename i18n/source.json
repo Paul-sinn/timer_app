@@ -4576,5 +4576,19 @@
     "context": "Christmas World purchase sheet — small badge (capsule) right above the buy button 'Unlock · <price>'. Hidden from Jan 2, 2027 | code: WorldPackSheet.swift:299: Text(\"🎄 Christmas price · until \\(lastDay.formatted(.dateTime.month(.abbreviated).day()))\")",
     "speaker": "",
     "note": "%@ = the last day, already formatted for the device language (e.g. 'Jan 1', '1월 1일', '1月1日'). The price itself is NOT in this text and there is no 'was $X' — do not add words like 'discount %' or 'sale price was'. Keep the 🎄. Narrow slot — keep it short."
+  },
+  {
+    "key": "Shop",
+    "en": "Shop",
+    "context": "Tab bar label (3rd of 5 tabs: Home · Collection · Shop · Progress · Profile) and the title at the top of that tab | code: RootTab.swift: case .shop: return \"Shop\" / ShopView.swift: Text(\"Shop\")",
+    "speaker": "",
+    "note": "The in-app shop where paid world packs (now: Christmas World) are listed. Tab bar label — must fit under an icon next to 4 other tabs. Keep it to one short word."
+  },
+  {
+    "key": "🎄 Christmas World · NEW",
+    "en": "🎄 Christmas World · NEW",
+    "context": "Home tab — small capsule banner above the egg, with a '>' arrow and an x close button. Tapping it opens the Christmas World purchase sheet. Hidden after purchase, after x, and during focus/break | code: World.swift: case .christmas: return \"🎄 Christmas World · NEW\"",
+    "speaker": "",
+    "note": "'Christmas World' = the same pack name as '%@ World' on the purchase sheet (Christmas + World). 'NEW' = newly added; uppercase is fine in your language's natural form. Keep the 🎄 and the ' · '. Narrow one-line slot — keep it short."
   }
 ]

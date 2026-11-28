@@ -2,7 +2,7 @@
 //  RootView.swift
 //  Eggtimer
 //
-//  앱 루트. 로그인 게이트 없이 곧장 4탭 TabView로 진입한다
+//  앱 루트. 로그인 게이트 없이 곧장 5탭 TabView로 진입한다
 //  (요구사항: 로그인 없이 모든 화면 접근). 각 탭 화면은 step4~7에서 채운다.
 //
 
@@ -24,6 +24,8 @@ struct RootView: View {
     @State private var sync: SyncCoordinator
     /// 첫 실행 온보딩 노출 여부(Done 시 영구 저장).
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    /// 상점 탭에서 산 월드로 바꾸자는 요청. 홈의 월드 버튼이 받아 홈에서 산 것과 같은 흐름으로 처리한다.
+    @State private var worldRequest: World?
 
     init(store: CollectionStore = CollectionStore(),
          history: FocusHistoryStore = FocusHistoryStore(),
@@ -70,13 +72,19 @@ struct RootView: View {
 
     private var tabs: some View {
         TabView(selection: $selection) {
-            HomeView(session: session, store: store, history: history, sync: sync)
+            HomeView(session: session, store: store, history: history, sync: sync, worldRequest: $worldRequest)
                 .tabItem { Label(String(localized: RootTab.home.title), systemImage: RootTab.home.systemImage) }
                 .tag(RootTab.home)
             CollectionView(creatures: store.creatures,
                            completedSessionsSinceHatch: { history.completedSessions(forCompanion: $0.id) })
                 .tabItem { Label(String(localized: RootTab.collection.title), systemImage: RootTab.collection.systemImage) }
                 .tag(RootTab.collection)
+            ShopView(onUnlocked: { world in
+                selection = .home        // 전환(또는 리셋 경고)은 홈에서 보이게
+                worldRequest = world
+            })
+            .tabItem { Label(String(localized: RootTab.shop.title), systemImage: RootTab.shop.systemImage) }
+            .tag(RootTab.shop)
             ProgressScreen(sessions: history.sessions)
                 .tabItem { Label(String(localized: RootTab.progress.title), systemImage: RootTab.progress.systemImage) }
                 .tag(RootTab.progress)

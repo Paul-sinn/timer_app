@@ -319,4 +319,34 @@ struct WorldTests {
         #expect(!World.classic.showsSaleBadge(now: now, calendar: cal))
         #expect(World.classic.saleLastDay(calendar: cal) == nil)
     }
+
+    // MARK: - 상점 탭 · 홈 배너
+
+    @Test func shopListsOnlyPaidWorlds() {
+        #expect(World.forSale == [.christmas])
+        #expect(World.forSale.allSatisfy { $0.productID != nil })
+    }
+
+    @Test func onlyPaidWorldsHaveAHomeBanner() {
+        #expect(World.christmas.homeBanner != nil)
+        for world in World.allCases where world.productID == nil {
+            #expect(world.homeBanner == nil, "\(world) 무료 월드에 배너")
+        }
+    }
+
+    @Test func homeBannerDismissKeyIsPerPack() {
+        let keys = World.allCases.map(\.homeBannerDismissedKey)
+        #expect(Set(keys).count == keys.count)
+    }
+
+    /// 안 샀고 · 닫지 않았고 · 세션(집중·일시정지·휴식) 없고 · 부화 연출 중이 아닐 때만.
+    @Test func homeBannerShowsOnlyWhenIdleUnownedAndNotDismissed() {
+        let w = World.christmas
+        #expect(w.showsHomeBanner(owned: false, dismissed: false, sessionIdle: true, hatching: false))
+        #expect(!w.showsHomeBanner(owned: true, dismissed: false, sessionIdle: true, hatching: false))   // 산 순간 사라짐
+        #expect(!w.showsHomeBanner(owned: false, dismissed: true, sessionIdle: true, hatching: false))   // x로 닫음
+        #expect(!w.showsHomeBanner(owned: false, dismissed: false, sessionIdle: false, hatching: false)) // 집중·휴식 중
+        #expect(!w.showsHomeBanner(owned: false, dismissed: false, sessionIdle: true, hatching: true))   // 부화 연출 중
+        #expect(!World.classic.showsHomeBanner(owned: false, dismissed: false, sessionIdle: true, hatching: false))
+    }
 }

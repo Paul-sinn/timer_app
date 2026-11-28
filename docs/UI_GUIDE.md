@@ -65,11 +65,12 @@ Text:    텍스트 #525252 → 활성 시 #D4D4D4
 - 기준: 모바일 세로(iPhone). 안전영역(Safe Area) 준수.
 - 정렬: 홈은 알 중앙 정렬(예외). 그 외 목록/설정 화면은 좌측 정렬 기본.
 - 간격: 요소 간 12~16pt, 섹션 간 24~32pt.
-- 하단 고정 탭바 4개 (Home / Collection / Progress / Profile).
+- 하단 고정 탭바 5개 (Home / Collection / Shop / Progress / Profile).
 
 ## 화면 트리
 - **Home**: 중앙 알 + 그 위 타이머. 시작/중단 컨트롤. 부화 진행도(크랙 단계) 표시.
 - **Collection**: 부화한 생명체 그리드. 레어도 표시. (1단계는 mock 이미지)
+- **Shop**: 유료 월드 팩 카드 목록 → 누르면 구매 화면(WorldPackSheet). 다음 팩 "Coming soon" 자리 + 구매 복원.
 - **Progress**: 누적 집중 시간/세션 기록, 일·주 단위 통계.
 - **Profile**(코드 폴더명은 MyPage): 프로필, 계정(Apple/Google), 설정.
 
@@ -87,5 +88,5 @@ Text:    텍스트 #525252 → 활성 시 #D4D4D4
 
 ## 아이콘
 - Lucide 아이콘 세트 사용 (SwiftUI에서는 SF Symbols 매핑 또는 Lucide SVG를 에셋으로 임포트).
-- 탭바: Home / Collection / Progress / Profile 각 1개 라인 아이콘.
+- 탭바: Home / Collection / Shop / Progress / Profile 각 1개 라인 아이콘.
 - strokeWidth는 가늘게(1.5 상당). 아이콘을 둥근 배경 박스로 감싸지 않는다.

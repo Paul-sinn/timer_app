@@ -17,6 +17,9 @@ struct WorldPicker: View {
     let switchResets: Bool
     /// 진행 리셋(홈의 "새 알 받기"와 같은 동작).
     let reset: () -> Void
+    /// 메뉴 밖(홈 배너·상점 탭)에서 이 월드로 가자고 한 요청. 메뉴에서 고른 것과 같은 흐름을 탄다
+    /// (안 샀으면 구매 화면 → 산 뒤 전환, 샀으면 경고 후 전환). 받으면 nil로 비운다.
+    @Binding var request: World?
 
     @Environment(ProAccess.self) private var pro
     @Environment(\.appTheme) private var theme
@@ -79,6 +82,12 @@ struct WorldPicker: View {
             }
         }) { world in
             WorldPackSheet(world: world) { justUnlocked = world }
+        }
+        // 나타날 때도 돈다: 상점 탭에서 산 뒤 홈 탭이 처음 열리는 경우(홈이 아직 안 만들어졌을 때).
+        .task(id: request) {
+            guard let target = request else { return }
+            request = nil
+            choose(target)
         }
     }
 

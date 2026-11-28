@@ -59,21 +59,7 @@ struct WorldPackSheet: View {
         HStack(spacing: AppSpacing.elementTight) {
             ForEach(world.themes) { theme in
                 VStack(spacing: 6) {
-                    Color.clear
-                        .aspectRatio(3 / 4, contentMode: .fit)
-                        .overlay(alignment: .top) {
-                            if let name = theme.backgroundImage {
-                                Image(name)
-                                    .resizable()
-                                    .interpolation(.none)
-                                    .scaledToFill()
-                            } else {
-                                theme.pageBackground
-                            }
-                        }
-                        .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cardCornerRadius))
-                        .overlay(RoundedRectangle(cornerRadius: AppSpacing.cardCornerRadius)
-                            .stroke(AppColor.border, lineWidth: AppSpacing.borderWidth))
+                    ThemeThumbnail(theme: theme)
                     Text(theme.displayName)
                         .font(AppFont.cardTitle)
                         .foregroundStyle(AppColor.textBody)
@@ -138,7 +124,7 @@ struct WorldPackSheet: View {
 
     private func revealed(_ form: CreatureForm) -> some View {
         VStack(spacing: 4) {
-            CreatureImage(imageName: form.imageName, rarity: form.rarity, size: Self.cellSize)
+            CreatureImage(imageName: form.imageName, rarity: form.rarity, size: Self.cellSize, trimsTransparentEdges: true)
             Text(form.name)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(AppColor.textBody)
@@ -152,7 +138,8 @@ struct WorldPackSheet: View {
         VStack(spacing: 4) {
             ZStack {
                 RarityGlow(rarity: form.rarity, size: Self.cellSize)
-                Image(CreatureArt.animatedAssetName(base: form.imageName, stage: 0, frame: .idle) ?? form.imageName)
+                // 투명 여백을 잘라 몸이 칸의 80%를 채우게(캔버스째 넣으면 1/3 남짓으로 작아진다).
+                AlphaTrim.image(CreatureArt.animatedAssetName(base: form.imageName, stage: 0, frame: .idle) ?? form.imageName)
                     .interpolation(.none)
                     .resizable()
                     .renderingMode(.template)   // 알파는 그대로, 색만 검정
@@ -270,7 +257,8 @@ struct WorldPackSheet: View {
                     .frame(maxWidth: .infinity)
             } else if let product {
                 if world.showsSaleBadge(now: .now), let lastDay = world.saleLastDay() {
-                    saleBadge(until: lastDay)
+                    WorldSaleBadge(lastDay: lastDay)
+                        .frame(maxWidth: .infinity)
                 }
                 PrimaryButton("Unlock · \(product.displayPrice)") { Task { await buy() } }
                     .disabled(busy)
@@ -292,18 +280,6 @@ struct WorldPackSheet: View {
                     .frame(maxWidth: .infinity)
             }
         }
-    }
-
-    /// 크리스마스 특가(1/1까지. ASC 가격 일정으로 2027-01-02부터 정가). 가격 숫자·취소선 정가는 쓰지 않는다(판 적 없는 정가 = 허위 할인).
-    private func saleBadge(until lastDay: Date) -> some View {
-        Text("🎄 Christmas price · until \(lastDay.formatted(.dateTime.month(.abbreviated).day()))")
-            .font(AppFont.cardTitle)
-            .foregroundStyle(AppColor.legendary)
-            .padding(.horizontal, AppSpacing.elementTight)
-            .padding(.vertical, 6)
-            .background(Capsule().fill(AppColor.legendary.opacity(0.14)))
-            .overlay(Capsule().stroke(AppColor.legendary.opacity(0.45), lineWidth: AppSpacing.borderWidth))
-            .frame(maxWidth: .infinity)
     }
 
     /// 산 직후: 실루엣이 그림으로 바뀌는 걸 잠깐 보여 준 뒤 닫는다. `onUnlocked`를 먼저 불러야
@@ -351,6 +327,46 @@ struct WorldPackSheet: View {
         case .failed:                      message = String(localized: "Not available right now. Try again later.")
         case .cancelled:                   message = nil
         }
+    }
+}
+
+/// 배경 그림 썸네일. 세로 그림을 위쪽 기준 3:4로 잘라(바닥만 잘림) 벽난로·달·산타 썰매가 보이게.
+/// 구매 화면 맵 미리보기와 상점 카드가 같은 크롭을 쓴다.
+struct ThemeThumbnail: View {
+    let theme: AppTheme
+
+    var body: some View {
+        Color.clear
+            .aspectRatio(3 / 4, contentMode: .fit)
+            .overlay(alignment: .top) {
+                if let name = theme.backgroundImage {
+                    Image(name)
+                        .resizable()
+                        .interpolation(.none)
+                        .scaledToFill()
+                } else {
+                    theme.pageBackground
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cardCornerRadius))
+            .overlay(RoundedRectangle(cornerRadius: AppSpacing.cardCornerRadius)
+                .stroke(AppColor.border, lineWidth: AppSpacing.borderWidth))
+    }
+}
+
+/// 크리스마스 특가(1/1까지. ASC 가격 일정으로 2027-01-02부터 정가). 가격 숫자·취소선 정가는 쓰지 않는다(판 적 없는 정가 = 허위 할인).
+/// 보일지는 호출부가 `World.showsSaleBadge`로 판정한다(구매 화면·상점 같은 함수).
+struct WorldSaleBadge: View {
+    let lastDay: Date
+
+    var body: some View {
+        Text("🎄 Christmas price · until \(lastDay.formatted(.dateTime.month(.abbreviated).day()))")
+            .font(AppFont.cardTitle)
+            .foregroundStyle(AppColor.legendary)
+            .padding(.horizontal, AppSpacing.elementTight)
+            .padding(.vertical, 6)
+            .background(Capsule().fill(AppColor.legendary.opacity(0.14)))
+            .overlay(Capsule().stroke(AppColor.legendary.opacity(0.45), lineWidth: AppSpacing.borderWidth))
     }
 }
 

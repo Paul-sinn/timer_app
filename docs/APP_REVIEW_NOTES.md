@@ -83,7 +83,11 @@ How the purchased content is used: creatures are only obtained by completing foc
 sessions (they cannot be bought individually).
 
 Where to find it (no account needed):
-- Home → tap the world button next to the "Home" title (shows "Classic") → choose
+- Shop tab (3rd tab) → Christmas World → the purchase sheet opens. "Restore purchases" is
+  at the bottom of the Shop tab.
+- Or: Home → the small "🎄 Christmas World · NEW" banner above the egg (shown while no
+  focus session is running, until purchased or closed with its x).
+- Or: Home → tap the world button next to the "Home" title (shows "Classic") → choose
   "Christmas" (lock icon) → the purchase sheet opens.
 - Or: Collection tab → "Christmas" segment → "See what's inside".
 Purchase sheet, top to bottom:
