@@ -1,9 +1,9 @@
-# Hatcho Christmas — coding agent pack v3
+# Hatcho Christmas — coding agent pack v5
 
 4종 × 1·2·3단계(최종진화)의 정적 이미지와 기본모션을 한 번에 전달하는 묶음입니다.
 코딩 에이전트는 먼저 AGENT_HANDOFF.md와 animation.json을 읽으세요.
 
-산타 1단계는 모든 자세에서 흰 콧수염 아래에 주황 부리가 보이도록 수정했습니다.
+산타 1단계의 콧수염 교정을 유지했습니다. 산타 2단계는 모든 자세에서 부리를 닫고, 부리 위에 흰 솜 콧수염이 보입니다. 양팔을 내린 차렷 자세가 기본이고, 한쪽 날개로만 잠깐 수염을 고칩니다.
 
 | 파일/폴더 | 용도 |
 | --- | --- |
@@ -13,7 +13,7 @@
 | AGENT_HANDOFF.md | 적용 방법과 코딩 에이전트에게 전달할 요청 |
 | PREVIEW_All_Stages.gif | 4종 × 3단계 전체 모션 미리보기 |
 | CONTACT_All_Stages.png | 전체 성장 단계 정지 미리보기 |
-| ART_EDIT_PROMPT.md | 이번 콧수염 교정 원화의 제작 지시 |
+| ART_EDIT_PROMPT.md | 현재 산타 2단계 얼굴 교정 원화의 제작 지시 |
 | SHA256SUMS.txt | 압축에 포함된 파일의 SHA-256 |
 
 PNG: 512×512 RGBA, 투명 배경. 총 48개 모션 프레임과 12개 기본 이미지.

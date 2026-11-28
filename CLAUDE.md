@@ -47,7 +47,7 @@ images/            # 원본 아트(앱 번들 아님). 런타임 에셋은 Asset
 - 화면은 에셋명을 직접 쓰지 말고 **`CreatureArt`(해석) + `AnimatedCreatureView`(렌더)** 를 거친다.
 - 애니메이션 세트가 없는 종(`Chicken1`·슬라임 등)은 `CreatureArt.animatedAssetName`이 nil을 주고 기존 단일 이미지로 폴백한다.
 - 픽셀아트는 `.interpolation(.none)`, 프레임 교체엔 `.transaction { $0.animation = nil }`로 크로스페이드를 차단한다.
-- 크리스마스 펭귄 4종은 사용자 제작 팩(`images/final-character/_penguin_pack_v3/`)이라 자세가 3개: `…Action2`(윙크)가 더 있고 A→B→A→C로 돈다(`CreatureArt.secondActionAssetName`). 원본이 이미 투명·정렬돼 있어 `make_christmas_assets.py`가 배경 제거 없이 9장을 같은 상자로 자른다.
+- 크리스마스 펭귄 4종은 사용자 제작 팩(`images/final-character/_penguin_pack/`)이라 자세가 3개: `…Action2`(윙크)가 더 있고 A→B→A→C로 돈다(`CreatureArt.secondActionAssetName`). 원본이 이미 투명·정렬돼 있어 `make_christmas_assets.py`가 배경 제거 없이 9장을 같은 상자로 자른다.
 
 ## 데이터 영속/마이그레이션 (CRITICAL — 유저 데이터 보호)
 영속 데이터: SwiftData `@Model` `HatchedCreatureRecord`(부화 이력) / `FocusSessionRecord`(집중 이력). 로그인 시 Supabase 미러(추가 백업·기기간 동기화). 비로그인은 로컬만(기기 백업엔 포함).

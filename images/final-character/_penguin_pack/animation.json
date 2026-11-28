@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 5,
   "frame_size": [
     512,
     512
@@ -167,7 +167,11 @@
             "santa_stage2_01",
             "santa_stage2_02",
             "santa_stage2_03"
-          ]
+          ],
+          "art_revision": "v5_closed_beak_cotton_moustache_above_beak_all_poses_arms_down_idle",
+          "motion_description_ko": "모든 자세에서 부리를 닫고 콧수염을 유지: 차렷 → 한쪽 날개로 수염 고치기 → 차렷 → 눈 깜빡임",
+          "closed_beak_all_poses": true,
+          "moustache_above_beak_all_poses": true
         },
         "3": {
           "anchor_px": [

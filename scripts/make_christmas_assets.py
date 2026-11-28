@@ -148,13 +148,13 @@ def write_imageset(name: str, im: Image.Image) -> None:
         f.write("\n")
 
 
-PACK_META = os.path.join(CHAR_SRC, "_penguin_pack_v3", "animation.json")
+PACK_META = os.path.join(CHAR_SRC, "_penguin_pack", "animation.json")
 PACK_KEY = {"red_nose_penguin": "red_nose", "santa_penguin": "santa",
             "elf_penguin": "elf", "gift_box_penguin": "gift"}
 
 
 def make_pack_character(slug: str, prefix: str) -> None:
-    """사용자 펭귄 팩 v3: 512×512 투명 PNG, 종마다 세 단계가 같은 기준점(anchor_px, 발 밑)에 이미 정렬돼 있고
+    """사용자 펭귄 팩(현재 v5, animation.json의 version): 512×512 투명 PNG, 종마다 세 단계가 같은 기준점(anchor_px, 발 밑)에 이미 정렬돼 있고
     성장 크기도 그림 안에 들어 있다. → 배경 제거·단계별 재정렬 없이 9장(3단계 × idle/action/action2)을
     **같은 상자**로 잘라 정렬을 그대로 지키고, 기준점을 캔버스 가운데에 둔다."""
     poses = ("idle", "action", "action2")
@@ -174,7 +174,7 @@ def make_pack_character(slug: str, prefix: str) -> None:
         cropped = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         cropped.paste(im, (-box[0], -box[1]), im)   # 상자가 512 밖으로 나가도 투명으로 채운다
         write_imageset(f"{prefix}Stage{s}{p.capitalize()}", cropped.resize((out_w, CANVAS_H), Image.LANCZOS))
-    print(f"{prefix}: canvas {out_w}x{CANVAS_H} (pack v3, 9 frames)")
+    print(f"{prefix}: canvas {out_w}x{CANVAS_H} (pack, 9 frames)")
 
 
 def make_character(slug: str, prefix: str) -> None:
