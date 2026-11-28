@@ -13,20 +13,28 @@
 2) 선물상자 6단계(부화 그릇) → giftbox_stage{1-6}
    - 알 crack 에셋과 같은 590×566 캔버스·바닥선(y=548)·가운데(x=295.5).
    - 6장에 같은 변환 하나를 써서 단계 사이 상자가 튀지 않게 한다. 1단계 상자 높이 = 알 높이(400px).
+3) 선물상자 부화 버스트 7프레임 → giftbox_burst_{1-7}
+   - 그릇과 **같은 변환**(배율·기준점). 조각이 그릇 밖으로 날아가므로 그릇 캔버스를 사방으로 같은 만큼
+     늘린 캔버스에 올린다 → 앱은 가운데만 맞추면 상자가 그릇 자리 그대로다(HatchBurstFrames.displaySize).
+   - 선물상자 그림은 배경 제거 뒤 바깥 2px 테두리를 "탈색"한다(defringe): 검은 외곽선과 베이지 배경이 섞인
+     밝은 픽셀이 어두운 배경 위에서 흰 줄로 보였다.
 
 사용: python3 scripts/make_christmas_assets.py
 """
 import json
+import math
 import os
 import sys
 from collections import deque
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "ios", "Eggtimer", "Assets.xcassets")
 CHAR_SRC = os.path.join(ROOT, "images", "final-character")
 BOX_SRC = os.path.join(ROOT, "images", "eggs", "giftbox_opening_6_stage")
+BURST_SRC = os.path.join(ROOT, "images", "eggs", "giftbox_burst_7_frame")
+BURST_MARGIN = 8       # 버스트 캔버스: 7프레임 내용 전체 + 이만큼 여백
 
 # 원본 폴더명 → 에셋 접두사(= CreatureSpecies.imageVariants)
 CHARACTERS = {
@@ -57,7 +65,7 @@ EGG_CANVAS = (590, 566)
 EGG_BOTTOM, EGG_CENTER_X, EGG_HEIGHT = 548, 295.5, 400
 
 
-def remove_background(src: Image.Image, tolerance: int = TOLERANCE) -> Image.Image:
+def remove_background(src: Image.Image, tolerance: int = TOLERANCE, defringe: bool = False) -> Image.Image:
     im = src.convert("RGBA")
     w, h = im.size
     px = im.load()
@@ -135,7 +143,65 @@ def remove_background(src: Image.Image, tolerance: int = TOLERANCE) -> Image.Ima
                 for x, y in comp:
                     r, g, b, _ = px[x, y]
                     px[x, y] = (r, g, b, 0)
+    if defringe:
+        remove_fringe(im, (br, bgc, bb))
     return im
+
+
+def remove_fringe(im: Image.Image, bg: tuple) -> None:
+    """바깥 2px 테두리(투명에서 4방향 거리 1~2)의 배경색 섞임을 걷어낸다.
+    섞인 픽셀 c = a·fg + (1-a)·bg 라고 보고, fg = 반경 3 안의 더 안쪽 픽셀 중 배경과 가장 먼 색,
+    a = (c-bg)를 (fg-bg)에 투영한 비율 → 색은 fg, 불투명도는 a. 검은 외곽선의 밝은 섞임은 반투명 검정이 된다.
+    c가 bg→fg 직선에서 멀면(흰 흔들림 선·눈송이처럼 원래 밝은 그림) 섞임이 아니므로 건드리지 않는다."""
+    px = im.load()
+    w, h = im.size
+    n4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    depth = {}
+    frontier = [(x, y) for y in range(1, h - 1) for x in range(1, w - 1)
+                if px[x, y][3] and any(px[x + dx, y + dy][3] == 0 for dx, dy in n4)]
+    for d in (1, 2, 3):
+        for q in frontier:
+            depth[q] = d
+        nxt = set()
+        for x, y in frontier:
+            for dx, dy in n4:
+                q = (x + dx, y + dy)
+                if 0 < q[0] < w - 1 and 0 < q[1] < h - 1 and q not in depth and px[q][3]:
+                    nxt.add(q)
+        frontier = list(nxt)
+
+    def far(p):
+        return sum((p[i] - bg[i]) ** 2 for i in range(3))
+
+    def luma(p):
+        return 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]
+
+    new = {}
+    for (x, y), d in depth.items():
+        if d == 3:
+            continue
+        inner = []
+        for dy in range(-3, 4):
+            for dx in range(-3, 4):
+                q = (x + dx, y + dy)
+                if 0 <= q[0] < w and 0 <= q[1] < h and px[q][3] and depth.get(q, 3) > d:
+                    inner.append(px[q])
+        if not inner:
+            continue
+        fg = max(inner, key=far)
+        nn = far(fg)
+        if nn < 30 * 30:          # 안쪽 색도 배경과 비슷 → 섞임 비율을 못 믿는다, 그대로 둔다
+            continue
+        c = px[x, y]
+        a = min(1.0, max(0.0, sum((c[i] - bg[i]) * (fg[i] - bg[i]) for i in range(3)) / nn))
+        off = sum((c[i] - (bg[i] + a * (fg[i] - bg[i]))) ** 2 for i in range(3))
+        # 검은 외곽선 옆의 무채색 밝은 픽셀은 섞임 직선에서 벗어나도(배경보다 밝은 흰 테) 걷어낸다.
+        halo = luma(fg) < 80 and max(c[:3]) - min(c[:3]) < 30
+        if off > 24 * 24 and not halo:   # 섞임이 아니라 원래 그런 색(흰 흔들림 선·크림 반짝임·빨강 리본), 보존
+            continue
+        new[(x, y)] = fg[:3] + (round(a * 255),)
+    for q, v in new.items():
+        px[q] = v
 
 
 def write_imageset(name: str, im: Image.Image) -> None:
@@ -220,21 +286,46 @@ def make_character(slug: str, prefix: str) -> None:
 
 
 def make_giftbox() -> None:
-    frames = [remove_background(Image.open(os.path.join(BOX_SRC, f"giftbox_stage{i}.png")), BOX_TOLERANCE)
-              for i in range(1, 7)]
+    def load(folder, name):
+        return remove_background(Image.open(os.path.join(folder, name)), BOX_TOLERANCE, defringe=True)
+
+    frames = [load(BOX_SRC, f"giftbox_stage{i}.png") for i in range(1, 7)]
     b1 = frames[0].getchannel("A").getbbox()
     scale = EGG_HEIGHT / (b1[3] - b1[1])
     ax, ay = (b1[0] + b1[2]) / 2, b1[3]
-    for i, im in enumerate(frames, start=1):
-        sw, sh = round(im.width * scale), round(im.height * scale)
-        big = im.resize((sw, sh), Image.LANCZOS)
-        canvas = Image.new("RGBA", EGG_CANVAS, (0, 0, 0, 0))
-        canvas.paste(big, (round(EGG_CENTER_X - ax * scale), round(EGG_BOTTOM - ay * scale)), big)
+
+    def place(im, size, ox=0, oy=0):
+        """그릇 변환: 1단계 상자 아래-가운데 → (EGG_CENTER_X, EGG_BOTTOM), 배율 scale. (ox, oy) = 그릇 캔버스 위치."""
+        big = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+        canvas = Image.new("RGBA", size, (0, 0, 0, 0))
+        canvas.paste(big, (ox + round(EGG_CENTER_X - ax * scale), oy + round(EGG_BOTTOM - ay * scale)), big)
         b = canvas.getchannel("A").getbbox()
-        # 잘림 검사: 상자가 캔버스 가장자리에 닿으면 실패.
-        assert b[0] > 0 and b[1] > 0 and b[2] < EGG_CANVAS[0] and b[3] < EGG_CANVAS[1], (i, b)
+        # 잘림 검사: 내용이 캔버스 가장자리에 닿으면 실패.
+        assert b[0] > 0 and b[1] > 0 and b[2] < size[0] and b[3] < size[1], b
+        return canvas
+
+    vessel = [place(im, EGG_CANVAS) for im in frames]
+    for i, canvas in enumerate(vessel, start=1):
         write_imageset(f"giftbox_stage{i}", canvas)
     print(f"giftbox: scale {scale:.3f}, 6 stages on {EGG_CANVAS}")
+
+    # 버스트: 7프레임 내용 전체가 들어가게 그릇 캔버스를 사방으로 같은 만큼 늘린다.
+    burst = [load(BURST_SRC, f"giftbox_burst_{i}.png") for i in range(1, 8)]
+    boxes = [im.getchannel("A").getbbox() for im in burst]
+    x0 = EGG_CENTER_X + (min(b[0] for b in boxes) - ax) * scale
+    x1 = EGG_CENTER_X + (max(b[2] for b in boxes) - ax) * scale
+    y0 = EGG_BOTTOM + (min(b[1] for b in boxes) - ay) * scale
+    y1 = EGG_BOTTOM + (max(b[3] for b in boxes) - ay) * scale
+    mx = max(0, math.ceil(-x0), math.ceil(x1 - EGG_CANVAS[0])) + BURST_MARGIN
+    my = max(0, math.ceil(-y0), math.ceil(y1 - EGG_CANVAS[1])) + BURST_MARGIN
+    size = (EGG_CANVAS[0] + 2 * mx, EGG_CANVAS[1] + 2 * my)
+    placed = [place(im, size, mx, my) for im in burst]
+    # 자가검사: 1프레임(= 6단계 상자 원본)의 그릇 자리 = 6단계 그릇 에셋, 픽셀까지 같다.
+    same = ImageChops.difference(placed[0].crop((mx, my, mx + EGG_CANVAS[0], my + EGG_CANVAS[1])), vessel[5])
+    assert same.getbbox() is None, f"burst 1 != giftbox_stage6 at {same.getbbox()}"
+    for i, canvas in enumerate(placed, start=1):
+        write_imageset(f"giftbox_burst_{i}", canvas)
+    print(f"giftbox burst: 7 frames on {size} (vessel {EGG_CANVAS} at +{mx},+{my})")
 
 
 if __name__ == "__main__":

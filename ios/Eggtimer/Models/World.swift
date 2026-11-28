@@ -110,6 +110,20 @@ enum World: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// 부화 순간 연출. nil = 알 폭발 영상(HatchBurstView 기본 경로).
+    /// 크리스마스: 6단계 상자 유지 → 충전 2 → 뚜껑 펑(1.28초 = HatchReveal.impact) → 조각 날림 → 사라짐.
+    var hatchBurst: HatchBurstFrames? {
+        switch self {
+        case .classic:
+            return nil
+        case .christmas:
+            let durations = [0.30, 0.55, 0.43, 0.13, 0.22, 0.20, 0.20]
+            return HatchBurstFrames(
+                frames: durations.enumerated().map { .init(name: "giftbox_burst_\($0.offset + 1)", duration: $0.element) },
+                impactFrame: 3)
+        }
+    }
+
     /// 화면에 띄울 그릇 이미지. 이 월드 그림이 번들에 없으면 기본 월드의 알로 대신한다.
     func vesselAsset(stage: Int, exists: (String) -> Bool) -> String {
         let i = min(max(stage, 0), EggState.visualStages - 1)

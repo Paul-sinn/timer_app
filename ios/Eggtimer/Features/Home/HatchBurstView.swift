@@ -19,17 +19,33 @@ import SwiftUI
 /// 영상·PNG 모두 crack 에셋과 세로 566px 캔버스를 공유해 알 축·바닥선이 안 튄다.
 struct HatchBurstView: View {
     var height: CGFloat = 240
+    /// 월드에 PNG 버스트(World.hatchBurst)가 있으면 그것을, 없으면 알 영상을 쓴다.
+    var world: World = .classic
 
-    /// 전체 재생 시간(초). triggerHatch가 이 시간 후 캐릭터를 노출한다(영상/PNG 폴백에 따라 달라짐).
+    /// 알 영상 경로의 전체 재생 시간(초)(영상/PNG 폴백에 따라 달라짐).
     static var totalDuration: Double {
         HatchBurstAsset.isAvailable ? HatchBurstAsset.duration : HatchBurstFrameView.totalDuration
+    }
+
+    /// 이 월드의 버스트 길이. 홈의 리빌 타임라인(HatchReveal)은 그대로 두고, 월드 버스트가 그 안에 맞춰져 있다.
+    static func totalDuration(for world: World) -> Double {
+        world.hatchBurst?.totalDuration ?? totalDuration
+    }
+
+    /// 이 월드 버스트의 그림이 번들에 다 있는가. 하나라도 없으면 알 영상으로 대신한다(에셋 사고 대비).
+    private var spriteBurst: HatchBurstFrames? {
+        guard let burst = world.hatchBurst,
+              burst.frames.allSatisfy({ UIImage(named: $0.name) != nil }) else { return nil }
+        return burst
     }
 
     /// PNG 폴백 경로에서만 의미 있는 사전 로딩 대상.
     static var assetNames: [String] { HatchBurstFrameView.assetNames }
 
     var body: some View {
-        if let player = HatchBurstPlayback.shared.player {
+        if let burst = spriteBurst, let vessel = world.vesselStageAssets.last {
+            HatchBurstSpriteView(burst: burst, vesselAsset: vessel, height: height)
+        } else if let player = HatchBurstPlayback.shared.player {
             AlphaVideoLayerView(player: player)
                 .aspectRatio(HatchBurstAsset.aspectRatio, contentMode: .fit)
                 .frame(height: height)
@@ -104,6 +120,39 @@ private struct AlphaVideoLayerView: UIViewRepresentable {
     final class PlayerLayerView: UIView {
         override static var layerClass: AnyClass { AVPlayerLayer.self }
         var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
+    }
+}
+
+/// 월드 PNG 버스트(선물상자). 프레임 캔버스가 그릇보다 커서 조각이 상자 밖으로 날아간다.
+/// 그릇과 같은 배율로 그리고(HatchBurstFrames.displaySize) 레이아웃 높이는 그릇과 같게 두어,
+/// 상자 크기·바닥선은 그릇 그대로 이어지고 큰 캔버스는 사방으로 넘쳐 그려진다.
+/// 프레임은 즉시 교체(크로스페이드 없음). 움직임 효과를 따로 얹지 않아 "동작 줄이기"에서도 그대로 둔다
+/// (섬광 세기·화면 흔들림은 홈이 동작 줄이기에 맞춰 이미 낮춘다).
+private struct HatchBurstSpriteView: View {
+    let burst: HatchBurstFrames
+    let vesselAsset: String
+    let height: CGFloat
+    @State private var idx = 0
+
+    var body: some View {
+        let name = burst.frames[min(idx, burst.frames.count - 1)].name
+        let size = HatchBurstFrames.displaySize(frame: UIImage(named: name)?.size ?? .zero,
+                                                vessel: UIImage(named: vesselAsset)?.size ?? .zero,
+                                                height: height)
+        Image(name)
+            .interpolation(.none)
+            .resizable()
+            .frame(width: size.width, height: size.height)
+            .frame(height: height)
+            .transaction { $0.animation = nil }
+            .allowsHitTesting(false)
+            .accessibilityLabel(Text("The egg is hatching"))
+            .task {
+                for (i, frame) in burst.frames.enumerated() {
+                    idx = i
+                    try? await Task.sleep(for: .seconds(frame.duration))
+                }
+            }
     }
 }
 

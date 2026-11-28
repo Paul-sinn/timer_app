@@ -368,6 +368,7 @@ struct HomeView: View {
             } else {
                 for name in HatchBurstView.assetNames { _ = UIImage(named: name) }
             }
+            for frame in world.hatchBurst?.frames ?? [] { _ = UIImage(named: frame.name) }   // 월드 PNG 버스트(선물상자)
             // 햅틱 엔진도 미리 세운다. 부화 순간에 처음 만들면 첫 진동이 늦게 온다.
             if hapticsEnabled { HatchHaptics.shared.prepare() }
             if soundEffectsEnabled { SoundPlayer.shared.prepare() }   // 효과음도 미리 읽어 첫 소리가 늦지 않게
@@ -687,7 +688,7 @@ struct HomeView: View {
     @ViewBuilder
     private func centerStage(height: CGFloat) -> some View {
         if bornEffect {
-            HatchBurstView(height: height)          // 부화 버스트 재생 중(알도 몬스터도 아님) → 끝나면 몬스터 노출
+            HatchBurstView(height: height, world: world)   // 부화 버스트 재생 중(알도 몬스터도 아님) → 끝나면 몬스터 노출
         } else if session.isOnBreak {
             BreakView(scene: breakScene, height: height)
                 .transition(.scale.combined(with: .opacity))
