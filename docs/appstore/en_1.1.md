@@ -1,22 +1,22 @@
 # App Store 문구 — 1.1 업데이트 (English 원문)
 
 > ko / ja / zh-Hans 번역의 원문. 각 언어 번역은 `docs/appstore/{ko,ja,zh-Hans}.md`의 "1.1 업데이트" 섹션.
-> 글자 수 = Python `len()`. Apple 한도: IAP 이름 30 · IAP 설명 55 · 프로모션 텍스트 170 · What's New 4000.
+> 글자 수 = Python `len()`. Apple 한도: IAP 이름 30 · IAP 설명 45 · 프로모션 텍스트 170 · What's New 4000.
 
 ## In-App Purchase — Display Name (15 / 30)
 ```
 Christmas World
 ```
 
-## In-App Purchase — Description (54 / 55)
+## In-App Purchase — Description (42 / 45)
 ```
-10 winter friends, gift-box eggs, snowy scenes & music
+10 winter friends, gift eggs, snow & music
 ```
 - Product ID `com.paulsin.hatchly.world.christmas`, Non-Consumable.
 
-## Promotional Text — during the season, replaces the current one (135 / 170)
+## Promotional Text — during the season, replaces the current one (154 / 170)
 ```
-Christmas World is here! Hatch 10 winter friends from gift boxes, with falling snow, snowy backgrounds and cozy music-box focus tracks.
+Christmas World is here! Hatch 10 winter friends from gift boxes, with falling snow, two snowy backgrounds and 7 cozy focus tracks, including a music box.
 ```
 
 ## Description add-on (234 chars) — insert into the English description, same `■` style
@@ -25,10 +25,10 @@ Christmas World is here! Hatch 10 winter friends from gift boxes, with falling s
 Hatch 10 winter friends out of gift boxes — from Santa Penguin to the legendary Polar Bear. Includes two snowy backgrounds, falling snow and 7 cozy focus tracks. Hatch odds are shown before you buy.
 ```
 
-## What's New in 1.1 (515 / 4000)
+## What's New in 1.1 (533 / 4000)
 ```
 Christmas World is here! 🎄
-• New Christmas World pack: hatch 10 winter friends from gift boxes, with two snowy backgrounds, falling snow and 7 cozy focus tracks.
+• New Christmas World pack (in-app purchase): hatch 10 winter friends from gift boxes, with two snowy backgrounds, falling snow and 7 cozy focus tracks.
 • New music menu on Home: pick a focus track and slow it down to 90% or 80%.
 • 6 new free lo-fi tracks — meadow breeze, ocean waves and rainy day.
 • Sound effects for cracking and hatching (switch them off in Settings).

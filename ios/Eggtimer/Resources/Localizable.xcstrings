@@ -364,7 +364,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "…여기 있다. 찌르지 않아도."
+            "value" : "…여기 있다. 안 찔러도 된다."
           }
         },
         "zh-Hans" : {
@@ -386,7 +386,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "…오늘도 같이 있어 줘서 고마워. (다시 쏙)"
+            "value" : "…오늘 같이 있어 줘서 고마워. (다시 쏙)"
           }
         },
         "zh-Hans" : {
@@ -424,7 +424,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "…そりが待っている。これを終わらせろ。"
+            "value" : "…そりが待っている。これを終えてからだ。"
           }
         },
         "ko" : {
@@ -524,7 +524,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "（每只%@）"
+            "value" : "（每位%@）"
           }
         }
       }
@@ -600,7 +600,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "集中%1$@ · 毎回ふ化/進化して%2$@休憩 · %4$lldブロックごとに長い休憩%3$@"
+            "value" : "集中%1$@ · ふ化/進化のあと%2$@休憩 · %4$lldブロックごとに%3$@の長い休憩"
           }
         },
         "ko" : {
@@ -746,7 +746,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已孵化%lld只"
+            "value" : "已孵化%lld位"
           }
         }
       }
@@ -1114,7 +1114,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "😴 기다리다 지쳐요… 얼른 돌아와요"
+            "value" : "😴 기다리다 지쳤어요… 얼른 돌아와요"
           }
         },
         "zh-Hans" : {
@@ -1322,7 +1322,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선물이야: 너 진짜 잘하고 있어!"
+            "value" : "선물이야! 너 진짜 잘하고 있어!"
           }
         },
         "zh-Hans" : {
@@ -1568,7 +1568,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "자루에 선물 하나 더: 자리를 지켰어. 좋아!"
+            "value" : "선물 자루에 하나 더! 자리를 지켰잖아. 좋아!"
           }
         },
         "zh-Hans" : {
@@ -1810,7 +1810,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "보너스 칭찬: 썰매처럼 든든해!"
+            "value" : "보너스 칭찬! 썰매처럼 든든해!"
           }
         },
         "zh-Hans" : {
@@ -2014,7 +2014,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "弄完能睡个午觉吗？"
+            "value" : "弄完能眯一会儿吗？"
           }
         }
       }
@@ -2068,13 +2068,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "気をつけて、わたしサクサクなのです。だから今日は、あなたの集中もサクサクに。"
+            "value" : "気をつけて、わたしサクサクなのです。今日の集中もサクサクに。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "조심해, 나 바삭해. 대신 오늘 너도 바삭하게 집중해."
+            "value" : "조심하세요, 저 바삭해요. 오늘 집중은 바짝 해 주세요."
           }
         },
         "zh-Hans" : {
@@ -2190,7 +2190,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "冠军都是在枯燥的分钟里练出来的。"
+            "value" : "冠军都是在枯燥的每一分钟里练出来的。"
           }
         }
       }
@@ -2272,7 +2272,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "곰 대장님은 말 없이도 다 해내. 너처럼!"
+            "value" : "곰 대장님은 말없이도 다 해내. 너처럼!"
           }
         },
         "zh-Hans" : {
@@ -2754,7 +2754,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "パチパチ。それは「よくできました」って意味！"
+            "value" : "パチパチ。それは『よくできました』って意味！"
           }
         },
         "ko" : {
@@ -2826,7 +2826,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "바삭한 테두리, 바삭한 집중."
+            "value" : "테두리는 바삭, 집중은 바짝."
           }
         },
         "zh-Hans" : {
@@ -2870,7 +2870,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "부스러기! 부스러기 떨어진다고!"
+            "value" : "부스러기! 부스러기 떨어져요!"
           }
         },
         "zh-Hans" : {
@@ -3096,7 +3096,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自律胜过动力。在哪看到的。应该没错。"
+            "value" : "自律胜过动力。忘了在哪看到的，应该没错。"
           }
         }
       }
@@ -3272,7 +3272,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "别开暖气……专心就好。我会化的，好吗？"
+            "value" : "别开暖气……专心就好。我会化掉的啦。"
           }
         }
       }
@@ -3834,7 +3834,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "どんな大ガオーも、最初は小さな「がおっ」から。うなり続けろ！"
+            "value" : "どんな大ガオーも、最初は小さな『がおっ』から。うなり続けろ！"
           }
         },
         "ko" : {
@@ -4018,7 +4018,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "훌륭해. 부스러기 하나 흐트러짐 없어."
+            "value" : "훌륭해요. 부스러기 하나 흐트러지지 않았네요."
           }
         },
         "zh-Hans" : {
@@ -4156,7 +4156,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "完成专注，就会随机孵出一只像素伙伴，\n慢慢填满你的图鉴。"
+            "value" : "完成专注，就会随机孵出一位像素伙伴，\n慢慢填满你的图鉴。"
           }
         }
       }
@@ -4282,7 +4282,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "집중도 근육이다!"
+            "value" : "집중력도 근육이다!"
           }
         },
         "zh-Hans" : {
@@ -4304,7 +4304,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "집중도 근육이다. 지금 키우는 중이다!"
+            "value" : "집중력도 근육이다. 지금 키우는 중이다!"
           }
         },
         "zh-Hans" : {
@@ -4636,7 +4636,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "갓 구웠어. 조심히 다뤄 줘."
+            "value" : "갓 구웠어요. 살살 다뤄 주세요."
           }
         },
         "zh-Hans" : {
@@ -4768,7 +4768,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "살살. 나 부러져."
+            "value" : "살살 해 주세요. 저 부러져요."
           }
         },
         "zh-Hans" : {
@@ -4922,7 +4922,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "노릇노릇해지려면 기다려야 해. 이것도 마찬가지."
+            "value" : "노릇노릇해지려면 기다려야 해요. 집중도 마찬가지죠."
           }
         },
         "zh-Hans" : {
@@ -4966,7 +4966,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "좋은 건 천천히 구워져 나와."
+            "value" : "좋은 건 천천히 구워져 나온답니다."
           }
         },
         "zh-Hans" : {
@@ -5238,7 +5238,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "孵化 · %@"
+            "value" : "孵化于%@"
           }
         }
       }
@@ -5786,7 +5786,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "난 압박에도 안 부서져. 너도 그렇고."
+            "value" : "저는 압박에도 안 부서져요. 지금 이 집중도 그렇고요."
           }
         },
         "zh-Hans" : {
@@ -6232,7 +6232,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "我才没为你骄傲。闭嘴。继续。"
+            "value" : "我才没为你骄傲。少啰嗦，继续。"
           }
         }
       }
@@ -6270,7 +6270,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "자랑스럽다. 아무한테도 말하지 마."
+            "value" : "네가 자랑스럽다. 아무한테도 말하지 마."
           }
         },
         "zh-Hans" : {
@@ -6292,7 +6292,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "하늘을 읽는 중이야. 이렇게 쓰여 있네: 계속하렴."
+            "value" : "하늘을 읽는 중이야. '계속하렴'이라고 쓰여 있네."
           }
         },
         "zh-Hans" : {
@@ -6342,7 +6342,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "我是软，不是玩具。"
+            "value" : "我是软软的，又不是玩具。"
           }
         }
       }
@@ -6468,7 +6468,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "아이싱 완벽. 당연하지."
+            "value" : "아이싱은 완벽해요. 당연하죠."
           }
         },
         "zh-Hans" : {
@@ -6484,7 +6484,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "あのひのこが来たら、ぼくは忙しいって言っといて。"
+            "value" : "あのちびひのこが来たら、ぼくは忙しいって言っといて。"
           }
         },
         "ko" : {
@@ -6616,7 +6616,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "大ボスってこんな気持ちなのかな？誇らしいー！"
+            "value" : "クマ隊長もこんな気持ちなのかな？誇らしいー！"
           }
         },
         "ko" : {
@@ -6638,7 +6638,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ここ、静か。きみといる静かさは、好き。"
+            "value" : "ここ、静か。きみといる静けさは、好き。"
           }
         },
         "ko" : {
@@ -6814,7 +6814,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "集中を続けると、次の段階に進化します"
+            "value" : "集中を続けると、次のステージに進化します"
           }
         },
         "ko" : {
@@ -7864,7 +7864,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "내 사탕 단추는 누르는 거 아니야."
+            "value" : "제 사탕 단추는 누르는 게 아니에요."
           }
         },
         "zh-Hans" : {
@@ -7886,7 +7886,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘 아이싱 선이 유난히 반듯해. 네 덕분이야."
+            "value" : "오늘 아이싱 선이 유난히 반듯해요. 덕분이에요."
           }
         },
         "zh-Hans" : {
@@ -8129,7 +8129,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "집중 좋은데? 나랑 내 사탕 지팡이가 인정."
+            "value" : "집중 좋은데? 나랑 내 지팡이 사탕이 인정."
           }
         },
         "zh-Hans" : {
@@ -8233,19 +8233,19 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このApple IDでの購入履歴が見つかりませんでした。"
+            "value" : "このApple Accountでの購入履歴が見つかりませんでした。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 Apple ID로 구매한 내역이 없어요."
+            "value" : "이 Apple ID로 구입한 내역이 없어요."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未找到此 Apple ID 的购买记录。"
+            "value" : "未找到此 Apple 账户的购买记录。"
           }
         }
       }
@@ -8305,7 +8305,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "공방에선 서두르지 않아. 서두른 장난감은 부서져."
+            "value" : "공방에선 서두르지 않아. 서둘러 만든 장난감은 부서져."
           }
         },
         "zh-Hans" : {
@@ -8409,7 +8409,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "悪くない。オレにほぼついて来られてる。"
+            "value" : "悪くない。オレにほぼ追いついてるぜ。"
           }
         },
         "ko" : {
@@ -8453,7 +8453,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "対象なし"
+            "value" : "購入履歴なし"
           }
         },
         "ko" : {
@@ -8465,7 +8465,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无可恢复"
+            "value" : "无购买记录"
           }
         }
       }
@@ -8565,19 +8565,19 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "上の確率は25分の集中1回分です。長く集中すると最大4回まで抽選され、まだ持っていない仲間が優先されます。"
+            "value" : "上の確率は25分の集中1回分です。長く集中すると最大4回まで抽選し、その中から1匹がふ化します。まだ持っていない仲間が優先されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "위 확률은 25분 집중 1번 기준이에요. 더 오래 집중하면 최대 4번까지 뽑고, 아직 없는 친구가 먼저 나와요."
+            "value" : "위 확률은 25분 집중 1번 기준이에요. 오래 집중할수록 최대 4번까지 뽑아 그중 한 마리를 주고, 아직 없는 친구를 먼저 줘요."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以上为单次25分钟专注的概率。专注越久，最多可抽4次，并优先给你还没有的伙伴。"
+            "value" : "以上为单次25分钟专注的概率。专注越久，最多会抽4次并从中选1位，优先给你还没有的伙伴。"
           }
         }
       }
@@ -8829,7 +8829,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "またひとつ星がともった。きみのしわざだね。"
+            "value" : "またひとつ星がともった。きみがともしたんだね。"
           }
         },
         "ko" : {
@@ -8901,7 +8901,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "일시정지"
+            "value" : "일시 정지"
           }
         },
         "zh-Hans" : {
@@ -8973,7 +8973,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请先敲敲门……这是盒子。"
+            "value" : "请先敲敲门……虽然这是个盒子。"
           }
         }
       }
@@ -9305,7 +9305,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "生产力提升了12%。"
+            "value" : "效率提升了12%。"
           }
         }
       }
@@ -9365,7 +9365,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "자랑스럽게 연약하고, 조용히 집중해."
+            "value" : "부서지기 쉬워도 당당해요. 집중은 조용히요."
           }
         },
         "zh-Hans" : {
@@ -9387,7 +9387,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "내가 틀렸다는 걸 증명해 봐."
+            "value" : "어디 한번 내 예상 깨 봐."
           }
         },
         "zh-Hans" : {
@@ -9409,7 +9409,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "구매에 실패했어요. 다시 시도해 주세요."
+            "value" : "구입에 실패했어요. 다시 시도해 주세요."
           }
         },
         "zh-Hans" : {
@@ -9645,7 +9645,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ガオー。恐竜語で「がんばれ」って意味！"
+            "value" : "ガオー。恐竜語で『がんばれ』って意味！"
           }
         },
         "ko" : {
@@ -9877,7 +9877,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "休息吧。你挣到了一丁点。"
+            "value" : "休息吧。就一小会儿，算你挣到的。"
           }
         }
       }
@@ -9915,7 +9915,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "구매 복원"
+            "value" : "구입 항목 복원"
           }
         },
         "zh-Hans" : {
@@ -10157,7 +10157,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "코 빛나는 거 봤지? 오늘 집중 길은 내가 비춘다."
+            "value" : "코 빛나는 거 봤지? 오늘 집중하는 길은 내가 비춰 준다."
           }
         },
         "zh-Hans" : {
@@ -10839,7 +10839,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "やわらかく着実に、でも勝てるんだよ。"
+            "value" : "やわらかく着実でも、ちゃんと勝てるんだよ〜。"
           }
         },
         "ko" : {
@@ -10917,7 +10917,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "有人叫它运气。我叫它坚持出现。"
+            "value" : "有人管这叫运气。我管这叫从不缺席。"
           }
         }
       }
@@ -11109,7 +11109,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "별은 서두르지 않아도 결국 도착해."
+            "value" : "별빛은 서두르지 않아도 결국 닿아."
           }
         },
         "zh-Hans" : {
@@ -11247,7 +11247,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "暖暖的，专注的。"
+            "value" : "暖暖和和，专心致志！"
           }
         }
       }
@@ -11263,7 +11263,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "바삭하게. 날카롭게."
+            "value" : "바삭하게, 그리고 또렷하게요."
           }
         },
         "zh-Hans" : {
@@ -11389,7 +11389,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "手元を安定させて。心も安定させて。"
+            "value" : "手元はぶれずに。心もぶれずに。"
           }
         },
         "ko" : {
@@ -11719,7 +11719,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "のびて、深呼吸。それから再開ね。"
+            "value" : "のびをして、深呼吸。それから再開ね。"
           }
         },
         "ko" : {
@@ -11769,7 +11769,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "전환"
+            "value" : "바꾸기"
           }
         },
         "zh-Hans" : {
@@ -11843,7 +11843,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同步需要处理"
+            "value" : "同步遇到问题"
           }
         }
       }
@@ -11925,7 +11925,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "잠깐 쉬어가요 ☕"
+            "value" : "잠깐 쉬어 가요 ☕"
           }
         },
         "zh-Hans" : {
@@ -12325,7 +12325,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "세션을 마친 날이 며칠 연속인지 세요. 하루를 통째로 건너뛰면 처음부터 다시 세지만, 오늘은 하루가 끝나기 전까지 끊긴 걸로 치지 않아요."
+            "value" : "세션을 마친 날이 며칠 연속인지 세어요. 하루를 통째로 건너뛰면 처음부터 다시 세지만, 오늘은 하루가 끝나기 전까지 끊긴 걸로 치지 않아요."
           }
         },
         "zh-Hans" : {
@@ -12407,7 +12407,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "雪だるまに「暑苦しい」って言われた。ぬくぬくなだけなのに！"
+            "value" : "雪だるまに『暑苦しい』って言われた。ぬくぬくなだけなのに！"
           }
         },
         "ko" : {
@@ -12465,7 +12465,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "帽子有点大……我会长大戴合适的！"
+            "value" : "帽子有点大……等我长大就合适啦！"
           }
         }
       }
@@ -12481,7 +12481,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 아이싱 몇 시간 걸렸어. 제발."
+            "value" : "이 아이싱, 몇 시간 걸렸어요. 제발요."
           }
         },
         "zh-Hans" : {
@@ -13055,7 +13055,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "구매 완료"
+            "value" : "잠금 해제됨"
           }
         },
         "zh-Hans" : {
@@ -13099,7 +13099,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "풀어 봐: 집중 3분 추가! 최고야!"
+            "value" : "자, 풀어 봐! 집중 3분 추가! 최고야!"
           }
         },
         "zh-Hans" : {
@@ -13447,7 +13447,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "タイマーを動かして集中している間、\nたまごは6段階でひびが入り、ふ化に近づきます。"
+            "value" : "タイマーを動かして集中している間、\nたまごは6段階でヒビが入り、ふ化に近づきます。"
           }
         },
         "ko" : {
@@ -13613,7 +13613,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你比想象中更近了。"
+            "value" : "你离目标，比你想的更近。"
           }
         }
       }
@@ -13805,7 +13805,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "방금 못 빗나갔잖아."
+            "value" : "앗, 방금 망치질 삐끗했잖아."
           }
         },
         "zh-Hans" : {
@@ -13899,7 +13899,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你对分心。目前比分：你领先。"
+            "value" : "你 vs 分心。目前比分：你领先。"
           }
         }
       }
@@ -13921,7 +13921,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld마리 모두, 최대 %lld번 부화 안에 모을 수 있어요."
+            "value" : "%lld마리 모두, 늦어도 %lld번째 부화까지는 다 모여요."
           }
         },
         "zh-Hans" : {
@@ -14169,7 +14169,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你在危险边缘了。"
+            "value" : "你这是在危险边缘试探。"
           }
         }
       }
@@ -14456,6 +14456,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的零食还安全。暂时。"
+          }
+        }
+      }
+    },
+    "Shop" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショップ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상점"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "商店"
+          }
+        }
+      }
+    },
+    "🎄 Christmas World · NEW" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🎄 クリスマスワールド · NEW"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🎄 크리스마스 월드 · NEW"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🎄 圣诞世界 · 新上线"
           }
         }
       }
