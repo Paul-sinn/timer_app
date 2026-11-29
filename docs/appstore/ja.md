@@ -104,15 +104,35 @@ Appleでサインインすると、集中の記録と仲間をクラウドにバ
 クリスマスワールドが登場！プレゼント箱から冬の仲間10匹がふ化。降る雪、雪景色の背景、オルゴールなどやさしい集中BGM 7曲といっしょに、冬の集中時間を楽しもう。
 ```
 
-### What's New in 1.1 (289 / 4000)
+### What's New in 1.1 (322 / 4000)
 ```
 クリスマスワールドが登場！🎄
 • 新しい「クリスマスワールド」パック（アプリ内課金）：プレゼント箱から冬の仲間10匹がふ化。雪景色の背景2種類、降る雪、心あたたまる集中BGM 7曲つき。
+• 「ショップ」タブを追加：ワールドパックをまとめて見られます。
 • ホームに音楽メニューを追加：集中BGMを選んで、90%・80%のスロー再生もできます。
 • 無料のローファイBGMを6曲追加 — 草原のそよ風、波の音、雨の日。
 • ヒビが入るときとふ化するときの効果音を追加（「設定」でオフにできます）。
 • Hatchoが日本語・韓国語・簡体字中国語に対応しました。
 • タイマーの数字に新しいドット絵フォント、ボタンの改良、レア度に応じた光の演出。
+```
+
+### 인앱 이벤트 (In-App Event)
+
+> App Store Connect → 인앱 이벤트. 이벤트 페이지의 유료 표시는 애플이 붙인다 — 문장에 가격·할인 없음.
+
+#### Event name (11 / 30) — EN: `Christmas World Opens`
+```
+クリスマスワールド登場
+```
+
+#### Short description (18 / 50) — EN: `Hatch 10 winter friends from gift boxes`
+```
+プレゼント箱から冬の仲間10匹がふ化
+```
+
+#### Long description (63 / 120) — EN: `Christmas World is here: hatch 10 winter friends from gift boxes, with snowy backgrounds and cozy focus music.`
+```
+クリスマスワールドが登場！プレゼント箱から冬の仲間10匹がふ化。雪景色の背景と、心あたたまる集中BGMといっしょに集中しよう。
 ```
 
 ### 메모
@@ -122,3 +142,4 @@ Appleでサインインすると、集中の記録と仲間をクラウドにバ
 - Pixel font line says タイマーの数字: Galmuri11-Bold has no kana/kanji glyphs, so Japanese text stays in the system font (checked with CoreText, 2026-11-28).
 - 1.1 description counts: Classic world 12 slots (free) + Christmas World 10 slots (in-app purchase).
 - The language line lists 日本語 first for Japanese readers.
+- 상점 탭 줄·인앱 이벤트 = 번역 패널 `i18n/new_1.1/ja_event.md`(2026-11-28). What's New엔 크리스마스 월드 줄 바로 다음에 넣었다.

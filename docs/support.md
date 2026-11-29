@@ -35,6 +35,9 @@ Creatures evolve by completing full "continue focusing" sessions after hatching.
 ### Will I lose my creatures if I close the app?
 No. Your active companion and your collection are saved and restored when you reopen the app.
 
+### How do purchases work, and how do I restore one?
+World packs are one-time in-app purchases, paid through Apple — we never see your payment details. A purchase belongs to your Apple Account, not to a Hatcho sign-in. On a new device or after reinstalling, sign in to the same Apple Account, then tap **Restore purchases** in the **Shop** tab or in **Settings**. Refunds are handled by Apple at reportaproblem.apple.com.
+
 ### How do I delete my data?
 Deleting the app removes all local data. If you signed in and want your backed-up account data deleted, email us at tlsrudgk13@gmail.com and we will remove it.
 

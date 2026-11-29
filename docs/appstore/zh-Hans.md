@@ -103,15 +103,35 @@ Hatcho 是一款像素风专注计时器。开始计时，放下手机，蛋会�
 圣诞世界来啦！从礼物盒里孵出10位冬日伙伴，还有飘落的雪花、2款雪景背景和7首温馨的冬日专注音乐。
 ```
 
-### What's New in 1.1 (216 / 4000)
+### What's New in 1.1 (241 / 4000)
 ```
 圣诞世界来啦！🎄
 • 全新“圣诞世界”扩展包（App 内购买）：从礼物盒里孵出10位冬日伙伴，还有2款雪景背景、飘雪效果和7首温馨的专注音乐。
+• 新增“商店”标签页：世界扩展包都集中在这里。
 • 首页新增音乐菜单：挑选专注音乐，还能放慢到90%或80%。
 • 新增6首免费 Lo-fi 音乐——草原微风、海浪和雨天。
 • 新增蛋裂开和孵化的音效（可在“设置”中关闭）。
 • Hatcho 现已支持韩语、日语和简体中文。
 • 计时数字换上全新像素字体，按钮更精致，并新增稀有度光效。
+```
+
+### 인앱 이벤트 (In-App Event)
+
+> App Store Connect → 인앱 이벤트. 이벤트 페이지의 유료 표시는 애플이 붙인다 — 문장에 가격·할인 없음.
+
+#### Event name (8 / 30) — EN: `Christmas World Opens`
+```
+圣诞世界正式上线
+```
+
+#### Short description (14 / 50) — EN: `Hatch 10 winter friends from gift boxes`
+```
+从礼物盒里孵出10位冬日伙伴
+```
+
+#### Long description (37 / 120) — EN: `Christmas World is here: hatch 10 winter friends from gift boxes, with snowy backgrounds and cozy focus music.`
+```
+圣诞世界来啦！从礼物盒里孵出10位冬日伙伴，还有雪景背景和温馨的专注音乐。
 ```
 
 ### 메모
@@ -121,3 +141,4 @@ Hatcho 是一款像素风专注计时器。开始计时，放下手机，蛋会�
 - "a new Profile tab" is left out: the zh-Hans tab is 我的 and nothing changed there (`new_1.1/zh-Hans_store_fix.md`).
 - Pixel font line says 计时数字: Galmuri11-Bold has no Chinese glyphs, so Chinese text stays in the system font (checked with CoreText, 2026-11-28).
 - 扩展包 (expansion pack) is used only in What's New. The in-app name is always 圣诞世界.
+- 상점 탭 줄·인앱 이벤트 = 번역 패널 `i18n/new_1.1/zh-Hans_event.md`(2026-11-28). What's New엔 크리스마스 월드 줄 바로 다음에 넣었다.

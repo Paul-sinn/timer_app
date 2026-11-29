@@ -25,15 +25,35 @@ Christmas World is here! Hatch 10 winter friends from gift boxes, with falling s
 Hatch 10 winter friends out of gift boxes — from Santa Penguin to the legendary Polar Bear. Includes two snowy backgrounds, falling snow and 7 cozy focus tracks. Hatch odds are shown before you buy.
 ```
 
-## What's New in 1.1 (533 / 4000)
+## What's New in 1.1 (580 / 4000)
 ```
 Christmas World is here! 🎄
 • New Christmas World pack (in-app purchase): hatch 10 winter friends from gift boxes, with two snowy backgrounds, falling snow and 7 cozy focus tracks.
+• New Shop tab: find world packs in one place.
 • New music menu on Home: pick a focus track and slow it down to 90% or 80%.
 • 6 new free lo-fi tracks — meadow breeze, ocean waves and rainy day.
 • Sound effects for cracking and hatching (switch them off in Settings).
 • Hatcho now speaks Korean, Japanese and Simplified Chinese.
 • Fresh pixel font, polished buttons, rarity glow and a new Profile tab.
+```
+
+## In-App Event (인앱 이벤트)
+
+> App Store Connect → 인앱 이벤트. 이벤트 페이지의 유료 표시는 애플이 붙인다 — 문장에 가격·할인 없음.
+
+### Event name (21 / 30)
+```
+Christmas World Opens
+```
+
+### Short description (39 / 50)
+```
+Hatch 10 winter friends from gift boxes
+```
+
+### Long description (110 / 120)
+```
+Christmas World is here: hatch 10 winter friends from gift boxes, with snowy backgrounds and cozy focus music.
 ```
 
 ### Fact check (claims ↔ app, 2026-11-28)
@@ -45,3 +65,4 @@ Christmas World is here! 🎄
 - 6 new free tracks = Meadow Breeze 1·2, Ocean Waves 1·2, Rainy Day 1·2 (Classic world). Note: focus music itself is new in 1.1 (1.0/`main` has no `Resources/Sounds/`), so the 7th free track "Lo-fi Beat" is new too — "6 new" undercounts by one but claims nothing false.
 - Sound effects for cracking and hatching, switch in Settings — `SoundEffect` (`crackSmall`, `crackBig`, `hatchPop`), `AppSettings.soundEffectsKey`.
 - The 4th tab is renamed MyPage → Profile — `RootTab`.
+- Shop tab = `RootTab.shop` → `ShopView`, which lists every paid pack (`World.forSale`).

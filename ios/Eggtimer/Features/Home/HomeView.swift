@@ -11,6 +11,7 @@
 import SwiftUI
 import AVFoundation
 import OSLog
+import StoreKit
 
 struct HomeView: View {
     @Environment(\.scenePhase) private var scenePhase
@@ -78,6 +79,10 @@ struct HomeView: View {
     @AppStorage(AppSettings.soundEffectsKey) private var soundEffectsEnabled = AppSettings.soundEffectsDefault
     /// 로컬 알림 사용 여부. 백그라운드 알림 예약·권한 요청을 게이트.
     @AppStorage(AppSettings.notificationsKey) private var notificationsEnabled = AppSettings.defaultOn
+    /// 별점 요청(창을 띄울지는 애플이 정한다). 규칙은 ReviewPrompt.
+    @Environment(\.requestReview) private var requestReview
+    /// 마지막으로 별점을 요청한 앱 버전(같은 버전에선 한 번).
+    @AppStorage(ReviewPrompt.lastVersionKey) private var lastReviewVersion = ""
 
     /// 집중 중 대사 발화 간격(분). 3분마다 현재 화자 풀에서 한마디.
     private static let tickIntervalMinutes = 3
@@ -135,6 +140,7 @@ struct HomeView: View {
         guard hatchling == nil, !bornEffect else { return }   // 중복 방지(버스트 중 재진입 차단)
         let draws = FocusReward.draws(focusSeconds: session.activeSecondsLive)  // 집중 길이 보상(best-of-N)
         let born = store.hatch(in: world, draws: draws)   // 고른 월드 규칙으로 부화 + 컬렉션 반영(영속)
+        let hatchCount = store.creatures.count            // 누적 부화(별점 요청 마일스톤). 연출 중 동기화로 바뀌기 전 값
         logHatchForDebug(focusSeconds: session.activeSecondsLive, draws: draws, born: born)
         sync?.pushNewCreature(born)                   // 로그인 시 원격 동기화
         bornEffect = true                             // 알 자리에 버스트 영상 재생(몬스터 아직 X)
@@ -163,7 +169,31 @@ struct HomeView: View {
             // ── 잔광: 섬광이 완전히 꺼질 때까지 오버레이를 유지한다. ──
             try? await Task.sleep(for: .seconds(HatchReveal.flashEnd - HatchReveal.creatureEntry))
             revealFlash = false
+
+            // ── 별점 요청: 연출이 다 끝나고 잠깐 뒤, 기분 좋은 부화(3·10·30번째)에만. ──
+            try? await Task.sleep(for: ReviewPrompt.delayAfterReveal)
+            requestReviewIfDue(hatchCount: hatchCount)
         }
+    }
+
+    /// 지금 별점을 요청해도 되면 요청하고, 이 앱 버전에선 다시 묻지 않게 적어 둔다.
+    private func requestReviewIfDue(hatchCount: Int) {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        guard ReviewPrompt.shouldRequest(hatchCount: hatchCount, appVersion: version,
+                                         lastRequestedVersion: lastReviewVersion,
+                                         sessionIdle: session.isIdle, hatching: bornEffect || revealFlash,
+                                         sheetPresented: showLuckCard || showPomodoroInfo || Self.isPresentingModal,
+                                         appActive: scenePhase == .active) else { return }
+        lastReviewVersion = version
+        requestReview()
+    }
+
+    /// 시트·알림·팝오버가 떠 있는지(설정·구매 화면·상점 탭 구매 시트 등).
+    /// 시트 상태가 여러 뷰(WorldPicker·ShopView…)에 흩어져 있어 창에서 직접 본다.
+    private static var isPresentingModal: Bool {
+        UIApplication.shared.connectedScenes
+            .compactMap { ($0 as? UIWindowScene)?.keyWindow?.rootViewController }
+            .contains { $0.presentedViewController != nil }
     }
 
     /// 부화 1회의 입력·결과를 한 줄로 남긴다(DEBUG 전용, 릴리스엔 코드 자체가 없음).

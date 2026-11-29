@@ -118,9 +118,23 @@ enum World: String, CaseIterable, Identifiable, Sendable {
     /// 배너를 x로 닫았는지 저장 키(팩마다 따로 — 다음 팩 배너는 다시 뜬다).
     var homeBannerDismissedKey: String { "home.bannerDismissed.\(rawValue)" }
 
-    /// 홈 배너를 보일지: 안 샀고 · 닫지 않았고 · 세션(집중·일시정지·휴식)이 없고 · 부화 연출 중이 아닐 때.
-    func showsHomeBanner(owned: Bool, dismissed: Bool, sessionIdle: Bool, hatching: Bool) -> Bool {
-        homeBanner != nil && !owned && !dismissed && sessionIdle && !hatching
+    /// 홈 배너가 사라지는 날(양력, 그날 0시, 기기 현지 시각). 상점 탭 카드는 계속 판다. nil = 기한 없음.
+    /// shortcut: 연도가 고정이라 다음 시즌엔 날짜를 새로 넣어야 한다.
+    private var homeBannerEnds: DateComponents? {
+        switch self {
+        case .classic:   return nil
+        case .christmas: return DateComponents(year: 2027, month: 2, day: 1)
+        }
+    }
+
+    /// 홈 배너를 보일지: 시즌 중이고 · 안 샀고 · 닫지 않았고 · 세션(집중·일시정지·휴식)이 없고 · 부화 연출 중이 아닐 때.
+    /// `calendar`는 기기 달력(시간대만 쓴다).
+    func showsHomeBanner(owned: Bool, dismissed: Bool, sessionIdle: Bool, hatching: Bool,
+                         now: Date, calendar: Calendar = .current) -> Bool {
+        guard homeBanner != nil, !owned, !dismissed, sessionIdle, !hatching else { return false }
+        guard let ends = homeBannerEnds else { return true }
+        guard let end = Self.gregorian(in: calendar).date(from: ends) else { return false }
+        return now < end
     }
 
     /// 이 월드에서 고를 수 있는 배경. `AppTheme` 선언 순서를 따른다.

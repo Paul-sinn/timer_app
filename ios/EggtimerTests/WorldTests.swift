@@ -339,14 +339,42 @@ struct WorldTests {
         #expect(Set(keys).count == keys.count)
     }
 
-    /// 안 샀고 · 닫지 않았고 · 세션(집중·일시정지·휴식) 없고 · 부화 연출 중이 아닐 때만.
+    /// 안 샀고 · 닫지 않았고 · 세션(집중·일시정지·휴식) 없고 · 부화 연출 중이 아닐 때만(시즌 중 기준).
     @Test func homeBannerShowsOnlyWhenIdleUnownedAndNotDismissed() {
-        let w = World.christmas
-        #expect(w.showsHomeBanner(owned: false, dismissed: false, sessionIdle: true, hatching: false))
-        #expect(!w.showsHomeBanner(owned: true, dismissed: false, sessionIdle: true, hatching: false))   // 산 순간 사라짐
-        #expect(!w.showsHomeBanner(owned: false, dismissed: true, sessionIdle: true, hatching: false))   // x로 닫음
-        #expect(!w.showsHomeBanner(owned: false, dismissed: false, sessionIdle: false, hatching: false)) // 집중·휴식 중
-        #expect(!w.showsHomeBanner(owned: false, dismissed: false, sessionIdle: true, hatching: true))   // 부화 연출 중
-        #expect(!World.classic.showsHomeBanner(owned: false, dismissed: false, sessionIdle: true, hatching: false))
+        let (now, cal) = local("Asia/Seoul", 2026, 12, 1, 0, 0)
+        func shows(_ w: World, owned: Bool = false, dismissed: Bool = false, idle: Bool = true, hatching: Bool = false) -> Bool {
+            w.showsHomeBanner(owned: owned, dismissed: dismissed, sessionIdle: idle, hatching: hatching, now: now, calendar: cal)
+        }
+        #expect(shows(.christmas))
+        #expect(!shows(.christmas, owned: true))      // 산 순간 사라짐
+        #expect(!shows(.christmas, dismissed: true))  // x로 닫음
+        #expect(!shows(.christmas, idle: false))      // 집중·휴식 중
+        #expect(!shows(.christmas, hatching: true))   // 부화 연출 중
+        #expect(!shows(.classic))
+    }
+
+    /// 시즌 끝: 기기 현지 시각 2027-01-31 23:59까지 보이고 02-01 00:00부터 홈 배너만 숨는다(상점 탭은 계속 판다).
+    @Test(arguments: ["Asia/Seoul", "America/Los_Angeles", "Europe/Berlin"])
+    func christmasHomeBannerEndsAtLocalMidnightFeb1(tz: String) {
+        let (lastMinute, cal) = local(tz, 2027, 1, 31, 23, 59)
+        let (midnight, _) = local(tz, 2027, 2, 1, 0, 0)
+        #expect(World.christmas.showsHomeBanner(owned: false, dismissed: false, sessionIdle: true, hatching: false,
+                                                now: lastMinute, calendar: cal))
+        #expect(!World.christmas.showsHomeBanner(owned: false, dismissed: false, sessionIdle: true, hatching: false,
+                                                 now: midnight, calendar: cal))
+        #expect(World.forSale.contains(.christmas))
+    }
+
+    /// 기기 달력이 일본력·불교력·민국력이어도 양력 2027-02-01 0시(현지)에 숨는다(특가 배지와 같은 함정).
+    @Test(arguments: [Calendar.Identifier.japanese, .buddhist, .republicOfChina])
+    func christmasHomeBannerIgnoresTheDeviceCalendarSystem(id: Calendar.Identifier) {
+        let (lastMinute, gregorian) = local("Asia/Tokyo", 2027, 1, 31, 23, 59)
+        let (midnight, _) = local("Asia/Tokyo", 2027, 2, 1, 0, 0)
+        var device = Calendar(identifier: id)
+        device.timeZone = gregorian.timeZone
+        #expect(World.christmas.showsHomeBanner(owned: false, dismissed: false, sessionIdle: true, hatching: false,
+                                                now: lastMinute, calendar: device))
+        #expect(!World.christmas.showsHomeBanner(owned: false, dismissed: false, sessionIdle: true, hatching: false,
+                                                 now: midnight, calendar: device))
     }
 }

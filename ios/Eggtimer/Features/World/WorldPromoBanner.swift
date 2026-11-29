@@ -4,7 +4,7 @@
 //
 //  홈 알 위 작은 유료 월드 배너("🎄 Christmas World · NEW  >" + x). 구매 화면 가는 길이
 //  월드 버튼뿐이라 찾기 어려워서 둔다. 누르면 월드 버튼에서 고른 것과 같은 흐름(`WorldPicker.request`).
-//  보일지는 `World.showsHomeBanner`(순수 함수). 무료 유저 화면을 해치지 않게 카드 톤 캡슐로 작고 조용하게 —
+//  보일지는 `World.showsHomeBanner`(순수 함수, 시즌 끝나면 숨김).무료 유저 화면을 해치지 않게 카드 톤 캡슐로 작고 조용하게 —
 //  카드 위 글자 대비는 AppThemeTests(카드 위 textBody·textSecondary·eggAccent ≥ 4.5)가 모든 테마에서 강제한다.
 //
 
@@ -34,7 +34,7 @@ struct WorldPromoBanner: View {
     var body: some View {
         if let title = world.homeBanner,
            world.showsHomeBanner(owned: pro.owns(world), dismissed: dismissed,
-                                 sessionIdle: sessionIdle, hatching: hatching) {
+                                 sessionIdle: sessionIdle, hatching: hatching, now: .now) {
             HStack(spacing: 0) {
                 Button(action: open) {
                     HStack(spacing: 6) {

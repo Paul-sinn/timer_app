@@ -98,6 +98,24 @@ struct ShopView: View {
     }
 }
 
+/// 상점 카드 배치 규칙. 제목은 한 줄(SE에서 두 줄·일본어 단어 중간 줄바꿈이 났다):
+/// 썸네일 옆에서 0.8배까지 줄여 맞추고, 그래도 안 들어가면(아이패드 좁은 창) 썸네일을 제목 위로 올린다.
+enum ShopCardLayout {
+    static let thumbnailWidth: CGFloat = 104
+    /// 제목이 줄어들 수 있는 한도(`minimumScaleFactor`).
+    static let titleMinScale: CGFloat = 0.8
+
+    /// 썸네일을 위로 올려야 하는가. `titleWidth` = 제목 한 줄 원래 폭, `contentWidth` = 카드 안쪽 폭.
+    static func stacksThumbnail(titleWidth: CGFloat, contentWidth: CGFloat) -> Bool {
+        titleWidth * titleMinScale > titleRoom(stacked: false, contentWidth: contentWidth)
+    }
+
+    /// 그 배치에서 제목이 쓸 수 있는 폭.
+    static func titleRoom(stacked: Bool, contentWidth: CGFloat) -> CGFloat {
+        stacked ? contentWidth : contentWidth - thumbnailWidth - AppSpacing.element
+    }
+}
+
 /// 팩 한 장: 대표 배경(구매 화면 맵 미리보기와 같은 크롭) + 이름 + 구성 + 특가 배지 + 가격 버튼.
 private struct WorldShopCard: View {
     let world: World
@@ -106,21 +124,39 @@ private struct WorldShopCard: View {
     @Environment(ProAccess.self) private var pro
     @State private var product: Product?
     @State private var loading = true
+    /// 제목 한 줄의 원래 폭(줄이기 전). 배치 판정용.
+    @State private var titleWidth: CGFloat = 0
+    /// 카드 안쪽 폭. 재기 전엔 무한대 = 예전 배치(썸네일 옆).
+    @State private var contentWidth: CGFloat = .infinity
 
-    private static let thumbnailWidth: CGFloat = 104
+    private var title: LocalizedStringKey { "\(world.name) World" }
 
     var body: some View {
+        let stacked = ShopCardLayout.stacksThumbnail(titleWidth: titleWidth, contentWidth: contentWidth)
+        let layout = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: AppSpacing.element))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: AppSpacing.element))
         AppCard {
             VStack(alignment: .leading, spacing: AppSpacing.element) {
                 Button(action: open) {
-                    HStack(alignment: .top, spacing: AppSpacing.element) {
+                    layout {
                         ThemeThumbnail(theme: world.defaultTheme)
-                            .frame(width: Self.thumbnailWidth)
+                            .frame(width: ShopCardLayout.thumbnailWidth)
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("\(world.name) World")
+                            Text(title)
                                 .font(AppFont.screenTitle)
                                 .foregroundStyle(AppColor.textPrimary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(ShopCardLayout.titleMinScale)
+                                .background {
+                                    Text(title)
+                                        .font(AppFont.screenTitle)
+                                        .fixedSize()
+                                        .hidden()
+                                        .accessibilityHidden(true)
+                                        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { titleWidth = $0 }
+                                }
                             Text("\(world.forms.count) new friends · yours forever")
                                 .font(AppFont.body)
                                 .foregroundStyle(AppColor.textSecondary)
@@ -137,6 +173,7 @@ private struct WorldShopCard: View {
                 .buttonStyle(.plain)
                 priceRow
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { contentWidth = $0 }
         }
         .task {
             product = await pro.product(for: world)

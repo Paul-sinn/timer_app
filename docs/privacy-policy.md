@@ -2,7 +2,7 @@
 
 **App:** Hatcho
 **Effective date:** June 30, 2026
-**Last updated:** June 30, 2026
+**Last updated:** November 28, 2026
 
 Hatcho ("the App", "we", "us") is a focus-timer and creature-collection app. This Privacy Policy explains what data the App handles, how it is used, and the choices you have. We designed Hatcho to work with as little personal data as possible.
 
@@ -11,6 +11,7 @@ Hatcho ("the App", "we", "us") is a focus-timer and creature-collection app. Thi
 - You can use Hatcho **without signing in**. In that case, your data stays **on your device only**.
 - If you choose to **sign in** (with Sign in with Apple), your focus history and collection are **backed up to our server** so they survive across devices and reinstalls.
 - We do **not** sell your data, show ads, or use third-party advertising or tracking.
+- In-app purchases are handled by **Apple**. We never see your card or payment details.
 
 ## Information We Collect
 
@@ -28,6 +29,11 @@ When you sign in with **Sign in with Apple**, we receive a unique account identi
 - **Battery / charging state** — the App reads whether your device is charging to power an in-app gameplay effect. This is read on-device in real time and is **not collected, stored, or transmitted**.
 
 We do **not** collect your location, contacts, photos, microphone, camera, health data, or advertising identifiers.
+
+### 4. In-app purchases
+In-app purchases (such as world packs) are processed entirely by **Apple** through the App Store. We do **not** receive your card number, billing address, or any other payment information.
+
+Whether you own a pack is checked **on your device** with Apple (StoreKit). The App remembers the result on your device so your pack stays unlocked offline. Your purchase records are **not sent to our server**. If you are signed in, creatures you hatch from a pack are backed up like any other creature (see "Collection data" above).
 
 ## How We Use Information
 
