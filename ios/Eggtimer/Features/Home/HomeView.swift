@@ -83,6 +83,8 @@ struct HomeView: View {
     @Environment(\.requestReview) private var requestReview
     /// 마지막으로 별점을 요청한 앱 버전(같은 버전에선 한 번).
     @AppStorage(ReviewPrompt.lastVersionKey) private var lastReviewVersion = ""
+    /// 마지막으로 별점을 요청한 마일스톤(같은 마일스톤은 한 번). 0 = 아직 없음.
+    @AppStorage(ReviewPrompt.lastMilestoneKey) private var lastReviewMilestone = 0
 
     /// 집중 중 대사 발화 간격(분). 3분마다 현재 화자 풀에서 한마디.
     private static let tickIntervalMinutes = 3
@@ -140,7 +142,6 @@ struct HomeView: View {
         guard hatchling == nil, !bornEffect else { return }   // 중복 방지(버스트 중 재진입 차단)
         let draws = FocusReward.draws(focusSeconds: session.activeSecondsLive)  // 집중 길이 보상(best-of-N)
         let born = store.hatch(in: world, draws: draws)   // 고른 월드 규칙으로 부화 + 컬렉션 반영(영속)
-        let hatchCount = store.creatures.count            // 누적 부화(별점 요청 마일스톤). 연출 중 동기화로 바뀌기 전 값
         logHatchForDebug(focusSeconds: session.activeSecondsLive, draws: draws, born: born)
         sync?.pushNewCreature(born)                   // 로그인 시 원격 동기화
         bornEffect = true                             // 알 자리에 버스트 영상 재생(몬스터 아직 X)
@@ -170,21 +171,31 @@ struct HomeView: View {
             try? await Task.sleep(for: .seconds(HatchReveal.flashEnd - HatchReveal.creatureEntry))
             revealFlash = false
 
-            // ── 별점 요청: 연출이 다 끝나고 잠깐 뒤, 기분 좋은 부화(3·10·30번째)에만. ──
-            try? await Task.sleep(for: ReviewPrompt.delayAfterReveal)
-            requestReviewIfDue(hatchCount: hatchCount)
+            // ── 별점 요청: 연출이 다 끝나고 잠깐 뒤(조용한 순간 후보 1). ──
+            try? await Task.sleep(for: ReviewPrompt.delay)
+            requestReviewIfDue()
         }
     }
 
-    /// 지금 별점을 요청해도 되면 요청하고, 이 앱 버전에선 다시 묻지 않게 적어 둔다.
-    private func requestReviewIfDue(hatchCount: Int) {
+    /// 조용한 순간 후보 2: 세션이 끝나 쉬는 상태가 된 뒤(포모도로는 부화 직후 다음 블록이 바로 시작돼 여기서 묻는다).
+    private func requestReviewSoon() {
+        Task { @MainActor in
+            try? await Task.sleep(for: ReviewPrompt.delay)
+            requestReviewIfDue()
+        }
+    }
+
+    /// 마일스톤(3·10·30번째 부화)을 지났고 지금 조용하면 별점을 요청하고, 그 마일스톤·앱 버전을 적어 둔다.
+    private func requestReviewIfDue() {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-        guard ReviewPrompt.shouldRequest(hatchCount: hatchCount, appVersion: version,
-                                         lastRequestedVersion: lastReviewVersion,
-                                         sessionIdle: session.isIdle, hatching: bornEffect || revealFlash,
-                                         sheetPresented: showLuckCard || showPomodoroInfo || Self.isPresentingModal,
-                                         appActive: scenePhase == .active) else { return }
+        guard let milestone = ReviewPrompt.milestoneToRequest(
+            hatchCount: store.creatures.count, lastMilestone: lastReviewMilestone,
+            appVersion: version, lastVersion: lastReviewVersion,
+            sessionIdle: session.isIdle, hatching: bornEffect || revealFlash,
+            sheetPresented: showLuckCard || showPomodoroInfo || Self.isPresentingModal,
+            appActive: scenePhase == .active) else { return }
         lastReviewVersion = version
+        lastReviewMilestone = milestone
         requestReview()
     }
 
@@ -1006,6 +1017,10 @@ struct HomeView: View {
             }
         }
         .padding(.bottom, AppSpacing.element)
+        // HomeView.body 사슬은 타입체커 한계라 세션 상태를 그리는 이 뷰에 붙인다(CLAUDE.md 2026-10-23).
+        .onChange(of: session.isIdle) { _, idle in
+            if idle { requestReviewSoon() }
+        }
     }
 }
 
