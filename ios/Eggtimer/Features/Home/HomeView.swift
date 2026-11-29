@@ -540,22 +540,37 @@ struct HomeView: View {
 
     // MARK: - 상단 헤더
 
+    /// 1줄: 제목 + 아이콘 3개. 2줄: 월드·New egg 캡슐(왼쪽 정렬).
+    /// 캡슐을 제목 줄에 두면 긴 월드 이름(ja クリスマス 등)에서 SE(327pt)를 넘겨 제목·월드 이름이 줄바꿈됐다.
     private var header: some View {
+        VStack(alignment: .leading, spacing: AppSpacing.pixelStep * 2) {
+            titleRow
+            HStack(spacing: AppSpacing.elementTight) {
+                // 어느 월드의 알을 키울지. 바꾸면 키우던 알·동료는 경고 후 리셋.
+                WorldPicker(selection: worldBinding,
+                            switchResets: hasCompanion || !session.isIdle,
+                            reset: takeNewEgg,
+                            request: $worldRequest)
+                // 최종 진화 상태에선 집중이 끊김없이 이어지므로, 새 종을 받고 싶은 유저용 작은 "New egg" 토글.
+                // 같은 "알 리셋" 캡슐이라 월드 옆에 둔다(설정 기어는 제목 줄에 그대로 — 세션 중에도 들어간다).
+                if hasCompanion && companionStage >= Creature.maxEvolutionStage {
+                    newEggButton
+                }
+            }
+        }
+        .padding(.top, AppSpacing.elementTight)
+        // 집중 음악 켜고 끄기. 헤더는 세로·가로 두 레이아웃에 모두 있어 여기 붙인다(body 사슬엔 안 붙임).
+        .background(FocusMusicDriver(isRunning: session.isRunning, world: world).id(world))
+    }
+
+    private var titleRow: some View {
         HStack(spacing: AppSpacing.element) {
             Text("Home")
                 .font(AppFont.pageTitle)
                 .foregroundStyle(theme.onPagePrimary)
-            // 어느 월드의 알을 키울지. 바꾸면 키우던 알·동료는 경고 후 리셋.
-            WorldPicker(selection: worldBinding,
-                        switchResets: hasCompanion || !session.isIdle,
-                        reset: takeNewEgg,
-                        request: $worldRequest)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)   // 큰 글자 설정에서도 줄바꿈 대신 조금 줄인다
             Spacer()
-            // 최종 진화 상태에선 집중이 끊김없이 이어지므로, 새 종을 받고 싶은 유저용
-            // 작은 "New egg" 토글을 기어 옆에 둔다. 기어를 대체하면 세션 중 설정에 못 들어간다.
-            if hasCompanion && companionStage >= Creature.maxEvolutionStage {
-                newEggButton
-            }
             // 아이콘 3개는 한 묶음으로 조금 촘촘히(좁은 아이폰에서 헤더 폭 아끼기).
             HStack(spacing: AppSpacing.elementTight) {
                 // 집중 음악: 끄기·곡 고르기·빠르기(설정 화면이 아니라 여기서 바로).
@@ -578,12 +593,9 @@ struct HomeView: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(.top, AppSpacing.elementTight)
-        // 집중 음악 켜고 끄기. 헤더는 세로·가로 두 레이아웃에 모두 있어 여기 붙인다(body 사슬엔 안 붙임).
-        .background(FocusMusicDriver(isRunning: session.isRunning, world: world).id(world))
     }
 
-    /// 우상단 소형 "Get new egg" 토글(최종 진화 시 노출).
+    /// 헤더 둘째 줄 소형 "Get new egg" 토글(최종 진화 시 노출, 월드 캡슐 옆).
     private var newEggButton: some View {
         Button { showNewEggConfirm = true } label: {
             HStack(spacing: 4) {
@@ -591,6 +603,7 @@ struct HomeView: View {
                     .font(.caption2)
                 Text("New egg")
                     .font(.caption.weight(.semibold))
+                    .lineLimit(1)
             }
             .foregroundStyle(AppColor.textSecondary)
             .padding(.horizontal, 10)

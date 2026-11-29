@@ -50,6 +50,7 @@ struct WorldPicker: View {
             HStack(spacing: 4) {
                 Text(selection.name)
                     .font(.caption.weight(.semibold))
+                    .lineLimit(1)
                 Image(systemName: "chevron.down")
                     .font(.caption2.weight(.bold))
             }
