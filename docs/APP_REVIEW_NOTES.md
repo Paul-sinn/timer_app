@@ -15,106 +15,44 @@
 
 ## 붙여넣을 영문 답변
 
+한도 4,000자 — 현재 2,959자
+
 ```text
 Hatcho 1.1 — Notes for App Review
-Build under review: 1.1 (11)
+Build: 1.1 (11)
 
-── 0. WHAT'S NEW IN 1.1 ──
-- In-App Purchase: "Christmas World" pack (see section 8).
-- The 4th tab "MyPage" is renamed "Profile".
-- Settings: new "Sound effects" switch (on by default).
-- Home header: new music note menu — optional focus music (off by default), choose a
-  track and a playback speed (100% / 90% / 80%).
-- The app is now localized in Korean, Japanese and Simplified Chinese (plus English).
+WHAT'S NEW IN 1.1
+- In-App Purchase: "Christmas World" pack (details below).
+- New Shop tab (3rd tab). The 4th tab "MyPage" is renamed "Profile".
+- Optional focus music: Home header music note menu (track + speed 100/90/80%), off by default.
+- Sound effects (Settings switch, on by default).
+- Localized in Korean, Japanese and Simplified Chinese (follows the device language).
 
-── 1. SCREEN RECORDING ──
-A screen recording of the core flow (launch, onboarding, focus session, hatching,
-collection, Sign in with Apple, account deletion) was provided with version 1.0.
-The core flow is unchanged in 1.1.
+WHAT THE APP DOES
+Hatcho is a focus timer for students and workers. Completing focus sessions cracks and hatches virtual eggs into pixel-art creatures that evolve with more sessions. General audience. The core flow is unchanged from 1.0 (a screen recording was provided with 1.0).
 
-── 2. DEVICES & OS TESTED ──
-- iPhone 17 — iOS 26.6 (physical device)
-- iPhone 17 Pro — iOS 26.5 (Simulator)
-- iPad (A16), 11-inch — iPadOS ⟨version⟩ (physical device)
-Target: iPhone (portrait) and iPad (all orientations), iOS 26.5 or later.
+HOW TO TEST (no account needed)
+1. Launch the app and complete onboarding.
+2. Home → 25 min → Start. The egg cracks as the session runs; at the end it hatches and is added to the Collection tab.
+Optional Sign in with Apple (Profile tab) only backs up/syncs data. Profile → "Delete account" permanently deletes the account and server data (5.1.1(v)).
 
-── 3. WHAT THE APP DOES & TARGET AUDIENCE ──
-Hatcho is a gamified focus timer for students and workers. Completing focus sessions
-cracks and hatches virtual eggs into pixel-art creatures that evolve with more sessions.
-Features: 25/50/75 min & Pomodoro timers, egg hatching/evolution, creature collection,
-focus stats/streaks, optional focus music, and local notifications. General audience
-(no age-restricted content).
+IN-APP PURCHASE — CHRISTMAS WORLD
+Non-Consumable, one-time purchase (com.paulsin.hatchly.world.christmas). No subscriptions, consumables or virtual currency. The free "Classic" world stays fully usable.
+It unlocks a second world: 10 new creatures that hatch from gift-box eggs, 2 Christmas backgrounds and 7 focus music tracks. Creatures are only obtained by completing focus sessions.
+Where to find it:
+- Shop tab (3rd tab) → Christmas World.
+- Home → "🎄 Christmas World · NEW" banner above the egg.
+- Home → world button under the "Home" title ("Classic") → "Christmas".
+- Collection tab → "Christmas" → "See what's inside".
+The purchase sheet shows previews of the 2 backgrounds, the 10 creatures as silhouettes ("???" with rarity; revealed after purchase), the 7 tracks with 15-second previews, and, above the Unlock button, the odds disclosure (3.1.1): Common 48%, Uncommon 30%, Rare 16%, Legendary 6%, the chance per creature, and the rules (new creatures first; the same creature at most 3 times until the collection is complete; all 10 within 28 hatches).
+The "Christmas price · until Jan 1" badge is accurate: the price is scheduled in App Store Connect to rise on Jan 2, 2027, and the badge hides on that date. No "was" or strikethrough price is shown.
+After buying from the Shop, the banner or the world button, the app switches to the Christmas world (if an egg is in progress, an alert confirms first; collection and stats are kept). Restore purchases is on the purchase sheet, the Shop tab and Settings (gear icon on Home).
 
-── 4. HOW TO ACCESS MAIN FEATURES ──
-NO ACCOUNT REQUIRED. All core features work locally out of the box.
-1. Launch app and complete onboarding.
-2. Home → "Normal" → 25 min → "Start".
-3. Session runs, egg cracks progressively.
-4. On completion, egg hatches and is added to the Collection tab.
-
-Optional Sign in with Apple (Profile tab) only backs up/syncs data across devices
-(unlocks no extra features; reviewer may test with own Apple ID).
-Account Deletion: Profile → "Delete account" permanently deletes account and server data
-(Guideline 5.1.1(v)).
-
-── 5. EXTERNAL SERVICES ──
-- Supabase: Auth & Postgres database used solely for optional cloud backup/sync when
-  signed in. Signed-out users do not contact this service.
-- Sign in with Apple: Only sign-in provider.
-- StoreKit (Apple In-App Purchase) for the Christmas World pack. No third-party payment SDK.
-No ads, analytics, or AI services.
-No user-generated content, messaging, or social features.
-
-── 6. REGIONAL DIFFERENCES ──
-None. Operates identically worldwide, in English, Korean, Japanese or Simplified Chinese
-(follows the device language), with no geo-restrictions.
-
-── 7. REGULATED INDUSTRY / PROTECTED MATERIAL ──
-N/A. No health, medical, or financial claims. All assets (eggs, creatures, UI, music)
-are original and were created for this app.
-
-── 8. IN-APP PURCHASE — CHRISTMAS WORLD ──
-Product: Christmas World — Non-Consumable, one-time purchase
-(com.paulsin.hatchly.world.christmas). No subscriptions, no consumables, no virtual
-currency. The free "Classic" world stays fully usable without paying.
-What it unlocks: a second world whose eggs hatch 10 new Christmas creatures, plus 2
-Christmas backgrounds and 7 Christmas focus music tracks.
-How the purchased content is used: creatures are only obtained by completing focus
-sessions (they cannot be bought individually).
-
-Where to find it (no account needed):
-- Shop tab (3rd tab) → Christmas World → the purchase sheet opens. "Restore purchases" is
-  at the bottom of the Shop tab.
-- Or: Home → the small "🎄 Christmas World · NEW" banner above the egg (shown while no
-  focus session is running, until purchased or closed with its x).
-- Or: Home → tap the world button next to the "Home" title (shows "Classic") → choose
-  "Christmas" (lock icon) → the purchase sheet opens.
-- Or: Collection tab → "Christmas" segment → "See what's inside".
-Purchase sheet, top to bottom:
-- Previews of the 2 Christmas backgrounds.
-- "Hatches from gift boxes" (the eggs in this world are gift boxes).
-- The 10 creatures as silhouettes: name shown as "???", rarity shown. After purchase
-  the same sheet reveals their pictures and names.
-- The 7 focus music tracks, each with a 15-second preview (play/stop button).
-- Odds disclosure (Guideline 3.1.1), above the buy button: a "Hatch odds" card —
-  Common 48%, Uncommon 30%, Rare 16%, Legendary 6%, the chance per creature, and the
-  rules (new creatures first; the same creature at most 3 times until the collection
-  is complete; all 10 within 28 hatches at most).
-- A "Christmas price · until Jan 1" badge above the buy button, shown until Jan 1, 2027
-  (device local time). The price itself comes from the App Store; it is scheduled in
-  App Store Connect to rise on Jan 2, 2027. No "was" or strikethrough price is shown.
-Buy button: "Unlock · <price>". When bought from the Home world button, the app then
-switches to the Christmas world (if an egg is in progress, an alert confirms first
-because the current egg resets; collection and stats are kept). The world can be
-switched back to "Classic" at any time from the same button.
-Restore: "Restore purchases" on the purchase sheet, and Home → gear icon (Settings) →
-"Restore purchases".
-The purchase is tied to the Apple ID; Sign in with Apple is not required.
-
-── ADDITIONAL NOTES ──
-- Permissions: Local Notifications only (session/break alerts). No camera, mic, photos,
-  tracking, or ad IDs.
-- Encryption: Standard HTTPS only (ITSAppUsesNonExemptEncryption = NO).
+OTHER
+- Services: Supabase (optional backup/sync, only when signed in), Sign in with Apple, StoreKit. No ads, analytics, tracking or AI services. No user-generated content.
+- Permissions: local notifications only.
+- Encryption: standard HTTPS only.
+- Tested on iPhone 17 (iOS 26.6) and the iPhone 17 Pro Simulator (iOS 26.5). iPhone and iPad are supported.
 ```
 
 ---
@@ -286,3 +224,111 @@ Apple 로그인 단독이다. 기능상 문제없다 — Apple 로그인만 제�
   저장되므로 "Identifiers / User Content"를 수집으로 신고해야 한다. 비로그인은 수집 없음.
 - **스크린샷** — 로그인 화면이나 스플래시만 있으면 3.1.2/2.3.3로 반려된다.
   알이 부화하는 순간과 컬렉션 화면이 들어가야 한다.
+
+---
+
+## 참고: 자세한 버전
+
+예전 1.1 긴 버전(5,340자)이다. App Store Connect 메모 한도 4,000자를 넘어서 **붙여넣지 말 것** — 위 축약본을 쓴다.
+
+```text
+Hatcho 1.1 — Notes for App Review
+Build under review: 1.1 (11)
+
+── 0. WHAT'S NEW IN 1.1 ──
+- In-App Purchase: "Christmas World" pack (see section 8).
+- The 4th tab "MyPage" is renamed "Profile".
+- Settings: new "Sound effects" switch (on by default).
+- Home header: new music note menu — optional focus music (off by default), choose a
+  track and a playback speed (100% / 90% / 80%).
+- The app is now localized in Korean, Japanese and Simplified Chinese (plus English).
+
+── 1. SCREEN RECORDING ──
+A screen recording of the core flow (launch, onboarding, focus session, hatching,
+collection, Sign in with Apple, account deletion) was provided with version 1.0.
+The core flow is unchanged in 1.1.
+
+── 2. DEVICES & OS TESTED ──
+- iPhone 17 — iOS 26.6 (physical device)
+- iPhone 17 Pro — iOS 26.5 (Simulator)
+- iPad (A16), 11-inch — iPadOS ⟨version⟩ (physical device)
+Target: iPhone (portrait) and iPad (all orientations), iOS 26.5 or later.
+
+── 3. WHAT THE APP DOES & TARGET AUDIENCE ──
+Hatcho is a gamified focus timer for students and workers. Completing focus sessions
+cracks and hatches virtual eggs into pixel-art creatures that evolve with more sessions.
+Features: 25/50/75 min & Pomodoro timers, egg hatching/evolution, creature collection,
+focus stats/streaks, optional focus music, and local notifications. General audience
+(no age-restricted content).
+
+── 4. HOW TO ACCESS MAIN FEATURES ──
+NO ACCOUNT REQUIRED. All core features work locally out of the box.
+1. Launch app and complete onboarding.
+2. Home → "Normal" → 25 min → "Start".
+3. Session runs, egg cracks progressively.
+4. On completion, egg hatches and is added to the Collection tab.
+
+Optional Sign in with Apple (Profile tab) only backs up/syncs data across devices
+(unlocks no extra features; reviewer may test with own Apple ID).
+Account Deletion: Profile → "Delete account" permanently deletes account and server data
+(Guideline 5.1.1(v)).
+
+── 5. EXTERNAL SERVICES ──
+- Supabase: Auth & Postgres database used solely for optional cloud backup/sync when
+  signed in. Signed-out users do not contact this service.
+- Sign in with Apple: Only sign-in provider.
+- StoreKit (Apple In-App Purchase) for the Christmas World pack. No third-party payment SDK.
+No ads, analytics, or AI services.
+No user-generated content, messaging, or social features.
+
+── 6. REGIONAL DIFFERENCES ──
+None. Operates identically worldwide, in English, Korean, Japanese or Simplified Chinese
+(follows the device language), with no geo-restrictions.
+
+── 7. REGULATED INDUSTRY / PROTECTED MATERIAL ──
+N/A. No health, medical, or financial claims. All assets (eggs, creatures, UI, music)
+are original and were created for this app.
+
+── 8. IN-APP PURCHASE — CHRISTMAS WORLD ──
+Product: Christmas World — Non-Consumable, one-time purchase
+(com.paulsin.hatchly.world.christmas). No subscriptions, no consumables, no virtual
+currency. The free "Classic" world stays fully usable without paying.
+What it unlocks: a second world whose eggs hatch 10 new Christmas creatures, plus 2
+Christmas backgrounds and 7 Christmas focus music tracks.
+How the purchased content is used: creatures are only obtained by completing focus
+sessions (they cannot be bought individually).
+
+Where to find it (no account needed):
+- Shop tab (3rd tab) → Christmas World → the purchase sheet opens. "Restore purchases" is
+  at the bottom of the Shop tab.
+- Or: Home → the small "🎄 Christmas World · NEW" banner above the egg (shown while no
+  focus session is running, until purchased or closed with its x).
+- Or: Home → tap the world button next to the "Home" title (shows "Classic") → choose
+  "Christmas" (lock icon) → the purchase sheet opens.
+- Or: Collection tab → "Christmas" segment → "See what's inside".
+Purchase sheet, top to bottom:
+- Previews of the 2 Christmas backgrounds.
+- "Hatches from gift boxes" (the eggs in this world are gift boxes).
+- The 10 creatures as silhouettes: name shown as "???", rarity shown. After purchase
+  the same sheet reveals their pictures and names.
+- The 7 focus music tracks, each with a 15-second preview (play/stop button).
+- Odds disclosure (Guideline 3.1.1), above the buy button: a "Hatch odds" card —
+  Common 48%, Uncommon 30%, Rare 16%, Legendary 6%, the chance per creature, and the
+  rules (new creatures first; the same creature at most 3 times until the collection
+  is complete; all 10 within 28 hatches at most).
+- A "Christmas price · until Jan 1" badge above the buy button, shown until Jan 1, 2027
+  (device local time). The price itself comes from the App Store; it is scheduled in
+  App Store Connect to rise on Jan 2, 2027. No "was" or strikethrough price is shown.
+Buy button: "Unlock · <price>". When bought from the Home world button, the app then
+switches to the Christmas world (if an egg is in progress, an alert confirms first
+because the current egg resets; collection and stats are kept). The world can be
+switched back to "Classic" at any time from the same button.
+Restore: "Restore purchases" on the purchase sheet, and Home → gear icon (Settings) →
+"Restore purchases".
+The purchase is tied to the Apple ID; Sign in with Apple is not required.
+
+── ADDITIONAL NOTES ──
+- Permissions: Local Notifications only (session/break alerts). No camera, mic, photos,
+  tracking, or ad IDs.
+- Encryption: Standard HTTPS only (ITSAppUsesNonExemptEncryption = NO).
+```
