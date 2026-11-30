@@ -222,6 +222,8 @@ def write_imageset(name: str, im: Image.Image) -> None:
 
 
 PACK_META = os.path.join(CHAR_SRC, "_penguin_pack", "animation.json")
+# 산타는 따로 받은 반짝눈 팩 v1(2026-11-30)으로 교체됐다 — 기준점도 그 팩 것을 쓴다.
+PACK_META_BY_SLUG = {"santa_penguin": os.path.join(CHAR_SRC, "_santa_pack", "animation.json")}
 PACK_KEY = {"red_nose_penguin": "red_nose", "santa_penguin": "santa",
             "elf_penguin": "elf", "gift_box_penguin": "gift"}
 
@@ -233,7 +235,7 @@ def make_pack_character(slug: str, prefix: str) -> None:
     poses = ("idle", "action", "action2")
     frames = {(s, p): Image.open(os.path.join(CHAR_SRC, slug, f"{slug}_stage{s}_{p}.png")).convert("RGBA")
               for s in (1, 2, 3) for p in poses}
-    anchors = json.load(open(PACK_META))["characters"][PACK_KEY[slug]]["stages"]
+    anchors = json.load(open(PACK_META_BY_SLUG.get(slug, PACK_META)))["characters"][PACK_KEY[slug]]["stages"]
     ax = anchors["1"]["anchor_px"][0]
     assert all(anchors[k]["anchor_px"][0] == ax for k in ("2", "3")), f"{slug}: 단계별 기준점이 다름"
     boxes = [im.getchannel("A").getbbox() for im in frames.values()]

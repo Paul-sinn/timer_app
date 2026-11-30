@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "pack_id": "hatcho_santa_sparkle_rolypoly",
+  "frame_size": [
+    512,
+    512
+  ],
+  "frame_order": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "pose_order": [
+    "A",
+    "B",
+    "A",
+    "C"
+  ],
+  "durations_ms": [
+    1100,
+    450,
+    1000,
+    300
+  ],
+  "loop": true,
+  "coordinate_origin": "top_left",
+  "characters": {
+    "santa": {
+      "display_name_ko": "반짝눈 산타 펭귄",
+      "stages": {
+        "1": {
+          "evolution_stage": 1,
+          "is_final_form": false,
+          "anchor_px": [
+            256,
+            472
+          ],
+          "base_image": "base_sprites/hatcho_xmas_santa_stage_01.png",
+          "base_asset_name": "hatcho_xmas_santa_stage_01",
+          "frames": [
+            "santa/stage_01/frames/santa_stage1_00.png",
+            "santa/stage_01/frames/santa_stage1_01.png",
+            "santa/stage_01/frames/santa_stage1_02.png",
+            "santa/stage_01/frames/santa_stage1_03.png"
+          ],
+          "frame_asset_names": [
+            "santa_stage1_00",
+            "santa_stage1_01",
+            "santa_stage1_02",
+            "santa_stage1_03"
+          ],
+          "sprite_strip": "santa/stage_01/santa_stage1_motion_strip.png",
+          "preview": "santa/stage_01/santa_stage1_preview.gif",
+          "motion_description_ko": "콧수염 만지기와 눈 깜빡임",
+          "reused_approved_motion": false
+        },
+        "2": {
+          "evolution_stage": 2,
+          "is_final_form": false,
+          "anchor_px": [
+            256,
+            472
+          ],
+          "base_image": "base_sprites/hatcho_xmas_santa_stage_02.png",
+          "base_asset_name": "hatcho_xmas_santa_stage_02",
+          "frames": [
+            "santa/stage_02/frames/santa_stage2_00.png",
+            "santa/stage_02/frames/santa_stage2_01.png",
+            "santa/stage_02/frames/santa_stage2_02.png",
+            "santa/stage_02/frames/santa_stage2_03.png"
+          ],
+          "frame_asset_names": [
+            "santa_stage2_00",
+            "santa_stage2_01",
+            "santa_stage2_02",
+            "santa_stage2_03"
+          ],
+          "sprite_strip": "santa/stage_02/santa_stage2_motion_strip.png",
+          "preview": "santa/stage_02/santa_stage2_preview.gif",
+          "motion_description_ko": "배 토닥이기와 수염 만지기",
+          "reused_approved_motion": false
+        },
+        "3": {
+          "evolution_stage": 3,
+          "is_final_form": true,
+          "anchor_px": [
+            256,
+            472
+          ],
+          "base_image": "base_sprites/hatcho_xmas_santa_stage_03.png",
+          "base_asset_name": "hatcho_xmas_santa_stage_03",
+          "frames": [
+            "santa/stage_03/frames/santa_stage3_00.png",
+            "santa/stage_03/frames/santa_stage3_01.png",
+            "santa/stage_03/frames/santa_stage3_02.png",
+            "santa/stage_03/frames/santa_stage3_03.png"
+          ],
+          "frame_asset_names": [
+            "santa_stage3_00",
+            "santa_stage3_01",
+            "santa_stage3_02",
+            "santa_stage3_03"
+          ],
+          "sprite_strip": "santa/stage_03/santa_stage3_motion_strip.png",
+          "preview": "santa/stage_03/santa_stage3_preview.gif",
+          "motion_description_ko": "누워서 발 꼼지락·몸 뒹굴기",
+          "reused_approved_motion": true
+        }
+      }
+    }
+  }
+}
