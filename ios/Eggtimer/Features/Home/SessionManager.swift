@@ -106,7 +106,15 @@ final class SessionManager {
 
     /// 표시용 목표 시간(idle이면 모드별 기본, 진행 중이면 세션값). 포모도로는 한 블록(=focusBlock).
     private var targetSeconds: Int {
-        session?.plannedSeconds ?? (mode == .pomodoro ? PomodoroConfig.focusBlock : plannedSeconds)
+        session?.plannedSeconds ?? nextPlannedSeconds
+    }
+
+    /// 다음 세션의 목표. 포모도로 = 한 블록, 알(동료 없음) = 고른 시간, 부화 후(동료) = 진화 세션 고정.
+    private var nextPlannedSeconds: Int {
+        if mode == .pomodoro { return PomodoroConfig.focusBlock }
+        guard companionID != nil else { return plannedSeconds }
+        // min: 릴리스 선택지(25/50/75분)에선 항상 25분, DEBUG "10 sec (test)"는 그대로 빨리 검수된다.
+        return min(plannedSeconds, Creature.evolutionSessionSeconds)
     }
 
     /// 남은 시간(초). idle이면 목표 전체.
@@ -115,9 +123,7 @@ final class SessionManager {
     /// 타이머에 표시할 카운트다운(초). On a break=휴식 남은시간, 그 외=현재 블록/목표까지.
     var countdownSeconds: Int {
         if isOnBreak { return breakRemainingSeconds }
-        guard let s = session else {
-            return mode == .pomodoro ? PomodoroConfig.focusBlock : plannedSeconds
-        }
+        guard let s = session else { return nextPlannedSeconds }
         return max(s.plannedSeconds - activeSecondsLive, 0)
     }
 
@@ -175,9 +181,8 @@ final class SessionManager {
 
     func start() {
         guard session == nil else { return }
-        // 포모도로 한 블록 = focusBlock. free = 선택 시간. (포모도로는 블록마다 보상 → 블록 체인)
-        let planned = mode == .pomodoro ? PomodoroConfig.focusBlock : plannedSeconds
-        var s = ActiveSession(plannedSeconds: planned, startedAt: clock(), mode: mode)
+        // 포모도로는 블록마다 보상 → 블록 체인. free 알 = 선택 시간, 부화 후 = 진화 세션 고정.
+        var s = ActiveSession(plannedSeconds: nextPlannedSeconds, startedAt: clock(), mode: mode)
         s.phase = .running
         session = s
         activeSecondsLive = 0

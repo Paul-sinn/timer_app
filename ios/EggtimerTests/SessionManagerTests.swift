@@ -170,6 +170,32 @@ struct SessionManagerTests {
         #expect(m.plannedSeconds == 200)
     }
 
+    // MARK: - 세션 길이: 알 = 고른 시간, 부화 후(동료) = 진화 세션 25분 고정
+
+    @Test func eggSessionUsesChosenLength() {
+        let clock = ClockBox()
+        let m = make(planned: 4500, clock)          // 75분
+        #expect(m.remainingSeconds == 4500)
+        m.start()
+        clock.advance(1500); m.recompute()
+        #expect(!m.isCompleted)
+    }
+
+    @Test func companionSessionIsFixedToEvolutionLength() {
+        let clock = ClockBox()
+        let m = make(planned: 4500, clock)          // 알 때 75분을 골랐어도
+        m.companionID = UUID()                      // 부화 후엔
+        #expect(m.remainingSeconds == Creature.evolutionSessionSeconds)
+        #expect(m.countdownSeconds == Creature.evolutionSessionSeconds)
+        m.start()
+        clock.advance(Creature.evolutionSessionSeconds); m.recompute()
+        #expect(m.isCompleted)
+    }
+
+    @Test func evolutionSessionIsTwentyFiveMinutes() {
+        #expect(Creature.evolutionSessionSeconds == 1500)   // 25분
+    }
+
     // MARK: - 포모도로 (블록 체인: 집중 → 휴식 → 휴식 끝에 보상 1회 → 다음 블록)
 
     private func makePomodoro(_ clock: ClockBox) -> SessionManager {

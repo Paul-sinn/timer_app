@@ -23,6 +23,10 @@ struct Creature: Identifiable, Hashable {
     /// 3상태 진화: 0=갓 부화 → 1=진화 → 2=최종. 진화 1회마다 아트가 실제로 바뀌어 보상감을 준다.
     static let maxEvolutionStage = 2
 
+    /// 부화 후(동료가 있는) 세션 길이. 알 세션만 고른 시간(25/50/75분)을 쓰고, 진화 세션은 25분 고정 —
+    /// 고른 시간이 진화까지 따라가면 75분 유저는 최종 진화에 75×3분이 걸린다.
+    static let evolutionSessionSeconds = 25 * 60
+
     init(
         id: UUID = UUID(),
         species: CreatureSpecies,
