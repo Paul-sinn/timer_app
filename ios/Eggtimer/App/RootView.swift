@@ -93,6 +93,12 @@ struct RootView: View {
                 .tag(RootTab.myPage)
         }
         .tint(theme.onPageAccent)   // 선택 탭 글자가 밝은 탭바(파스텔 테마)에서도 읽히게
+        // 앱 내 이벤트 "열기"(hatcho://world/christmas): 상점 탭에서 고른 것과 같은 흐름으로 홈에서 처리.
+        .onOpenURL { url in
+            guard let world = DeepLink.world(from: url) else { return }
+            selection = .home
+            worldRequest = world
+        }
         .fullScreenCover(isPresented: .constant(!hasSeenOnboarding)) {
             OnboardingView { hasSeenOnboarding = true }
                 .environment(\.appTheme, .nest)   // 온보딩은 테마와 무관하게 기본 다크
