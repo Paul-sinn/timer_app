@@ -37,7 +37,7 @@ audio/             # 소리 원본(앱 번들 아님). 파생본은 Resources/So
 ## 아키텍처 규칙
 - CRITICAL: **Xcode 프로젝트는 `PBXFileSystemSynchronizedRootGroup`(objectVersion 77)이다.** `Eggtimer/` 아래에 파일을 만들면 타깃에 자동 포함된다 — `project.pbxproj`를 손으로 고치지 말 것(충돌·손상 위험).
 - CRITICAL: 색·폰트·간격은 `AppColor`/`AppFont`/`AppSpacing`만 사용. 뷰에 하드코딩 금지.
-- CRITICAL: **배경 테마(`AppTheme`)가 colorScheme을 정한다** — 파스텔 테마만 `.light`(상태바가 어두워짐), 나머지 `.dark`. 카드·탭바·카드 안 글자는 테마와 무관하게 **다크 고정**(`AppColor`). **페이지 배경 위에 바로 놓이는 글자**만 `@Environment(\.appTheme)`의 `theme.onPage*`를 쓴다(대비 4.5:1은 `AppThemeTests`가 강제). 새 화면 루트 배경은 `ThemedBackground()`.
+- CRITICAL: **배경 테마(`AppTheme`)가 colorScheme을 정한다** — 파스텔 테마만 `.light`(상태바가 어두워짐), 나머지 `.dark`. 카드·탭바·카드 안 글자는 테마와 무관하게 **다크 고정**(`AppColor`). **페이지 배경 위에 바로 놓이는 글자**만 `@Environment(\.appTheme)`의 `theme.onPage*`를 쓴다(대비 4.5:1은 `AppThemeTests`가 강제). 새 화면 루트 배경은 `ThemedBackground()`(예외: 월드 구매 시트 `WorldPackSheet`는 테마와 무관하게 다크 고정 `AppColor.pageBackground`).
 - CRITICAL: 확률·등급·진화 규칙의 단일 출처는 `CreatureSpecies`/`Creature`. 화면에서 재구현하지 말 것.
 - 네트워크·데이터 레이어 타입은 `nonisolated`로 선언해 MainActor 격리 전파를 끊는다(`SyncMerge`, `SupabaseService` 참고).
 - 순수 로직(통계·머지·추첨·에셋 해석)은 뷰에서 분리해 유닛 테스트 가능하게 유지.
@@ -55,7 +55,7 @@ audio/             # 소리 원본(앱 번들 아님). 파생본은 Resources/So
 - 파생본: `scripts/make_sounds.py`가 잘라 다듬어 `ios/Eggtimer/Resources/Sounds/`에 쓴다. 효과음 = 무압축 CAF(지연 없음), 음악 = AAC m4a.
 - 재생: 효과음 `SoundPlayer`(+ 규칙 `SoundEffect`), 집중 음악 `FocusMusic`(AVAudioEngine 버퍼 루프 = 이음매 끊김 없음). 곡 목록은 월드마다 `World.focusMusicTracks`(고른 곡은 월드별 `AppSettings.focusMusicTrackKey`, 빠르기 `focusMusicTempoKey` → `AVAudioUnitTimePitch`). 켜기·곡·빠르기 메뉴는 홈 헤더 `FocusMusicMenu`(설정 화면엔 없음).
 - CRITICAL: 오디오 세션을 iOS 기본값(`.soloAmbient`)으로 두지 말 것 — 유저가 듣던 음악이 끊긴다. 효과음은 `.ambient`, 집중 음악은 `.playback + .mixWithOthers`(`AppAudioSession`).
-- 설정 키: `AppSettings.soundEffectsKey`(기본 켬) · `focusMusicKey`(기본 끔). 새 소리는 반드시 이 스위치를 따른다.
+- 설정 키: `AppSettings.soundEffectsKey`(기본 켬) · `focusMusicKey`(기본 끔). 새 소리는 반드시 이 스위치를 따른다(예외: 구매 화면 음악 미리 듣기 `PreviewPlayer` — 유저가 직접 누른 재생이라 스위치와 무관).
 - `HomeView.body` 사슬에 `.onChange`를 더하지 말 것(타입체커 한계). 음악은 헤더에 붙인 `FocusMusicDriver`가 켜고 끈다.
 
 ## 데이터 영속/마이그레이션 (CRITICAL — 유저 데이터 보호)

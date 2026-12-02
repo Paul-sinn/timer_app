@@ -1,3 +1,48 @@
+# 1.1.1 (13) 코드리뷰 수정 — 2026-12-01, 사용자 "A로 다 고치자"
+
+- [x] 1. 집중 음악: 우리가 멈춘 뒤 다시 켜면 처음부터가 아니라 이어서(`FocusMusic.start` node.stop 조건)
+- [x] 2. 집중 음악: 제어센터·알림 배너(.inactive)에 꺼지지 않게 — 백그라운드에서만 끔
+- [x] 3. 집중 음악: 전화·Siri로 끊기면 isPlaying=false(효과음이 무음 스위치 무시하던 것)
+- [x] 4. "Reveal" 대기 중 월드 전환 막기(받을 캐릭터 유실)
+- [x] 5. 별점 요청: 집중 중 Stop(포기) 직후엔 묻지 않기
+- [x] 6. 앱이 꺼진 사이 끝난 세션: 기록 유실(onSessionEnd nil) + 동료 있으면 Reveal에서 멈춤 → 세션에 동료 id 저장 + 결과 버퍼 + Reveal이 진화도 처리
+- [x] 7. 규칙 위반: 미리 듣기·구매 시트 배경 예외만 CLAUDE.md에 명시. 하드코딩 간격·글꼴은 1.0 코드 포함 96곳 기존 패턴이라 핫픽스에서 제외 → 별도 정리 작업(화면 확인 필요)
+- [ ] 8. 테스트 전부 → 빌드 13 → 업로드
+
+# 앱 잠금(Screen Time) 집중 세션 (1.2) — 2026-11-30 계획, 사용자 확인 대기
+
+> 브랜치: `feat/app-blocking` (애플 Family Controls 배포 승인 전엔 업로드 불가 → 승인까지 분리).
+> 확정(사용자 2026-11-30): ① 잠금+완료 세션 = 뽑기 +1(최대 4 유지) ② 잠금 세션만 백그라운드·화면 꺼짐에도 타이머 계속 ③ 포모도로 휴식엔 잠금 해제.
+> 미결: 수동 일시정지 때 잠금(추천: 풀고 보너스 유지) · 시계 조작 방지(추천: 넣기) · 스위치 위치(추천: 설정 화면 1개).
+
+## 설계 요점
+- 세션 플래그 `ActiveSession.blocking: Bool?` — 진행 중 세션 JSON(UserDefaults)에만. `@Model`·Supabase 변경 없음(보너스는 부화 순간에만 읽음).
+- 잠금 규칙 하나: **집중 시간이 세어지는 동안만 잠금**(running && !휴식). 일시정지·휴식 = 해제, 재개·다음 블록 = 다시 잠금.
+- 안전장치: 잠글 때마다 DeviceActivity 일정(세션 끝 시각) 등록 → 모니터 확장이 끝나면 잠금 전부 해제(앱이 죽어도).
+- v1 제외: 잠금 화면 꾸미기 확장, App Group, 잠금 세션 통계.
+
+## 할 일
+- [ ] 1. `FocusReward.draws(focusSeconds:blocked:)` — 테스트 먼저(25→2, 50→3, 75→4, 100→4)
+- [ ] 2. `Services/AppBlocker.swift` 프로토콜 + `ScreenTimeBlocker`(가짜로 테스트 가능하게)
+- [ ] 3. `SessionManager`: 시작 시 blocking 판정, 잠금 동기화(persist/clearSession/restore), 잠금 세션은 백그라운드 자동정지 생략, 권한 회수 시 보너스 취소+정지 규칙 복귀, 포모도로 블록이 백그라운드에서 끝나면 실제 끝 시각부터 휴식 — 테스트 12개 먼저
+- [ ] 4. **기존 버그 수정**: 콜드런치 `restore()`가 init 안에서 세션을 끝내면 `onSessionEnd`가 아직 nil이라 기록 유실 + 동료 있으면 "Reveal"에서 멈춤 → 결과 버퍼링 + `.onAppear`에서 완료 처리(HomeView body 사슬에 수식어 추가 금지)
+- [ ] 5. HomeView: 부화 draws에 blocked 반영, 잠금 세션 끝 알림(일시정지 넛지 대신)
+- [ ] 6. 설정 화면 `AppBlockingRows`(스위치 + 앱 고르기 + 권한 요청) + 4개 언어 번역 — 번역 테스트 먼저
+- [ ] 7. 모니터 확장 `intervalDidEnd` → `clearAllSettings()` (사용자가 Xcode에서 타깃 추가 후)
+- [ ] 8. 실기기 체크리스트(화면 꺼도 진행·잠긴 앱·강제종료 후 해제·포모도로 휴식·권한 회수·잠금 안 한 세션 그대로)
+
+## 사용자 몫 (Xcode·애플)
+- [ ] Eggtimer 타깃 → Signing & Capabilities → + **Family Controls**
+- [ ] File → New → Target → **Device Activity Monitor Extension**, 이름 `ShieldMonitor`, 팀 268R7NFSWJ, 최소 iOS 26.5, 여기에도 + Family Controls
+- [ ] 애플 배포 승인 신청(https://developer.apple.com/contact/request/family-controls-distribution) — 번들 ID `com.paulsin.hatchly` + `com.paulsin.hatchly.ShieldMonitor`
+- [ ] 실제 아이폰 준비(시뮬레이터에선 동작 안 함)
+
+## 실기기로만 확인 가능한 위험
+- DeviceActivity 일정 최소 15분 — 과거 시작 허용 여부 미확인(안 되면 마지막 15분 이내엔 앱 정지 상태에서 해제가 최대 15분 늦을 수 있음)
+- 모니터 시작/중지가 `intervalDidEnd`를 비동기로 불러 방금 건 잠금을 풀 가능성
+
+---
+
 # 크리스마스 월드 팩 (1.1) — 2026-11-07 확정판
 
 > 기획 단일 출처: `docs/CREATURES.md` (10종 · 48/30/16/6 · 새 캐릭터 우선 · 천장 3번 · 팩 전략).
