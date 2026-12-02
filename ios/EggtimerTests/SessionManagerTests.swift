@@ -196,6 +196,75 @@ struct SessionManagerTests {
         #expect(Creature.evolutionSessionSeconds == 1500)   // 25분
     }
 
+    // MARK: - 포기(Stop) 판정 — 별점 요청은 기분 좋은 순간에만
+
+    @Test func stopMidFocusCountsAsGivingUp() {
+        let clock = ClockBox()
+        let m = make(planned: 100, clock)
+        m.start(); clock.advance(30); m.stop()
+        #expect(m.endedByGivingUp)
+    }
+
+    @Test func finishingIsNotGivingUp() {
+        let clock = ClockBox()
+        let m = make(planned: 100, clock)
+        m.start(); clock.advance(30); m.stop()          // 한 번 포기했다가
+        m.start(); clock.advance(100); m.recompute()    // 이번엔 끝까지
+        m.acknowledgeCompletion()
+        #expect(!m.endedByGivingUp)
+    }
+
+    @Test func pomodoroStopDuringBreakIsNotGivingUp() {
+        let clock = ClockBox()
+        let m = makePomodoro(clock)
+        m.start()
+        clock.advance(PomodoroConfig.focusBlock); m.recompute()   // 블록 완료 → 휴식
+        #expect(m.isOnBreak)
+        m.stop()
+        #expect(!m.endedByGivingUp)
+    }
+
+    // MARK: - 콜백이 붙기 전에 끝난 세션(콜드런치 복원) — 기록을 잃지 않는다
+
+    @Test func resultsEndedBeforeCallbackAreDeliveredOnce() {
+        let clock = ClockBox()
+        let m = make(planned: 100, clock)
+        m.start(); clock.advance(100); m.recompute()   // 홈이 콜백을 붙이기 전에 완료
+        #expect(m.isCompleted)
+        var got: [FocusSessionResult] = []
+        m.onSessionEnd = { got.append($0) }
+        #expect(got.count == 1 && got[0].completed)
+        m.onSessionEnd = { got.append($0) }            // 홈이 다시 나타나 또 붙여도
+        #expect(got.count == 1)                        // 두 번 주지 않는다
+    }
+
+    @Test func pomodoroBlockAfterHatchBelongsToCompanion() {
+        let clock = ClockBox()
+        let m = makePomodoro(clock)
+        var got: [FocusSessionResult] = []
+        m.onSessionEnd = { got.append($0) }
+        m.start()
+        clock.advance(PomodoroConfig.focusBlock); m.recompute()
+        clock.advance(PomodoroConfig.breakLength + 1); m.recompute()   // 첫 블록 보상(부화)
+        let friend = UUID()
+        m.companionID = friend                                          // 홈이 부화 후 동료 지정
+        m.startNextBlock()
+        clock.advance(PomodoroConfig.focusBlock); m.recompute()
+        clock.advance(PomodoroConfig.breakLength + 1); m.recompute()
+        #expect(got.map(\.companionID) == [nil, friend])
+    }
+
+    /// 업데이트 전 저장된 진행 중 세션(companionID 없음)도 그대로 읽힌다(진행 중 세션을 잃지 않는다).
+    @Test func legacyActiveSessionWithoutCompanionDecodes() throws {
+        let old = ActiveSession(plannedSeconds: 1500, startedAt: Date(timeIntervalSince1970: 0))
+        var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(old)) as? [String: Any])
+        json.removeValue(forKey: "companionID")
+        let data = try JSONSerialization.data(withJSONObject: json)
+        let decoded = try JSONDecoder().decode(ActiveSession.self, from: data)
+        #expect(decoded.companionID == nil)
+        #expect(decoded.plannedSeconds == 1500)
+    }
+
     // MARK: - 포모도로 (블록 체인: 집중 → 휴식 → 휴식 끝에 보상 1회 → 다음 블록)
 
     private func makePomodoro(_ clock: ClockBox) -> SessionManager {

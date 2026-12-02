@@ -63,11 +63,29 @@ final class SessionManager {
     private static let persistKey = "active_session_v3"
 
     /// 세션이 끝날 때(Done/Stop) 결과를 전달(영속/통계 기록용). HomeView가 주입.
-    var onSessionEnd: ((FocusSessionResult) -> Void)?
+    /// 붙기 전에 끝난 세션(콜드런치 복원 중 휴식·목표가 끝남)은 모아 뒀다가 붙는 순간 한 번 전달한다.
+    var onSessionEnd: ((FocusSessionResult) -> Void)? {
+        didSet {
+            guard let onSessionEnd, !unsentResults.isEmpty else { return }
+            let pending = unsentResults
+            unsentResults = []
+            pending.forEach(onSessionEnd)
+        }
+    }
+    private var unsentResults: [FocusSessionResult] = []
 
     /// 현재 동료 캐릭터 id(HomeView가 동료 변화 시 주입). 세션 결과에 귀속 → 진화 단계 정확화.
-    /// 알 단계(동료 없음)에선 nil.
-    var companionID: UUID?
+    /// 알 단계(동료 없음)에선 nil. 진행 중 세션에도 같이 저장해 콜드런치 복원(홈이 아직 안 정함)에서도 맞게 귀속한다.
+    var companionID: UUID? {
+        didSet {
+            guard session != nil, session?.companionID != companionID else { return }
+            session?.companionID = companionID
+            persist()
+        }
+    }
+
+    /// 마지막 세션이 집중 도중 Stop으로 끝났는가(포기). 별점 요청은 이때 묻지 않는다.
+    private(set) var endedByGivingUp = false
 
     /// Charging "찌릿" 보너스로 추가된 부화 진행 초(A+ 기믹). 세션 Start 시 0으로 리셋(비영속).
     private var bonusSeconds = 0
@@ -184,6 +202,7 @@ final class SessionManager {
         // 포모도로는 블록마다 보상 → 블록 체인. free 알 = 선택 시간, 부화 후 = 진화 세션 고정.
         var s = ActiveSession(plannedSeconds: nextPlannedSeconds, startedAt: clock(), mode: mode)
         s.phase = .running
+        s.companionID = companionID
         session = s
         activeSecondsLive = 0
         bonusSeconds = 0
@@ -222,15 +241,23 @@ final class SessionManager {
     func stop() {
         recompute()
         if let s = session, s.phase != .completed, activeSecondsLive > 0 {
-            onSessionEnd?(buildResult(from: s, completed: false))
+            emit(buildResult(from: s, completed: false))
         }
+        // 휴식 중·완료 뒤 Stop은 블록을 끝낸 뒤 쉬는 것이라 포기가 아니다.
+        endedByGivingUp = session.map { $0.phase != .completed && !$0.isOnBreak } ?? false
         clearSession()
     }
 
     /// Done 처리 후 호출 — 부화 소비가 끝났으니 idle로 리셋.
     func acknowledgeCompletion() {
         guard session?.phase == .completed else { return }
+        endedByGivingUp = false
         clearSession()
+    }
+
+    /// 끝난 세션 결과를 홈에 넘긴다. 아직 콜백이 없으면(복원 중) 모아 둔다.
+    private func emit(_ result: FocusSessionResult) {
+        if let onSessionEnd { onSessionEnd(result) } else { unsentResults.append(result) }
     }
 
     // MARK: - 틱 / 재계산
@@ -299,7 +326,7 @@ final class SessionManager {
         stopTicker()
         ScreenAwake.set(false)
         persist()
-        onSessionEnd?(buildResult(from: s, completed: true))   // 이력 기록(진화 카운트). 부화 연출은 HomeView가 .completed 관찰
+        emit(buildResult(from: s, completed: true))   // 이력 기록(진화 카운트). 부화 연출은 HomeView가 .completed 관찰
     }
 
     /// 포모도로: 보상 연출이 끝난 뒤 Next 집중 블록 Start(누적 리셋, .running).
@@ -371,7 +398,7 @@ final class SessionManager {
         activeSecondsLive = s.plannedSeconds
         stopTicker()
         ScreenAwake.set(false)
-        onSessionEnd?(buildResult(from: s, completed: true))
+        emit(buildResult(from: s, completed: true))
         persist()
     }
 
@@ -384,7 +411,7 @@ final class SessionManager {
             interruptionCount: interruptionCount,
             distracted: distracted,
             completed: completed,
-            companionID: companionID,
+            companionID: s.companionID ?? companionID,   // ?? : 업데이트 전에 저장된 진행 중 세션(필드 없음)
             mode: s.mode
         )
     }

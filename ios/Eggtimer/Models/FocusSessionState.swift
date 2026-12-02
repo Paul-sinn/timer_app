@@ -41,6 +41,9 @@ struct ActiveSession: Codable, Equatable {
     var currentBreakIsLong: Bool
     /// 이번 블록(사이클)의 부화/진화 보상이 이미 지급됐는지. 크래시·백그라운드 휴식종료 재진입 시 중복 지급 차단.
     var cycleRewardGranted: Bool
+    /// 이 세션을 함께하는 동료(알 단계 nil). 결과 귀속용 — 콜드런치 복원 땐 홈이 동료를 아직 안 정했다.
+    /// 옵셔널이라 업데이트 전 저장된 진행 중 세션도 그대로 읽힌다(키가 없으면 nil).
+    var companionID: UUID?
 
     init(id: UUID = UUID(), plannedSeconds: Int, startedAt: Date, phase: SessionPhase = .running,
          mode: TimerMode = .free) {

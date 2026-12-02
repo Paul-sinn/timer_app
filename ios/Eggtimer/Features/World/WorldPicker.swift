@@ -15,6 +15,8 @@ struct WorldPicker: View {
     @Binding var selection: World
     /// 바꾸면 사라지는 진행(동료·진행 중 세션)이 있는지.
     let switchResets: Bool
+    /// 지금은 못 바꾼다(받을 부화·진화가 대기 중이거나 부화 연출 중). 리셋하면 받을 캐릭터가 사라진다.
+    let locked: Bool
     /// 진행 리셋(홈의 "새 알 받기"와 같은 동작).
     let reset: () -> Void
     /// 메뉴 밖(홈 배너·상점 탭)에서 이 월드로 가자고 한 요청. 메뉴에서 고른 것과 같은 흐름을 탄다
@@ -62,6 +64,7 @@ struct WorldPicker: View {
             .clipShape(Capsule())
             .overlay(Capsule().stroke(theme.cardBorder, lineWidth: AppSpacing.borderWidth))
         }
+        .disabled(locked)
         .accessibilityLabel(Text("World: \(selection.name)"))
         .alert(Text("Switch to \(pendingSwitch?.name ?? "") World?"),
                isPresented: Binding(get: { pendingSwitch != nil }, set: { if !$0 { pendingSwitch = nil } })) {
@@ -93,7 +96,7 @@ struct WorldPicker: View {
     }
 
     private func choose(_ world: World) {
-        guard world != selection else { return }
+        guard world != selection, !locked else { return }
         guard pro.owns(world) else { shopWorld = world; return }
         if switchResets { pendingSwitch = world } else { selection = world }
     }

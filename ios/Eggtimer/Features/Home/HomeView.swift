@@ -137,6 +137,19 @@ struct HomeView: View {
         return session.pomodoroBlock % 2 == 0 ? .stretch : .coffee
     }
 
+    /// 세션 완료 처리(자동 onChange · 수동 "Reveal" 공통). 알이면 부화, 동료가 있으면 진화 후 이어가기.
+    /// 콜드런치 복원 중에 이미 끝난 세션은 onChange가 안 불려 "Reveal"로 들어온다 — 동료가 있어도 멈추지 않게.
+    private func handleCompletion() {
+        if hatchling == nil {
+            triggerHatch()                    // 첫 부화(첫 블록): 알 → 캐릭터
+        } else if companionStage >= Creature.maxEvolutionStage {
+            // 최종 진화: 더 진화 없음 → 포모도로는 Next 블록, free는 Next 세션으로 끊김없이.
+            advanceAfterReward(startFresh: true)
+        } else {
+            advanceAfterReward(startFresh: false)   // 진화 연출 후 이어감(포모도로)/idle(free)
+        }
+    }
+
     /// 부화 처리(자동·수동 공통 단일 진입점). 캐릭터를 알 자리에 유지하고 성격대로 인사시킨다.
     private func triggerHatch() {
         guard hatchling == nil, !bornEffect else { return }   // 중복 방지(버스트 중 재진입 차단)
@@ -315,15 +328,7 @@ struct HomeView: View {
         .onPreferenceChange(HatchRevealOriginKey.self) { revealOrigin = $0 }
         .overlay { if revealFlash { HatchRevealOverlay(origin: revealOrigin, edge: revealEdge) } }
         .onChange(of: session.isCompleted) { _, completed in
-            guard completed else { return }
-            if hatchling == nil {
-                triggerHatch()                    // 첫 부화(첫 블록): 알 → 캐릭터
-            } else if companionStage >= Creature.maxEvolutionStage {
-                // 최종 진화: 더 진화 없음 → 포모도로는 Next 블록, free는 Next 세션으로 끊김없이.
-                advanceAfterReward(startFresh: true)
-            } else {
-                advanceAfterReward(startFresh: false)   // 진화 연출 후 이어감(포모도로)/idle(free)
-            }
+            if completed { handleCompletion() }
         }
         .onChange(of: companionStage) { old, new in
             // 동료가 한 단계 진화(Keep focusing 1세션 Done). 등장 연출은 centerStage의 .id 변화가 재생.
@@ -590,6 +595,7 @@ struct HomeView: View {
                 // 어느 월드의 알을 키울지. 바꾸면 키우던 알·동료는 경고 후 리셋.
                 WorldPicker(selection: worldBinding,
                             switchResets: hasCompanion || !session.isIdle,
+                            locked: session.isCompleted || bornEffect,   // 부화·진화를 받기 전엔 못 바꾼다
                             reset: takeNewEgg,
                             request: $worldRequest)
                 // 최종 진화 상태에선 집중이 끊김없이 이어지므로, 새 종을 받고 싶은 유저용 작은 "New egg" 토글.
@@ -1012,14 +1018,14 @@ struct HomeView: View {
                     PrimaryButton("Keep focusing") { session.resume() }
                     DangerButton("Stop") { session.stop() }
                 case .completed:
-                    PrimaryButton("Reveal") { triggerHatch() }
+                    PrimaryButton("Reveal") { handleCompletion() }
                 }
             }
         }
         .padding(.bottom, AppSpacing.element)
         // HomeView.body 사슬은 타입체커 한계라 세션 상태를 그리는 이 뷰에 붙인다(CLAUDE.md 2026-10-23).
         .onChange(of: session.isIdle) { _, idle in
-            if idle { requestReviewSoon() }
+            if idle && !session.endedByGivingUp { requestReviewSoon() }   // 집중 도중 Stop(포기) 직후엔 묻지 않는다
         }
     }
 }
