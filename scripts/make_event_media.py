@@ -36,22 +36,23 @@ def snow(canvas, count, seed):
     canvas.alpha_composite(layer)
 
 def pixel_text(canvas, text, scale, cy, color=(0xFF, 0xF1, 0xD6), shadow=(0x12, 0x1A, 0x38)):
-    """Galmuri11을 원래 크기(11px)로 그린 뒤 정수배로 키워 픽셀이 또렷하게. 그림자 1칸."""
-    font = ImageFont.truetype(FONT, 11)
+    """Galmuri11을 원래 격자(12px — 11px로 그리면 글자가 찌그러진다)로 그린 뒤 정수배로 키워 픽셀이 또렷하게. 그림자 1칸."""
+    font = ImageFont.truetype(FONT, 12)
     box = font.getbbox(text)
     w, h = box[2] - box[0] + 1, box[3] - box[1] + 1
     small = Image.new('RGBA', (w + 1, h + 1), (0, 0, 0, 0))
     d = ImageDraw.Draw(small)
+    d.fontmode = '1'   # 안티에일리어싱 끔: 흐린 회색 칸이 같이 커져 뿌옇게 보였다
     d.text((1 - box[0], 1 - box[1]), text, font=font, fill=shadow + (255,))
     d.text((-box[0], -box[1]), text, font=font, fill=color + (255,))
     big = small.resize((small.width * scale, small.height * scale), Image.NEAREST)
     canvas.alpha_composite(big, ((canvas.width - big.width) // 2, cy - big.height // 2))
 
-# 가로 카드 1920x1080: 와이드 배경(480x360) x4 → 위아래 잘라 1080. 산타 1단계 + 선물상자 하나, 달은 비워 둔다.
+# 가로 카드 1920x1080: 와이드 배경(480x360) x4 → 위아래 잘라 1080. 산타 최종 진화 + 선물상자 하나, 달은 비워 둔다.
 card = load('BackgroundSnowyNightWide').resize((1920, 1440), Image.NEAREST).crop((0, 200, 1920, 1280))
 snow(card, 110, seed=2025)
 ground = 860   # 아래 1/5은 애플이 제목 글자를 얹는 자리라 비워 둔다
-place(card, 'SantaPenguinStage1Idle', 480, 780, ground)
+place(card, 'SantaPenguinStage3Idle', 380, 760, ground)
 place(card, 'giftbox_stage1',         330, 1110, ground - 6)
 card.convert('RGB').save(f'{OUT}/event_card_1920x1080.png')
 
@@ -62,6 +63,6 @@ row = 1450   # 아래 1/4은 애플이 제목·설명을 얹는 자리
 place(page, 'GiftBoxPenguinStage1Idle', 430, 340, row)
 place(page, 'ArcticFoxStage2Idle',      410, 750, row - 10)
 page.convert('RGB').save(f'{OUT}/event_page_1080x1920.png')
-pixel_text(page, 'Merry Christmas', 8, 470)
+pixel_text(page, 'Merry Christmas', 6, 470)
 page.convert('RGB').save(f'{OUT}/event_page_1080x1920_text.png')
 print('ok')
