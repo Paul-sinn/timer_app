@@ -55,6 +55,8 @@ ground = 860   # 아래 1/5은 애플이 제목 글자를 얹는 자리라 비�
 place(card, 'SantaPenguinStage3Idle', 380, 760, ground)
 place(card, 'giftbox_stage1',         330, 1110, ground - 6)
 card.convert('RGB').save(f'{OUT}/event_card_1920x1080.png')
+pixel_text(card, 'Merry Christmas', 8, 180)   # 달(y 300~) 위 하늘. 가장자리는 애플이 자를 수 있어 가운데
+card.convert('RGB').save(f'{OUT}/event_card_1920x1080_text.png')
 
 # 세로 상세 1080x1920: 세로 배경(270x480) x4. 선물상자 펭귄 + 북극여우.
 page = load('BackgroundSnowyNight').resize((1080, 1920), Image.NEAREST)
