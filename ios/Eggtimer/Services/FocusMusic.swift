@@ -42,6 +42,21 @@ final class FocusMusic {
         return AVAudioSession.InterruptionOptions(rawValue: options).contains(.shouldResume)
     }
 
+    /// 전화·Siri·알람이 세션을 가져가는 순간인가(순수 규칙 — SoundEffectsTests).
+    nonisolated static func interruptionBegan(_ info: [AnyHashable: Any]?) -> Bool {
+        (info?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init) == .began
+    }
+
+    /// 음악을 틀어도 되는 화면 상태인가. 제어센터·알림 배너·결제 창(.inactive)에선 끄지 않는다 —
+    /// 볼륨을 조절하려고 제어센터만 내려도 꺼졌다. 집중 타이머(SessionManager)처럼 백그라운드에서만 끈다.
+    static func isForeground(_ phase: ScenePhase) -> Bool { phase != .background }
+
+    /// 엔진을 다시 세울 때 예약한 소리를 버리고 처음부터 걸어야 하는가(순수 규칙 — SoundEffectsTests).
+    /// 우리가 멈춘 엔진(pause)은 소리가 그대로 남아 멈춘 자리에서 이어지고, 시스템이 멈췄으면 다시 건다.
+    static func requeues(engineRunning: Bool, pausedByUs: Bool) -> Bool {
+        !engineRunning && !pausedByUs
+    }
+
     /// 듣던 출력 장치가 사라졌는가(이어폰 뽑힘·에어팟 배터리 끝·블루투스 끊김) — 순수 규칙.
     nonisolated static func outputWentAway(_ info: [AnyHashable: Any]?) -> Bool {
         (info?[AVAudioSessionRouteChangeReasonKey] as? UInt)
@@ -64,6 +79,8 @@ final class FocusMusic {
     /// 구매 화면 미리 듣기 중. 그동안 들어온 켜기/끄기 요청은 `wantsPlaying`에 기억만 했다가 `resume()`에서 반영.
     private var suspended = false
     private var wantsPlaying = false
+    /// 엔진을 우리가 멈췄는가(일시정지·휴식·미리 듣기). 시스템이 멈춘 뒤엔 false — 예약한 소리를 믿지 않는다.
+    private var pausedByUs = false
 
     private init() {
         // 이어폰을 뽑는 등 출력 장치가 바뀌면 엔진이 멈춘다. 틀던 중이었으면 다시 세운다.
@@ -71,19 +88,28 @@ final class FocusMusic {
             forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
-                guard let self, self.isPlaying else { return }
+                guard let self else { return }
+                self.pausedByUs = false                 // 시스템이 엔진을 멈췄다(멈춰 둔 상태여도)
+                guard self.isPlaying else { return }
                 self.isPlaying = false
                 self.setPlaying(true, track: self.wanted)
             }
         }
-        // 전화·Siri·알람이 세션을 가져가면 엔진이 멈춘다(isPlaying은 true로 남는다). 끝나면 이어 튼다.
+        // 전화·Siri·알람이 세션을 가져가면 엔진이 멈춘다. 시작될 때 실제 상태로 내리고(효과음이
+        // isPlaying을 보고 오디오 세션을 고른다), 끝나고 시스템이 허락하면 다시 튼다.
         NotificationCenter.default.addObserver(
             forName: AVAudioSession.interruptionNotification, object: nil, queue: .main
         ) { [weak self] note in
-            guard Self.resumesAfterInterruption(note.userInfo) else { return }
+            let began = Self.interruptionBegan(note.userInfo)
+            let resume = Self.resumesAfterInterruption(note.userInfo)
             MainActor.assumeIsolated {
-                guard let self, self.wantsPlaying, !self.suspended else { return }
-                self.start()   // 엔진이 멈춰 있으면 다시 세운다(이미 돌고 있으면 아무것도 안 함)
+                guard let self else { return }
+                if began {
+                    self.isPlaying = false
+                    self.pausedByUs = false
+                } else if resume, self.wantsPlaying, !self.suspended {
+                    self.start()   // 엔진이 멈춰 있으면 다시 세운다(이미 돌고 있으면 아무것도 안 함)
+                }
             }
         }
         // 이어폰을 뽑거나 에어팟 배터리가 다 되면 스피커로 넘기지 않고 끈다. .playback은 무음 스위치도
@@ -139,12 +165,15 @@ final class FocusMusic {
             engine.connect(node, to: timePitch, format: buffer.format)
             engine.connect(timePitch, to: engine.mainMixerNode, format: buffer.format)
         }
-        if !engine.isRunning {
-            // 전화·백그라운드 등으로 엔진이 멈췄다면 예약해 둔 버퍼도 사라졌다고 보고 다시 건다.
+        if Self.requeues(engineRunning: engine.isRunning, pausedByUs: pausedByUs) {
+            // 전화·출력 변경 등 시스템이 엔진을 멈췄다면 예약해 둔 버퍼도 사라졌다고 보고 다시 건다.
             node.stop()
             isScheduled = false
+        }
+        if !engine.isRunning {
             do { try engine.start() } catch { return }
         }
+        pausedByUs = false
         if !isScheduled {
             node.scheduleBuffer(buffer, at: nil, options: .loops)
             isScheduled = true
@@ -163,6 +192,7 @@ final class FocusMusic {
             guard let self, !self.isPlaying else { return }
             self.node.pause()
             self.engine.pause()
+            self.pausedByUs = true
             if !PreviewPlayer.isActive { AppAudioSession.useAmbient() }
         }
     }
@@ -207,6 +237,7 @@ extension FocusMusic: PausableMusic {
             guard let self, !self.isPlaying else { return }
             self.node.pause()
             self.engine.pause()
+            self.pausedByUs = true
         }
     }
 
@@ -238,7 +269,7 @@ struct FocusMusicDriver: View {
     private var track: String { world.focusMusicTrack(selected: selected).file }
 
     private var shouldPlay: Bool {
-        FocusMusic.shouldPlay(enabled: enabled, isRunning: isRunning, isForeground: scenePhase == .active)
+        FocusMusic.shouldPlay(enabled: enabled, isRunning: isRunning, isForeground: FocusMusic.isForeground(scenePhase))
     }
 
     var body: some View {

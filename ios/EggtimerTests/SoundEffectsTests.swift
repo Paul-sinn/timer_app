@@ -9,6 +9,7 @@
 import Testing
 import Foundation
 import AVFoundation
+import SwiftUI
 @testable import Eggtimer
 
 @MainActor   // AppSettings·FocusMusic이 앱 타깃 기본 격리(MainActor)라 같은 격리에서 읽는다
@@ -64,6 +65,30 @@ struct SoundEffectsTests {
         #expect(!FocusMusic.resumesAfterInterruption(info(.ended, shouldResume: false)))   // 시스템이 이어 틀지 말라고 함
         #expect(!FocusMusic.resumesAfterInterruption(info(.began, shouldResume: true)))    // 아직 끊기는 중
         #expect(!FocusMusic.resumesAfterInterruption(nil))
+    }
+
+    /// 전화·Siri가 세션을 가져가는 순간(began)을 알아본다 — 엔진이 멈췄으니 isPlaying도 내려야 한다.
+    @Test func interruptionBeganIsRecognized() {
+        func info(_ type: AVAudioSession.InterruptionType) -> [AnyHashable: Any] {
+            [AVAudioSessionInterruptionTypeKey: NSNumber(value: type.rawValue)]
+        }
+        #expect(FocusMusic.interruptionBegan(info(.began)))
+        #expect(!FocusMusic.interruptionBegan(info(.ended)))
+        #expect(!FocusMusic.interruptionBegan(nil))
+    }
+
+    /// 제어센터·알림 배너·결제 창(.inactive)에선 음악을 끄지 않는다. 앱을 떠났을 때(.background)만 끈다.
+    @Test func musicKeepsPlayingUnderSystemOverlays() {
+        #expect(FocusMusic.isForeground(.active))
+        #expect(FocusMusic.isForeground(.inactive))
+        #expect(!FocusMusic.isForeground(.background))
+    }
+
+    /// 우리가 멈춘 엔진은 예약한 소리가 남아 있어 이어 튼다. 시스템이 멈췄으면(전화·출력 변경) 다시 건다.
+    @Test func musicResumesWhereItPausedUnlessTheSystemStoppedIt() {
+        #expect(!FocusMusic.requeues(engineRunning: false, pausedByUs: true))    // 일시정지 → 이어서
+        #expect(FocusMusic.requeues(engineRunning: false, pausedByUs: false))    // 시스템이 멈춤 → 처음부터
+        #expect(!FocusMusic.requeues(engineRunning: true, pausedByUs: false))    // 돌고 있음 → 그대로
     }
 
     /// 이어폰을 뽑거나 에어팟 배터리가 다 되면(듣던 장치가 사라짐) 스피커로 넘기지 않고 끈다.
